@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nymph 寧芙女神 Atelier | 與靈魂對話的香氣</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,6 +19,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
+  <script src="https://unpkg.com/split-type"></script>
 
   <!-- Site Header Component Styles -->
   <link rel="stylesheet" href="./assets/header.css">
@@ -85,6 +87,37 @@
     /* Product Cards Entrance Animation optimization */
     section article {
       will-change: transform, opacity;
+      transition-property: box-shadow !important;
+    }
+
+    /* Category Carousel Custom Cursors */
+    /* Card stage: left / right arrows (wheel & drag scrub the carousel horizontally) */
+    .cursor-nav-arrows {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none'%3E%3Cpath d='M5 18h26M5 18l6-6M5 18l6 6M31 18l-6-6M31 18l-6 6' stroke='%231F281E' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M5 18h26M5 18l6-6M5 18l6 6M31 18l-6-6M31 18l-6 6' stroke='%23FDFCF8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 18 18, url('./assets/cursor-scroll-nav.svg') 18 18, ew-resize;
+    }
+    .cursor-nav-arrows.is-dragging,
+    .cursor-nav-arrows:active {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none'%3E%3Cpath d='M5 18h26M5 18l6-6M5 18l6 6M31 18l-6-6M31 18l-6 6' stroke='%23141812' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M5 18h26M5 18l6-6M5 18l6 6M31 18l-6-6M31 18l-6 6' stroke='%23D2C2A7' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 18 18, url('./assets/cursor-scroll-nav-active.svg') 18 18, ew-resize;
+    }
+    .cursor-nav-arrows .cat-card {
+      cursor: inherit;
+    }
+    .cursor-nav-arrows #cat-carousel-prev,
+    .cursor-nav-arrows #cat-carousel-next {
+      cursor: pointer;
+    }
+    /* Scroll zone below cards: down arrow (wheel scrolls the page) */
+    .cursor-scroll-down {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none'%3E%3Cpath d='M18 5v26M18 31l-7-7M18 31l7-7' stroke='%231F281E' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 5v26M18 31l-7-7M18 31l7-7' stroke='%23FDFCF8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 18 18, url('./assets/cursor-scroll-down.svg') 18 18, s-resize;
+    }
+
+    /* Split text animations */
+    .split {
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .split * {
+      will-change: transform, opacity;
     }
   </style>
 </head>
@@ -102,13 +135,8 @@
       </div>
 
       <!-- Brand Logo (Desktop Left / Mobile Center) -->
-      <a href="index.html" class="flex items-center gap-3 group">
-        <img src="./assets/e1a9ba9bba27310a2c2be7f93b67d8f80d4f2a67.svg" alt="Nymph" class="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105 duration-300">
-        <div class="hidden sm:flex flex-col ml-3 gap-0.5">
-          <img src="./assets/e55976c0d7cbe3fc0646ae276111f8c423e0684a.svg" alt="NYMPH" class="h-5 w-auto object-contain">
-          <img src="./assets/0c5c3a9478573436e84dcaaf785ca915bf3412ea.svg" alt="南芙女神" class="h-3 w-auto object-contain opacity-90">
-        </div>
-        <span class="sm:hidden font-serif font-bold text-nymph-tan text-xl tracking-[0.2em] ml-2">NYMPH</span>
+      <a href="index.html" class="flex items-center group">
+        <img src="./assets/logo.svg" alt="Nymph 南芙女神" class="h-10 sm:h-12 lg:h-14 w-auto object-contain transition-transform group-hover:scale-105 duration-300">
       </a>
 
       <!-- Desktop Center: Navigation Links -->
@@ -164,9 +192,8 @@
       <!-- Drawer Header -->
       <div class="flex items-start justify-between pb-6 border-b border-nymph-sand/60">
         <div>
-          <div class="flex items-center gap-2">
-            <img src="./assets/d1cf33687701e7fc64e6e8ca17c0c894906f06a2.svg" alt="" class="h-6 w-auto">
-            <span class="font-serif font-bold text-nymph-darkGreen text-xl tracking-[0.18em]">NYMPH</span>
+          <div class="flex items-center">
+            <img src="./assets/logo.svg" alt="Nymph 南芙女神" class="h-10 w-auto object-contain">
           </div>
           <p class="font-serif text-xs text-nymph-olive mt-1 italic">與靈魂對話的日常聖境</p>
         </div>
@@ -266,11 +293,11 @@
         THE ART OF SACRED RITUALS
       </p>
       
-      <h1 class="font-serif font-normal text-white text-3xl sm:text-5xl lg:text-[64px] leading-tight sm:leading-[1.15] mb-5 sm:mb-6 drop-shadow-md">
+      <h1 class="split font-serif font-normal text-white text-3xl sm:text-5xl lg:text-[64px] leading-tight sm:leading-[1.15] mb-5 sm:mb-6 drop-shadow-md">
         與靈魂對話的香氣
       </h1>
       
-      <p class="font-sans font-normal text-white/90 text-sm sm:text-base leading-relaxed sm:leading-[1.8] max-w-xl mx-auto mb-8 sm:mb-10 drop-shadow-sm">
+      <p class="split font-sans font-normal text-white/90 text-sm sm:text-base leading-relaxed sm:leading-[1.8] max-w-xl mx-auto mb-8 sm:mb-10 drop-shadow-sm">
         在每一次呼吸與凝視中，尋回失落的內在平靜。<br class="hidden sm:inline">源自大自然的植物芳香與礦石結晶，為日常注入神聖療癒能量。
       </p>
 
@@ -282,15 +309,15 @@
   </section>
 
   <!-- ==================== COLLECTION / CATEGORIES (Matches Figma 70:35) ==================== -->
-  <section id="collection" class="relative z-20 bg-[#435a44] text-nymph-cream overflow-hidden flex flex-col justify-between pt-6 pb-3 sm:pt-8 sm:pb-4 lg:pt-9 lg:pb-5 scroll-mt-20" style="height: calc(100vh - 80px); height: calc(100dvh - 80px); min-height: 680px;">
+  <section id="collection" class="relative z-20 bg-[#435a44] text-nymph-cream overflow-visible flex flex-col justify-start pt-6 sm:pt-8 lg:pt-9 scroll-mt-20" style="height: calc(100vh - 80px); height: calc(100dvh - 80px); min-height: 680px;">
     
     <!-- Top-Left Botanical Line Art Illustration (Figma 126:358) - Layered on very top -->
-    <div id="botanical-left" class="absolute h-[155px] lg:h-[170px] left-1/2 -translate-x-[560px] top-[-35px] lg:top-[-45px] w-auto pointer-events-none select-none z-[130] opacity-95 hidden sm:block">
+    <div id="botanical-left" class="absolute h-[155px] lg:h-[170px] left-1/2 -translate-x-[560px] top-[-35px] lg:top-[-45px] w-auto pointer-events-none select-none z-[140] opacity-95 hidden sm:block">
       <img src="./assets/2cc6c8a673e88ac964ca04c14b1ea3be9850afea.png" alt="" class="w-full h-full object-contain drop-shadow-md">
     </div>
 
     <!-- Top-Right Botanical Line Art Illustration (Figma 126:359) - Layered on very top -->
-    <div id="botanical-right" class="absolute flex h-[220px] lg:h-[240px] items-center justify-center left-1/2 translate-x-[260px] top-[-70px] lg:top-[-80px] w-auto pointer-events-none select-none z-[130] opacity-95 hidden sm:block">
+    <div id="botanical-right" class="absolute flex h-[220px] lg:h-[240px] items-center justify-center left-1/2 translate-x-[260px] top-[-70px] lg:top-[-80px] w-auto pointer-events-none select-none z-[140] opacity-95 hidden sm:block">
       <div class="rotate-[160.19deg] w-[189px] h-[232px]">
         <img src="./assets/b660fd47becf99c4f51f8ecf5a75e9a7516f01ce.png" alt="" class="w-full h-full object-contain drop-shadow-md">
       </div>
@@ -298,10 +325,10 @@
 
     <!-- Section Header (Figma 70:36) -->
     <div id="collection-header" class="relative z-10 max-w-[1280px] mx-auto flex flex-col items-center justify-center text-center mb-1.5 sm:mb-2 lg:mb-3 px-4 shrink-0">
-      <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-[34px] tracking-[0.05em] uppercase text-[#ece9e3] leading-tight">
+      <h2 class="split font-display font-bold text-2xl sm:text-3xl lg:text-[34px] tracking-[0.05em] uppercase text-[#ece9e3] leading-tight">
         Collection
       </h2>
-      <p class="font-script text-base sm:text-lg lg:text-xl text-[#ece9e3] tracking-wide mt-0.5 mb-1.5">
+      <p class="split font-script text-base sm:text-lg lg:text-xl text-[#ece9e3] tracking-wide mt-0.5 mb-1.5">
         Explore Our Healing Mediums
       </p>
       <div class="flex items-center justify-center gap-3 w-full max-w-xs mx-auto">
@@ -314,17 +341,7 @@
     </div>
 
     <!-- ==================== UNIFIED FULL-WIDTH INTERACTIVE CAROUSEL STAGE ==================== -->
-    <div id="category-stage" class="relative w-full min-h-[460px] sm:min-h-[500px] lg:min-h-[540px] overflow-hidden select-none cursor-grab touch-pan-y flex-1">
-      
-      <!-- Subtle Background Leaf Watermarks (Figma 82:153 & 82:159) -->
-      <div class="absolute h-[532px] left-[5%] top-[166px] w-[432px] opacity-10 pointer-events-none hidden lg:block">
-        <img src="./assets/3656dee5cb10347156c0ba6de2bd21bae20a16ce.png" alt="" class="w-full h-full object-cover">
-      </div>
-      <div class="absolute flex h-[532px] items-center justify-center right-[5%] top-[166px] w-[432px] opacity-10 pointer-events-none hidden lg:block">
-        <div class="-scale-y-100 rotate-180 w-full h-full">
-          <img src="./assets/3656dee5cb10347156c0ba6de2bd21bae20a16ce.png" alt="" class="w-full h-full object-cover">
-        </div>
-      </div>
+    <div id="category-stage" class="relative w-full h-[370px] sm:h-[425px] lg:h-[500px] mt-[30px] overflow-hidden select-none cursor-nav-arrows touch-pan-y shrink-0">
 
       <!-- Outer Sacred Geometry Ring for Center Card (Fixed in Screen Center, Figma 72:793) -->
       <div id="sacred-center-ring" class="absolute border border-[#d2c2a7] rounded-full left-1/2 -translate-x-1/2 pointer-events-none z-[110] flex items-center justify-end
@@ -619,6 +636,19 @@
             <p class="cat-title font-serif text-[17px] sm:text-[19px] lg:text-[21px] text-[#ece9e3] font-normal group-hover:text-nymph-tan transition-colors">儀式感禮品組</p>
           </div>
         </a>
+      </div>
+    </div>
+
+    <!-- Page Scroll Zone: remaining space below the cards; wheel here scrolls the page vertically (not captured by carousel) -->
+    <div class="collection-scroll-zone cursor-scroll-down relative w-full flex-1 min-h-[120px]" aria-hidden="true"></div>
+
+    <!-- Subtle Leaf Watermarks (Figma 82:153 & 82:159) - Anchored to the bottom of the Collection section -->
+    <div class="absolute h-[460px] left-[5%] bottom-0 w-[380px] lg:w-[420px] opacity-10 pointer-events-none select-none z-[130] hidden lg:block">
+      <img src="./assets/3656dee5cb10347156c0ba6de2bd21bae20a16ce.png" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="absolute h-[460px] right-[5%] bottom-0 w-[380px] lg:w-[420px] opacity-10 pointer-events-none select-none z-[130] hidden lg:block">
+      <div class="-scale-y-100 rotate-180 w-full h-full">
+        <img src="./assets/3656dee5cb10347156c0ba6de2bd21bae20a16ce.png" alt="" class="w-full h-full object-cover">
       </div>
     </div>
 
@@ -1534,7 +1564,7 @@
         const dx = startX - e.clientX;
         if (Math.abs(dx) > 4) {
           hasDragged = true;
-          stage.style.cursor = 'grabbing';
+          stage.classList.add('is-dragging');
         }
         const currentOffset = startOffset + dx * DRAG_FACTOR;
         playhead.offset = currentOffset;
@@ -1546,7 +1576,7 @@
       const onPointerEnd = (e) => {
         if (!isDragging) return;
         isDragging = false;
-        stage.style.cursor = '';
+        stage.classList.remove('is-dragging');
         try {
           if (stage.hasPointerCapture(e.pointerId)) {
             stage.releasePointerCapture(e.pointerId);
@@ -1661,55 +1691,110 @@
       // 4. Hero Content Entrance Animation
       const heroContent = document.getElementById('hero-content');
       if (heroContent) {
-        gsap.from(heroContent.children, {
-          y: 28,
-          opacity: 0,
-          stagger: 0.15,
-          duration: 1,
-          ease: 'power3.out',
-          delay: 0.2
-        });
+        gsap.fromTo(heroContent.querySelectorAll(':scope > :not(.split)'), 
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.15,
+            duration: 1,
+            ease: 'power3.out',
+            delay: 0.2
+          }
+        );
       }
 
       // 5. ScrollTrigger Reveals for Collection Section
       if (typeof ScrollTrigger !== 'undefined') {
         const colHeader = document.getElementById('collection-header');
         if (colHeader) {
-          gsap.from(colHeader.children, {
-            y: 30,
-            opacity: 0,
-            stagger: 0.12,
-            duration: 0.9,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: '#collection',
-              start: 'top 80%',
-              toggleActions: 'play none none none'
+          gsap.fromTo(colHeader.querySelectorAll(':scope > :not(.split)'), 
+            { y: 30, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              stagger: 0.12,
+              duration: 0.9,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: '#collection',
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+              }
             }
-          });
+          );
         }
 
-        gsap.from('#category-stage', {
-          y: 40,
-          opacity: 0,
-          duration: 1.1,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: '#category-stage',
-            start: 'top 85%',
-            toggleActions: 'play none none none'
+        gsap.fromTo('#category-stage', 
+          { y: 40, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#category-stage',
+              start: 'top 85%',
+              toggleActions: 'play none none none'
+            }
           }
-        });
+        );
+
+        // SplitText Reveal Animation
+        if (typeof SplitType !== 'undefined') {
+          document.fonts.ready.then(() => {
+            const splits = document.querySelectorAll('.split');
+            splits.forEach(el => {
+              const text = new SplitType(el, { types: 'lines, words' });
+              
+              // Wrap each line for the masking effect
+              text.lines.forEach(line => {
+                const wrapper = document.createElement('div');
+                wrapper.style.overflow = 'hidden';
+                line.parentNode.insertBefore(wrapper, line);
+                wrapper.appendChild(line);
+              });
+
+              gsap.set(el, { opacity: 1 });
+              gsap.fromTo(text.lines, 
+                { yPercent: 100, opacity: 0 },
+                {
+                  yPercent: 0,
+                  opacity: 1,
+                  stagger: 0.1,
+                  duration: 0.6,
+                  ease: 'expo.out',
+                  delay: 0.1,
+                  scrollTrigger: {
+                    trigger: el,
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                  }
+                }
+              );
+            });
+          });
+        }
       }
     })();
 
-    // ==================== 6. PRODUCT CARDS ENTRANCE ANIMATIONS (Slide In: power4.out, 2.5s) ====================
-    // Initial state: x = "-400%", opacity = 0
-    // Target state: x = "0%", opacity = 1
-    // Animation: gsap.to(target, { duration: 2.5, ease: "power4.out", x: "0%" })
-    // Interval delay: 0.3s between each card (0s, 0.3s, 0.6s, 0.9s)
+    // ==================== 6. PRODUCT CARDS ENTRANCE / EXIT ANIMATIONS (same as shop.html: Fluid & Snappy Wave) ====================
+    // Entrance (same as 所有商品): from x = startX (position-based offset), opacity 0 -> x 0, opacity 1
+    //   duration 0.75s, delay colIdx * 0.08s, ease cubic-bezier(0.16, 1, 0.3, 1)
+    // Scroll into the row (down or back up)  -> play entrance
+    // Scroll out of the row (down or back up) -> play exit (slide back out + fade)
     (function initProductCardsEntrance() {
       let createdTriggers = [];
+
+      if (typeof CustomEase !== 'undefined') {
+        gsap.registerPlugin(CustomEase);
+        try {
+          CustomEase.create('codepenSlideInEase', '0.16, 1, 0.3, 1');
+        } catch (_) {}
+      }
+      const entranceEase = (typeof CustomEase !== 'undefined' && CustomEase.get && CustomEase.get('codepenSlideInEase'))
+        ? 'codepenSlideInEase'
+        : 'power2.out';
 
       function setupEntrance() {
         // Clean up previous triggers if any
@@ -1733,27 +1818,47 @@
           row.cards.push(card);
         });
 
-        // Initial state: x = "-400%", opacity = 0
-        gsap.set(cards, { x: "-400%", opacity: 0 });
-
         rows.forEach(row => {
           const rowCards = row.cards;
           rowCards.sort((a, b) => a.offsetLeft - b.offsetLeft);
 
-          function animateRow() {
-            rowCards.forEach((card, colIdx) => {
-              // 0.3s interval delay per card
-              const delaySec = card.dataset.aosDelay != null && card.dataset.aosDelay !== ''
-                ? (parseFloat(card.dataset.aosDelay) / 1000)
-                : (colIdx * 0.3);
+          // Same start offset formula as shop.html animateShopRow()
+          const container = row.parent;
+          const parentW = container.offsetWidth || window.innerWidth;
+          const parentH = container.offsetHeight || 600;
+          const total = rowCards.length;
+          const startXs = rowCards.map(card => {
+            const ratio = card.offsetLeft / (parentW || 1);
+            const heightRatio = card.offsetTop / (parentH || 1);
+            return Math.round(30 + total * ratio * 15 + 30 + total * heightRatio * 15);
+          });
 
+          // Initial hidden state
+          rowCards.forEach((card, i) => gsap.set(card, { x: startXs[i], opacity: 0 }));
+
+          function playEnter() {
+            rowCards.forEach((card, colIdx) => {
               gsap.to(card, {
-                x: "0%",
+                x: 0,
                 opacity: 1,
-                duration: 2.5,
-                delay: delaySec,
-                ease: "power4.out",
-                clearProps: "transform"
+                duration: 0.75,
+                delay: colIdx * 0.08,
+                ease: entranceEase,
+                overwrite: 'auto'
+              });
+            });
+          }
+
+          function playExit() {
+            const last = rowCards.length - 1;
+            rowCards.forEach((card, colIdx) => {
+              gsap.to(card, {
+                x: startXs[colIdx],
+                opacity: 0,
+                duration: 0.5,
+                delay: (last - colIdx) * 0.05,
+                ease: 'power2.in',
+                overwrite: 'auto'
               });
             });
           }
@@ -1761,13 +1866,16 @@
           if (typeof ScrollTrigger !== 'undefined') {
             const st = ScrollTrigger.create({
               trigger: rowCards[0],
-              start: 'top 82%',
-              once: true,
-              onEnter: animateRow
+              start: 'top 85%',
+              end: 'bottom 15%',
+              onEnter: playEnter,
+              onEnterBack: playEnter,
+              onLeave: playExit,
+              onLeaveBack: playExit
             });
             createdTriggers.push(st);
           } else {
-            animateRow();
+            playEnter();
           }
         });
       }
