@@ -278,7 +278,7 @@
   </aside>
 
   <!-- ==================== HERO SECTION ==================== -->
-  <section class="relative min-h-[540px] md:min-h-[660px] lg:h-[756px] flex items-center justify-center overflow-hidden">
+  <section class="panel relative min-h-[calc(100dvh-80px)] flex items-center justify-center overflow-hidden">
     <!-- Background Hero Image -->
     <div class="absolute inset-0">
       <img src="./assets/f6bb2bb6410bf98f1091e2263c62216477fd8a00.png" alt="Sacred Rituals Background" class="w-full h-full object-cover object-center scale-105 animate-[pulse_10s_ease-in-out_infinite]">
@@ -309,7 +309,7 @@
   </section>
 
   <!-- ==================== COLLECTION / CATEGORIES (Matches Figma 70:35) ==================== -->
-  <section id="collection" class="relative z-20 bg-[#435a44] text-nymph-cream overflow-visible flex flex-col justify-start pt-6 sm:pt-8 lg:pt-9 scroll-mt-20" style="min-height: calc(100vh - 80px); min-height: calc(100dvh - 80px);">
+  <section id="collection" class="panel relative z-20 bg-[#435a44] text-nymph-cream overflow-visible flex flex-col justify-start pt-20 sm:pt-24 lg:pt-24" style="min-height: 100vh; min-height: 100dvh;">
     
     <!-- Top-Left Botanical Line Art Illustration (Figma 126:358) - Layered on very top -->
     <div id="botanical-left" class="absolute h-[155px] lg:h-[170px] left-1/2 -translate-x-[560px] top-[-35px] lg:top-[-45px] w-auto pointer-events-none select-none z-[140] opacity-95 hidden sm:block">
@@ -640,7 +640,7 @@
     </div>
 
     <!-- Page Scroll Zone: remaining space below the cards; wheel here scrolls the page vertically (not captured by carousel) -->
-    <div class="collection-scroll-zone cursor-scroll-down relative w-full flex-1 min-h-[140px] bg-[#435a44] flex flex-col items-center justify-center py-6 z-20" aria-label="向下滾動區域">
+    <div class="collection-scroll-zone cursor-scroll-down relative w-full flex-1 min-h-[72px] bg-[#435a44] flex flex-col items-center justify-center py-4 z-20" aria-label="向下滾動區域">
       <!-- Subtle Visual Scroll Prompt -->
       <div class="flex flex-col items-center justify-center gap-1.5 opacity-60 hover:opacity-90 transition-opacity select-none pointer-events-none">
         <span class="font-sans text-[10px] sm:text-[11px] tracking-[0.25em] uppercase text-[#ece9e3] font-medium">Scroll</span>
@@ -663,7 +663,7 @@
   </section>
 
   <!-- ==================== PROMO BANNER ==================== -->
-  <section class="relative min-h-[380px] lg:h-[400px] flex items-center justify-between overflow-hidden">
+  <section class="panel relative min-h-[100dvh] flex items-center justify-between overflow-hidden">
     <!-- Background Image -->
     <div class="absolute inset-0">
       <img src="./assets/141a8d7e2135354960cae8fd0857ba584408eec5.png" alt="秋日靈感" class="w-full h-full object-cover object-center">
@@ -692,6 +692,8 @@
     </div>
   </section>
 
+  <!-- ==================== PANEL 4: 本月主打 + 熱銷商品 (stacked panel) ==================== -->
+  <div class="panel relative bg-nymph-cream">
   <!-- ==================== DIVIDER BAND ==================== -->
   <div class="bg-nymph-forest py-6 sm:py-8 lg:py-10 border-b border-nymph-olive/30">
     <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 flex items-center justify-center gap-4 sm:gap-6">
@@ -1211,9 +1213,11 @@
 
     </div>
   </section>
+  </div>
+  <!-- ==================== /PANEL 4 ==================== -->
 
   <!-- ==================== BRAND ESSENCE (QUOTE) ==================== -->
-  <section id="essence" class="relative py-20 sm:py-28 lg:py-36 flex items-center justify-center overflow-hidden">
+  <section id="essence" class="panel-after relative bg-nymph-cream py-20 sm:py-28 lg:py-36 flex items-center justify-center overflow-hidden">
     <!-- Background Image -->
     <div class="absolute inset-0">
       <img src="./assets/f4eac19e4a922329fe5b3ebe7811b1ca505a6742.png" alt="Brand Essence Background" class="w-full h-full object-cover object-center opacity-65">
@@ -1784,6 +1788,71 @@
           });
         }
       }
+    })();
+
+    // ==================== 5b. STACKED PANELS (Layered Pinning + Snap) ====================
+    // Reference: GSAP layered pinning demo (pin: true, pinSpacing: false + page snap)
+    // Panels: 1. Hero  2. Collection  3. 秋日靈感・限定優惠  4. 本月主打 + 熱銷商品
+    // - Each panel pins when it reaches the top; the next panel slides up and covers it.
+    // - Panels taller than the viewport pin at "bottom bottom" so all content is readable first.
+    // - Snap only between panel starts (no infinite loop, so essence + footer stay reachable).
+    (function initStackedPanels() {
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      const panels = gsap.utils.toArray('.panel');
+      if (panels.length < 2) return;
+
+      // Stacking order: later panels paint above earlier (pinned) ones; header (z-50) stays on top
+      panels.forEach((panel, i) => { panel.style.zIndex = String(i + 1); });
+      document.querySelectorAll('.panel-after, body > footer').forEach(el => {
+        el.style.position = el.style.position || 'relative';
+        el.style.zIndex = String(panels.length + 1);
+      });
+
+      const isTall = panel => panel.offsetHeight > window.innerHeight + 1;
+
+      const pinTriggers = panels.map(panel => ScrollTrigger.create({
+        trigger: panel,
+        start: () => isTall(panel) ? 'bottom bottom' : 'top top',
+        pin: true,
+        pinSpacing: false,
+        invalidateOnRefresh: true
+      }));
+
+      // Snap points = top of each panel (and, for tall panels, the moment their bottom is reached)
+      function getSnapPoints() {
+        const pts = [];
+        pinTriggers.forEach((st, i) => {
+          const panel = panels[i];
+          const top = i === 0 ? 0 : st.start - Math.max(0, panel.offsetHeight - window.innerHeight);
+          pts.push(top);
+          if (i < pinTriggers.length - 1 && isTall(panel)) pts.push(st.start);
+        });
+        return pts;
+      }
+
+      ScrollTrigger.create({
+        start: 0,
+        end: () => {
+          const pts = getSnapPoints();
+          return pts[pts.length - 1]; // stop snapping once the last panel reaches the top
+        },
+        invalidateOnRefresh: true,
+        snap: {
+          snapTo: (progress, self) => {
+            const range = self.end - self.start;
+            if (range <= 0) return progress;
+            const values = getSnapPoints().map(p => gsap.utils.clamp(0, 1, (p - self.start) / range));
+            return ScrollTrigger.snapDirectional(values)(progress, self.direction);
+          },
+          duration: { min: 0.25, max: 0.7 },
+          delay: 0.08,
+          ease: 'power2.inOut'
+        }
+      });
+
+      window.addEventListener('load', () => ScrollTrigger.refresh());
     })();
 
     // ==================== 6. PRODUCT CARDS ENTRANCE / EXIT ANIMATIONS (same as shop.html: Fluid & Snappy Wave) ====================
