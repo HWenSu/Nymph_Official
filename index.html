@@ -1812,13 +1812,32 @@
 
       const isTall = panel => panel.offsetHeight > window.innerHeight + 1;
 
-      const pinTriggers = panels.map(panel => ScrollTrigger.create({
-        trigger: panel,
-        start: () => isTall(panel) ? 'bottom bottom' : 'top top',
-        pin: true,
-        pinSpacing: false,
-        invalidateOnRefresh: true
-      }));
+      const pinTriggers = [];
+      panels.forEach((panel, i) => {
+        const st = ScrollTrigger.create({
+          trigger: panel,
+          start: () => isTall(panel) ? 'bottom bottom' : 'top top',
+          pin: true,
+          pinSpacing: false,
+          invalidateOnRefresh: true
+        });
+        pinTriggers.push(st);
+
+        // 進場淡入效果 (Fade-in on scroll)
+        gsap.fromTo(panel, 
+          { opacity: i === 0 ? 1 : 0 }, 
+          { 
+            opacity: 1,   
+            ease: "none",
+            scrollTrigger: {
+              trigger: panel,
+              start: "top bottom", 
+              end: "top top",      
+              scrub: true          
+            }
+          }
+        );
+      });
 
       // Snap points = top of each panel (and, for tall panels, the moment their bottom is reached)
       function getSnapPoints() {
@@ -1846,8 +1865,8 @@
             const values = getSnapPoints().map(p => gsap.utils.clamp(0, 1, (p - self.start) / range));
             return ScrollTrigger.snapDirectional(values)(progress, self.direction);
           },
-          duration: { min: 0.25, max: 0.7 },
-          delay: 0.08,
+          duration: { min: 0.1, max: 0.6 },
+          delay: 0,
           ease: 'power2.inOut'
         }
       });
