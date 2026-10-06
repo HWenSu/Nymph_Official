@@ -309,7 +309,7 @@
   </section>
 
   <!-- ==================== COLLECTION / CATEGORIES (Matches Figma 70:35) ==================== -->
-  <section id="collection" class="relative z-20 bg-[#435a44] text-nymph-cream overflow-visible flex flex-col justify-start pt-6 sm:pt-8 lg:pt-9 scroll-mt-20" style="height: calc(100vh - 80px); height: calc(100dvh - 80px); min-height: 680px;">
+  <section id="collection" class="relative z-20 bg-[#435a44] text-nymph-cream overflow-visible flex flex-col justify-start pt-6 sm:pt-8 lg:pt-9 scroll-mt-20" style="min-height: calc(100vh - 80px); min-height: calc(100dvh - 80px);">
     
     <!-- Top-Left Botanical Line Art Illustration (Figma 126:358) - Layered on very top -->
     <div id="botanical-left" class="absolute h-[155px] lg:h-[170px] left-1/2 -translate-x-[560px] top-[-35px] lg:top-[-45px] w-auto pointer-events-none select-none z-[140] opacity-95 hidden sm:block">
@@ -640,7 +640,15 @@
     </div>
 
     <!-- Page Scroll Zone: remaining space below the cards; wheel here scrolls the page vertically (not captured by carousel) -->
-    <div class="collection-scroll-zone cursor-scroll-down relative w-full flex-1 min-h-[120px]" aria-hidden="true"></div>
+    <div class="collection-scroll-zone cursor-scroll-down relative w-full flex-1 min-h-[140px] bg-[#435a44] flex flex-col items-center justify-center py-6 z-20" aria-label="向下滾動區域">
+      <!-- Subtle Visual Scroll Prompt -->
+      <div class="flex flex-col items-center justify-center gap-1.5 opacity-60 hover:opacity-90 transition-opacity select-none pointer-events-none">
+        <span class="font-sans text-[10px] sm:text-[11px] tracking-[0.25em] uppercase text-[#ece9e3] font-medium">Scroll</span>
+        <svg class="w-3.5 h-3.5 text-[#ece9e3] animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 9l-7 7-7-7"></path>
+        </svg>
+      </div>
+    </div>
 
     <!-- Subtle Leaf Watermarks (Figma 82:153 & 82:159) - Anchored to the bottom of the Collection section -->
     <div class="absolute h-[460px] left-[5%] bottom-0 w-[380px] lg:w-[420px] opacity-10 pointer-events-none select-none z-[130] hidden lg:block">
