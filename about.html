@@ -22,9 +22,9 @@
   <style>
     /* Prevent SplitText mask from cutting off english text descenders (g, y, p, j, q) */
     .line-mask {
-      overflow-clip-margin: 10px; /* Expands the overflow:clip boundary */
-      padding-bottom: 0.15em;
-      margin-bottom: -0.15em;
+      overflow-clip-margin: 30px; /* Expands the overflow:clip boundary significantly for large script fonts */
+      padding-bottom: 0.3em;
+      margin-bottom: -0.3em;
       padding-top: 0.1em;
       margin-top: -0.1em;
     }
@@ -284,7 +284,7 @@
       <div class="absolute lg:top-[149px] lg:left-[355px] flex items-center justify-center transform rotate-[1.81deg] w-[90%] lg:w-[716px]">
         <img src="./assets/about_bg_4.png" alt="About Section 4" class="w-full h-auto object-contain drop-shadow-xl">
       </div>
-      <p class="absolute font-display capitalize text-[#435a44] text-5xl sm:text-7xl lg:text-[96px] leading-[0.91] lg:top-[265px] lg:left-[551px] text-center lg:text-left z-20 w-[90%] lg:w-[327px] pointer-events-none drop-shadow-md">
+      <p class="absolute font-display capitalize text-[#435a44] text-5xl sm:text-7xl lg:text-[96px] leading-[0.75] lg:top-[265px] lg:left-[551px] text-center lg:text-left z-20 w-[90%] lg:w-[327px] pointer-events-none drop-shadow-md">
         The Garden Magic
       </p>
     </div>
