@@ -278,35 +278,46 @@
   </aside>
 
   <!-- ==================== HERO SECTION ==================== -->
-  <section class="panel relative min-h-[calc(100dvh-80px)] flex items-center justify-center overflow-hidden">
+  <section id="hero" class="panel relative min-h-[100dvh] flex items-center justify-center overflow-hidden bg-nymph-cream">
     <!-- Background Hero Image -->
     <div class="absolute inset-0">
-      <img src="./assets/f6bb2bb6410bf98f1091e2263c62216477fd8a00.png" alt="Sacred Rituals Background" class="w-full h-full object-cover object-center scale-105 animate-[pulse_10s_ease-in-out_infinite]">
+      <img src="./assets/f6bb2bb6410bf98f1091e2263c62216477fd8a00.png" alt="Sacred Rituals Background" class="w-full h-full object-cover object-center scale-105">
       <div class="absolute inset-0 bg-black/35 md:bg-black/25"></div>
       <!-- Subtle Gradient Overlay -->
       <div class="absolute inset-0 bg-gradient-to-t from-nymph-forest/80 via-transparent to-black/30"></div>
     </div>
+    
+    <!-- Dark overlay that fades in on scroll -->
+    <div id="hero-dark-overlay" class="absolute inset-0 bg-[#141812] opacity-0 pointer-events-none z-0"></div>
 
-    <!-- Hero Content -->
-    <div id="hero-content" class="relative z-10 max-w-3xl mx-auto px-6 py-16 text-center flex flex-col items-center">
-      <p class="font-sans font-semibold text-nymph-tan text-xs sm:text-sm tracking-[0.25em] uppercase mb-4 sm:mb-6 drop-shadow-sm">
+    <!-- The giant logo that pops up initially -->
+    <div id="hero-logo-container" class="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+      <img src="./assets/logo.svg" alt="Nymph" class="w-[60%] max-w-[320px] sm:max-w-[480px] lg:max-w-[600px] opacity-0" style="filter: brightness(0) invert(1) drop-shadow(0 4px 20px rgba(0,0,0,0.5)); transform: scale(0.5);">
+    </div>
+
+    <!-- Hero Content (Text & Button) -->
+    <div id="hero-content" class="relative z-20 max-w-3xl mx-auto px-6 py-16 text-center flex flex-col items-center">
+      <p class="hero-text opacity-0 translate-y-12 font-sans font-semibold text-nymph-tan text-xs sm:text-sm tracking-[0.25em] uppercase mb-4 sm:mb-6 drop-shadow-sm">
         THE ART OF SACRED RITUALS
       </p>
       
-      <h1 class="split font-serif font-normal text-white text-3xl sm:text-5xl lg:text-[64px] leading-tight sm:leading-[1.15] mb-5 sm:mb-6 drop-shadow-md">
+      <h1 class="hero-text opacity-0 translate-y-12 font-serif font-normal text-white text-3xl sm:text-5xl lg:text-[64px] leading-tight sm:leading-[1.15] mb-5 sm:mb-6 drop-shadow-md">
         與靈魂對話的香氣
       </h1>
       
-      <p class="split font-sans font-normal text-white/90 text-sm sm:text-base leading-relaxed sm:leading-[1.8] max-w-xl mx-auto mb-8 sm:mb-10 drop-shadow-sm">
+      <p class="hero-text opacity-0 translate-y-12 font-sans font-normal text-white/90 text-sm sm:text-base leading-relaxed sm:leading-[1.8] max-w-xl mx-auto mb-8 sm:mb-10 drop-shadow-sm">
         在每一次呼吸與凝視中，尋回失落的內在平靜。<br class="hidden sm:inline">源自大自然的植物芳香與礦石結晶，為日常注入神聖療癒能量。
       </p>
 
-      <a href="shop.html" class="inline-flex items-center gap-3 bg-nymph-olive hover:bg-nymph-olive/90 active:scale-95 text-white font-sans font-semibold text-xs sm:text-sm tracking-wider uppercase px-7 sm:px-9 py-3.5 sm:py-4 rounded-[2px] shadow-lg hover:shadow-xl transition-all duration-300 group">
+      <a href="shop.html" class="hero-text opacity-0 translate-y-12 inline-flex items-center gap-3 bg-nymph-olive hover:bg-nymph-olive/90 active:scale-95 text-white font-sans font-semibold text-xs sm:text-sm tracking-wider uppercase px-7 sm:px-9 py-3.5 sm:py-4 rounded-[2px] shadow-lg hover:shadow-xl transition-all duration-300 group">
         <span>立即選購</span>
         <img src="./assets/9a55fcfb687ce60d0a1c3d0af575b785212f7f81.svg" alt="" class="w-4 h-4 object-contain group-hover:translate-x-1 transition-transform">
       </a>
     </div>
   </section>
+
+  <!-- Spacer for Hero scrub animation before Collection slides over -->
+  <div id="hero-spacer" class="w-full h-[120vh] pointer-events-none"></div>
 
   <!-- ==================== COLLECTION / CATEGORIES (Matches Figma 70:35) ==================== -->
   <section id="collection" class="panel relative z-20 bg-[#435a44] text-nymph-cream overflow-visible flex flex-col justify-start pt-[24px]" style="min-height: 100vh; min-height: 100dvh;">
@@ -1800,6 +1811,18 @@
       if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
       gsap.registerPlugin(ScrollTrigger);
 
+      // Hero Initial Load Animation
+      const heroLogoImg = document.querySelector('#hero-logo-container img');
+      if (heroLogoImg) {
+        gsap.to(heroLogoImg, {
+          scale: 1,
+          opacity: 1,
+          duration: 1.8,
+          ease: 'back.out(1.5)',
+          delay: 0.2
+        });
+      }
+
       const panels = gsap.utils.toArray('.panel');
       if (panels.length < 2) return;
 
@@ -1814,29 +1837,49 @@
 
       const pinTriggers = [];
       panels.forEach((panel, i) => {
+        const isHero = i === 0;
+
         const st = ScrollTrigger.create({
           trigger: panel,
-          start: () => isTall(panel) ? 'bottom bottom' : 'top top',
+          start: () => isTall(panel) && !isHero ? 'bottom bottom' : 'top top',
+          end: isHero ? 'bottom top' : undefined, // Hero pins until spacer scrolls past
+          endTrigger: isHero ? '#hero-spacer' : undefined,
           pin: true,
           pinSpacing: false,
           invalidateOnRefresh: true
         });
         pinTriggers.push(st);
 
-        // 進場淡入效果 (Fade-in on scroll)
-        gsap.fromTo(panel, 
-          { opacity: i === 0 ? 1 : 0 }, 
-          { 
-            opacity: 1,   
-            ease: "none",
+        if (isHero) {
+          // Hero specific scrub timeline
+          const tl = gsap.timeline({
             scrollTrigger: {
-              trigger: panel,
-              start: "top bottom", 
-              end: "top top",      
-              scrub: true          
+              trigger: '#hero-spacer',
+              start: "top bottom",
+              end: "bottom bottom",
+              scrub: 1
             }
-          }
-        );
+          });
+          
+          tl.to('#hero-logo-container img', { scale: 1.5, opacity: 0, duration: 1 })
+            .to('#hero-dark-overlay', { opacity: 0.7, duration: 1 }, "<")
+            .to('.hero-text', { opacity: 1, y: 0, stagger: 0.2, duration: 1 }, "<0.2");
+        } else {
+          // 進場淡入效果 (Fade-in on scroll)
+          gsap.fromTo(panel, 
+            { opacity: 0 }, 
+            { 
+              opacity: 1,   
+              ease: "none",
+              scrollTrigger: {
+                trigger: panel,
+                start: "top bottom", 
+                end: "top top",      
+                scrub: true          
+              }
+            }
+          );
+        }
       });
 
       // Snap points = top of each panel (and, for tall panels, the moment their bottom is reached)
@@ -1846,7 +1889,15 @@
           const panel = panels[i];
           const top = i === 0 ? 0 : st.start - Math.max(0, panel.offsetHeight - window.innerHeight);
           pts.push(top);
-          if (i < pinTriggers.length - 1 && isTall(panel)) pts.push(st.start);
+
+          if (i === 0) {
+            const spacer = document.getElementById('hero-spacer');
+            if (spacer) pts.push(st.start + spacer.offsetHeight);
+          }
+
+          if (i > 0 && i < pinTriggers.length - 1 && isTall(panel)) {
+            pts.push(st.start);
+          }
         });
         return pts;
       }
