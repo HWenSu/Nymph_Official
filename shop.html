@@ -116,16 +116,38 @@
         <span class="text-[#435a44] font-medium">所有商品</span>
       </nav>
 
-      <!-- Sort Dropdown (Figma 88:484) -->
-      <div class="relative">
-        <select id="sort-select" onchange="sortProducts(this.value)" class="appearance-none bg-transparent border border-[#d0cbb6] rounded px-4 py-2 pr-8 text-xs sm:text-sm text-[#435a44] focus:outline-none focus:border-[#787e5e] cursor-pointer">
-          <option value="featured">排序方式: 精選推薦</option>
-          <option value="price-asc">價格: 由低至高</option>
-          <option value="price-desc">價格: 由高至低</option>
-          <option value="name">商品名稱</option>
-        </select>
-        <div class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#787e5e]">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+      <!-- Controls: Price Range & Sort -->
+      <div class="flex items-center gap-6 sm:gap-10">
+        
+        <!-- Price Range Slider -->
+        <div class="hidden sm:block w-[180px] lg:w-[240px]">
+          <div class="flex items-center justify-between text-xs text-[#787e5e] font-sans font-medium mb-2.5">
+            <span id="price-min-label">NT$ 300</span>
+            <span class="font-serif font-medium text-sm text-[#435a44] px-2">價格區間</span>
+            <span id="price-max-label">NT$ 3,000</span>
+          </div>
+          <!-- Custom Dual Slider -->
+          <div class="relative w-full h-1.5 bg-[#d0cbb6] rounded-full">
+            <div id="price-slider-track" class="absolute h-full bg-[#787e5e] rounded-full left-[10%] right-[30%]"></div>
+            <input type="range" min="300" max="3000" value="300" id="slider-min" oninput="updatePriceSlider()" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer pointer-events-auto">
+            <input type="range" min="300" max="3000" value="3000" id="slider-max" oninput="updatePriceSlider()" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer pointer-events-auto">
+            <!-- Visual Handles -->
+            <div id="handle-min" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#787e5e] border-[1.5px] border-[#ece9e3] shadow-sm pointer-events-none left-[10%]"></div>
+            <div id="handle-max" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#787e5e] border-[1.5px] border-[#ece9e3] shadow-sm pointer-events-none left-[70%]"></div>
+          </div>
+        </div>
+
+        <!-- Sort Dropdown (Figma 88:484) -->
+        <div class="relative shrink-0">
+          <select id="sort-select" onchange="sortProducts(this.value)" class="appearance-none bg-transparent border border-[#d0cbb6] rounded px-4 py-2 pr-8 text-xs sm:text-sm text-[#435a44] focus:outline-none focus:border-[#787e5e] cursor-pointer">
+            <option value="featured">排序方式: 精選推薦</option>
+            <option value="price-asc">價格: 由低至高</option>
+            <option value="price-desc">價格: 由高至低</option>
+            <option value="name">商品名稱</option>
+          </select>
+          <div class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#787e5e]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </div>
         </div>
       </div>
     </div>
@@ -134,7 +156,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
       
       <!-- ==================== SIDEBAR (Figma 88:489) ==================== -->
-      <aside class="lg:col-span-3 space-y-6 lg:sticky lg:top-28 lg:self-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-28 lg:self-start">
         
         <!-- Category Sidebar (Figma 88:1647) -->
         <div class="w-full">
@@ -205,29 +227,6 @@
               </div>
             </div>
 
-          </div>
-        </div>
-
-        <!-- Price Range Slider (Figma 88:535) -->
-        <div class="w-full pt-2 border-t border-[#d0cbb6]">
-          <h3 class="font-serif font-medium text-base text-[#435a44] mb-4 py-2">
-            價格區間
-          </h3>
-          <div class="pt-2">
-            <!-- Custom Dual Slider -->
-            <div class="relative w-full h-2 bg-[#d0cbb6] rounded-full mb-4">
-              <div id="price-slider-track" class="absolute h-full bg-[#787e5e] rounded-full left-[10%] right-[30%]"></div>
-              <input type="range" min="300" max="3000" value="300" id="slider-min" oninput="updatePriceSlider()" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer pointer-events-auto">
-              <input type="range" min="300" max="3000" value="3000" id="slider-max" oninput="updatePriceSlider()" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer pointer-events-auto">
-              <!-- Visual Handles -->
-              <div id="handle-min" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#787e5e] border-2 border-[#ece9e3] shadow-md pointer-events-none left-[10%]"></div>
-              <div id="handle-max" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#787e5e] border-2 border-[#ece9e3] shadow-md pointer-events-none left-[70%]"></div>
-            </div>
-            <!-- Labels -->
-            <div class="flex items-center justify-between text-xs text-[#787e5e] font-sans font-medium">
-              <span id="price-min-label">NT$ 300</span>
-              <span id="price-max-label">NT$ 3,000</span>
-            </div>
           </div>
         </div>
 
