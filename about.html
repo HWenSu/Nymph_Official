@@ -129,9 +129,34 @@
   </section>
 
   <!-- ==================== 2. ABOUT BG 1 ==================== -->
-  <section class="w-full bg-[#ece9e3] flex justify-center overflow-hidden">
-    <div class="w-full max-w-[1440px]">
-      <img src="./assets/about_bg_1.png" alt="About Section 1" class="w-full h-auto object-cover">
+  <section class="w-full bg-[#ece9e3] flex items-center justify-center overflow-hidden min-h-[600px] lg:h-[785px] relative">
+    <div class="absolute inset-0 w-full h-full flex justify-center">
+      <img src="./assets/about_bg_1.png" alt="About Section 1" class="w-full max-w-[1440px] h-full object-cover">
+    </div>
+    
+    <!-- Center Wordmark Block (HTML Overlay) -->
+    <div class="relative z-10 flex flex-col items-center justify-center max-w-2xl px-4 text-center mt-12 sm:mt-16 lg:mt-24 pointer-events-none">
+      <!-- Brand Name Nymph -->
+      <h2 class="font-display text-6xl sm:text-7xl lg:text-[96px] text-[#435a44] tracking-tight leading-none mb-6">
+        Nymph
+      </h2>
+      
+      <!-- SINCE - EMBLEM - 2026 -->
+      <div class="flex items-center justify-center gap-6 sm:gap-10 font-display text-2xl sm:text-3xl text-[#787e5e] mb-10">
+        <span>SINCE</span>
+        <div class="w-12 h-16 sm:w-16 sm:h-20 flex items-center justify-center">
+          <img src="./assets/d31e98292031e0395ce95d1c5af41fd5e1a3abd8.svg" alt="Emblem" class="w-8 h-12 object-contain">
+        </div>
+        <span>2026</span>
+      </div>
+
+      <!-- Cursive Heading & Subtitle -->
+      <p class="font-script text-4xl sm:text-5xl lg:text-[64px] text-[#787e5e] underline underline-offset-8 decoration-1 mb-6 leading-tight drop-shadow-sm">
+        Lorem ipsum dolor sit amet consectetur.
+      </p>
+      <p class="font-display text-xl sm:text-2xl lg:text-[36px] text-[#787e5e] drop-shadow-sm">
+        Magic for living, apple, banana
+      </p>
     </div>
   </section>
 
