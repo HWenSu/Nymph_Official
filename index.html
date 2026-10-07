@@ -283,16 +283,14 @@
     <div class="absolute inset-0">
       <img src="./assets/f6bb2bb6410bf98f1091e2263c62216477fd8a00.png" alt="Sacred Rituals Background" class="w-full h-full object-cover object-center scale-105">
       <div class="absolute inset-0 bg-black/35 md:bg-black/25"></div>
-      <!-- Subtle Gradient Overlay -->
-      <div class="absolute inset-0 bg-gradient-to-t from-nymph-forest/80 via-transparent to-black/30"></div>
     </div>
     
     <!-- Dark overlay that fades in on scroll -->
-    <div id="hero-dark-overlay" class="absolute inset-0 bg-nymph-forest opacity-0 pointer-events-none z-0"></div>
+    <div id="hero-dark-overlay" class="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-nymph-forest via-nymph-forest/70 to-transparent opacity-0 pointer-events-none z-0"></div>
 
     <!-- The giant logo that pops up initially -->
     <div id="hero-logo-container" class="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-      <img src="./assets/favicon.svg" alt="Nymph" class="w-[48%] max-w-[256px] sm:max-w-[384px] lg:max-w-[480px] opacity-0" style="filter: brightness(0) invert(1) drop-shadow(0 4px 20px rgba(0,0,0,0.5)); transform: scale(0.5);">
+      <img src="./assets/favicon.svg" alt="Nymph" class="w-[20%] max-w-[120px] sm:max-w-[160px] lg:max-w-[200px] opacity-0" style="filter: brightness(0) invert(1) drop-shadow(0 4px 20px rgba(0,0,0,0.5)); transform: scale(0.5);">
     </div>
 
     <!-- Hero Content (Text & Button) -->
@@ -1846,7 +1844,7 @@
           });
           
           tl.to('#hero-logo-container img', { scale: 1.5, opacity: 0, duration: 1 })
-            .to('#hero-dark-overlay', { opacity: 0.85, duration: 1 }, "<")
+            .to('#hero-dark-overlay', { opacity: 1, duration: 1 }, "<")
             .to('.hero-text', { opacity: 1, y: 0, stagger: 0.2, duration: 1 }, "<0.2");
         } else {
           // 進場淡入效果 (Fade-in on scroll)
