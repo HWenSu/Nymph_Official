@@ -321,7 +321,7 @@ function initDirectionalHeader() {
       const cartDrawer = document.getElementById('cart-drawer');
       const isCartOpen = cartDrawer ? !cartDrawer.classList.contains('translate-x-full') : false;
 
-      if (isDrawerOpen || isCartOpen) {
+      if (isDrawerOpen || isCartOpen || header.dataset.stickyAlways === "true") {
         showHeaderAnim.play();
         return;
       }
