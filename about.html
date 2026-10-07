@@ -22,8 +22,16 @@
   <style>
     /* Prevent SplitText mask from cutting off english text descenders (g, y, p, j, q) */
     .line-mask {
-      padding-bottom: 0.25em;
-      margin-bottom: -0.25em;
+      overflow-clip-margin: 10px; /* Expands the overflow:clip boundary */
+      padding-bottom: 0.15em;
+      margin-bottom: -0.15em;
+      padding-top: 0.1em;
+      margin-top: -0.1em;
+    }
+    
+    /* Ensure the inner lines themselves don't tightly clip if they have any hidden bounds */
+    .line {
+      line-height: 1.2;
     }
   </style>
 
