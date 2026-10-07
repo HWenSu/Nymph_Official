@@ -477,22 +477,19 @@
       document.fonts.ready.then(function () {
         
         // 1. Text Reveal Animation
-        // Only target actual text elements to avoid breaking flex layouts and images
         const textNodes = document.querySelectorAll("section h1, section h2, section h3, section h4, section p");
 
         textNodes.forEach((node) => {
-          // Double split technique for mask reveal
-          const childSplit = new SplitText(node, {
+          // Use the new GSAP 3.15.0 SplitText API with mask: "lines"
+          const split = SplitText.create(node, {
             type: "lines",
-            linesClass: "split-child"
-          });
-          const parentSplit = new SplitText(node, {
-            type: "lines",
-            linesClass: "split-parent overflow-hidden" // Tailwind class for overflow: hidden
+            mask: "lines",
+            linesClass: "line"
           });
 
-          // Animate the inner lines (childSplit.lines) to slide up from below the parent mask
-          gsap.fromTo(childSplit.lines, 
+          // GSAP 3.15.0 mask creates overflow: clip wrappers automatically.
+          // We just need to animate the lines from yPercent: 110.
+          gsap.fromTo(split.lines, 
             { yPercent: 110 },
             {
               yPercent: 0,
@@ -501,8 +498,7 @@
               ease: "osmo-ease",
               scrollTrigger: {
                 trigger: node,
-                start: "top 90%", // Trigger slightly earlier to ensure it appears
-                toggleActions: "play none none reverse" // Optional: allows replay if scrolled back
+                start: "top 90%"
               }
             }
           );
