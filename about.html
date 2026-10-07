@@ -464,31 +464,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap/dist/SplitText.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap/dist/CustomEase.min.js"></script>
   
-  <!-- Lenis for Smooth Scrolling -->
-  <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
-
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // Initialize Smooth Scroll
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // https://www.desmos.com/calculator/brs54l4xou
-        direction: 'vertical',
-        gestureDirection: 'vertical',
-        smooth: true,
-        mouseMultiplier: 1,
-        smoothTouch: false,
-        touchMultiplier: 2,
-        infinite: false,
-      });
-
-      // Integrate Lenis with GSAP ScrollTrigger
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
-      gsap.ticker.lagSmoothing(0);
-
       // Initialize GSAP plugins
       gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
       
@@ -521,89 +498,76 @@
           );
         });
 
-        // 2. Parallax Animations for Images (Scrub: true)
+        // 2. Original Entry Animations for Images
         
-        // Hero Section Parallax
-        if (sections[0]) {
-          const heroImg = sections[0].querySelector("img");
-          if(heroImg) {
-            gsap.fromTo(heroImg, 
-              { yPercent: -10, scale: 1.05 },
-              { yPercent: 10, ease: "none", scrollTrigger: { trigger: sections[0], start: "top top", end: "bottom top", scrub: true } }
-            );
-          }
-        }
-
         // Four Corners Parallax
         if (sections[1]) {
           const corners = sections[1].querySelectorAll("div.hidden.lg\\:block.absolute");
-          corners.forEach((corner, i) => {
-            // Give different speeds to different corners
-            const speed = (i % 2 === 0) ? -15 : 15;
-            gsap.fromTo(corner,
-              { yPercent: speed },
-              { yPercent: -speed, ease: "none", scrollTrigger: { trigger: sections[1], start: "top bottom", end: "bottom top", scrub: true } }
-            );
-          });
+          if (corners.length) {
+            gsap.from(corners, {
+              scale: 0.8, opacity: 0, duration: 1.2, stagger: 0.15, ease: "back.out(1.5)",
+              scrollTrigger: { trigger: sections[1], start: "top 65%" }
+            });
+          }
         }
 
-        // Brand Story Parallax
+        // Brand Story
         if (sections[2]) {
           const rows = sections[2].querySelectorAll(".flex.flex-col.lg\\:flex-row");
-          rows.forEach((row, idx) => {
+          rows.forEach((row) => {
             const imgNode = row.querySelector("img.object-cover:not([src*='watermark'])");
             if (imgNode) {
-              const speed = idx === 0 ? 10 : -10;
-              gsap.fromTo(imgNode, { yPercent: -speed }, {
-                yPercent: speed, ease: "none",
-                scrollTrigger: { trigger: row, start: "top bottom", end: "bottom top", scrub: true }
+              gsap.from(imgNode, {
+                y: 50, opacity: 0, duration: 1.2, ease: "power3.out",
+                scrollTrigger: { trigger: row, start: "top 75%" }
               });
             }
           });
           const watermarks = sections[2].querySelectorAll("img[src*='watermark']");
           if (watermarks.length) {
-            gsap.fromTo(watermarks, { yPercent: -20 }, {
-              yPercent: 20, ease: "none",
+            gsap.to(watermarks, {
+              yPercent: 15, ease: "none",
               scrollTrigger: { trigger: sections[2], start: "top bottom", end: "bottom top", scrub: true }
             });
           }
         }
 
-        // Orbital Parallax
+        // Orbital
         if (sections[3]) {
           const orbital = sections[3].querySelector("img[alt='About Section 2 Orbital']");
           const frame20 = sections[3].querySelector("img[alt='Frame 20 Overlay']");
           if (orbital) {
-            gsap.fromTo(orbital, { yPercent: -10, rotation: -2 }, {
-              yPercent: 10, rotation: 2, ease: "none",
-              scrollTrigger: { trigger: sections[3], start: "top bottom", end: "bottom top", scrub: true }
+            gsap.from(orbital, {
+              rotation: 5, scale: 0.95, opacity: 0, duration: 2, ease: "power2.out",
+              scrollTrigger: { trigger: sections[3], start: "top 65%" }
             });
           }
           if (frame20) {
-            gsap.fromTo(frame20, { yPercent: 25 }, {
-              yPercent: -25, ease: "none",
-              scrollTrigger: { trigger: sections[3], start: "top bottom", end: "bottom top", scrub: true }
+            gsap.from(frame20, {
+              scale: 0.5, opacity: 0, duration: 1.2, delay: 0.5, ease: "back.out(2)",
+              scrollTrigger: { trigger: sections[3], start: "top 65%" }
             });
           }
         }
 
-        // Garden Magic Parallax
+        // Garden Magic
         if (sections[4]) {
           const bgImg = sections[4].querySelector("img[alt='About Section 3']");
           const overlayImg = sections[4].querySelector("img[alt='About Section 4']");
           if (bgImg) {
             gsap.fromTo(bgImg, 
-              { scale: 1.15, yPercent: -15 },
-              { yPercent: 15, ease: "none", scrollTrigger: { trigger: sections[4], start: "top bottom", end: "bottom top", scrub: true } }
+              { scale: 1.1, yPercent: -5 },
+              { scale: 1.1, yPercent: 5, ease: "none", scrollTrigger: { trigger: sections[4], start: "top bottom", end: "bottom top", scrub: true } }
             );
           }
           if (overlayImg) {
-            gsap.fromTo(overlayImg, { yPercent: 20 }, {
-              yPercent: -20, ease: "none",
-              scrollTrigger: { trigger: sections[4], start: "top bottom", end: "bottom top", scrub: true }
+            gsap.from(overlayImg, {
+              y: 80, rotation: -2, opacity: 0, duration: 1.5, ease: "power3.out",
+              scrollTrigger: { trigger: sections[4], start: "top 70%" }
             });
           }
         }
+
       });
     });
   </script>
