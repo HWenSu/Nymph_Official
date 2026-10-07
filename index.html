@@ -288,11 +288,11 @@
     </div>
     
     <!-- Dark overlay that fades in on scroll -->
-    <div id="hero-dark-overlay" class="absolute inset-0 bg-[#141812] opacity-0 pointer-events-none z-0"></div>
+    <div id="hero-dark-overlay" class="absolute inset-0 bg-nymph-forest opacity-0 pointer-events-none z-0"></div>
 
     <!-- The giant logo that pops up initially -->
     <div id="hero-logo-container" class="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-      <img src="./assets/logo.svg" alt="Nymph" class="w-[60%] max-w-[320px] sm:max-w-[480px] lg:max-w-[600px] opacity-0" style="filter: brightness(0) invert(1) drop-shadow(0 4px 20px rgba(0,0,0,0.5)); transform: scale(0.5);">
+      <img src="./assets/favicon.svg" alt="Nymph" class="w-[48%] max-w-[256px] sm:max-w-[384px] lg:max-w-[480px] opacity-0" style="filter: brightness(0) invert(1) drop-shadow(0 4px 20px rgba(0,0,0,0.5)); transform: scale(0.5);">
     </div>
 
     <!-- Hero Content (Text & Button) -->
@@ -1711,22 +1711,6 @@
         });
       }
 
-      // 4. Hero Content Entrance Animation
-      const heroContent = document.getElementById('hero-content');
-      if (heroContent) {
-        gsap.fromTo(heroContent.querySelectorAll(':scope > :not(.split)'), 
-          { y: 28, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            stagger: 0.15,
-            duration: 1,
-            ease: 'power3.out',
-            delay: 0.2
-          }
-        );
-      }
-
       // 5. ScrollTrigger Reveals for Collection Section
       if (typeof ScrollTrigger !== 'undefined') {
         const colHeader = document.getElementById('collection-header');
@@ -1862,7 +1846,7 @@
           });
           
           tl.to('#hero-logo-container img', { scale: 1.5, opacity: 0, duration: 1 })
-            .to('#hero-dark-overlay', { opacity: 0.7, duration: 1 }, "<")
+            .to('#hero-dark-overlay', { opacity: 0.85, duration: 1 }, "<")
             .to('.hero-text', { opacity: 1, y: 0, stagger: 0.2, duration: 1 }, "<0.2");
         } else {
           // 進場淡入效果 (Fade-in on scroll)
