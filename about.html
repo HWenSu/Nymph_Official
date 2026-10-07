@@ -464,116 +464,143 @@
   <script src="https://assets.codepen.io/16327/SplitText3.min.js"></script>
   <script src="https://assets.codepen.io/16327/CustomEase3.min.js"></script>
   
+  <!-- Lenis for Smooth Scrolling -->
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+
   <script>
     document.addEventListener("DOMContentLoaded", () => {
+      // Initialize Smooth Scroll
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // https://www.desmos.com/calculator/brs54l4xou
+        direction: 'vertical',
+        gestureDirection: 'vertical',
+        smooth: true,
+        mouseMultiplier: 1,
+        smoothTouch: false,
+        touchMultiplier: 2,
+        infinite: false,
+      });
+
+      // Integrate Lenis with GSAP ScrollTrigger
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+
       // Initialize GSAP plugins
       gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
       
-      // ------- Osmo [https://osmo.supply/] Ease ------- //
+      // ------- Osmo Ease ------- //
       CustomEase.create("osmo-ease","0.625, 0.05, 0, 1");
 
       const sections = document.querySelectorAll("section");
 
-      // We will select all text elements that need the reveal effect
-      // and apply the double-split technique for masking, which is the robust GSAP way to achieve this.
       document.fonts.ready.then(function () {
         
-        // Define all text elements we want to animate with the Osmo text reveal
+        // 1. Text Reveal Animation
         const textSelectors = [
-          sections[0] ? sections[0].querySelector(".z-10") : null, // Hero text
-          ...(sections[1] ? sections[1].querySelectorAll(".max-w-2xl > *") : []), // Four corners text
-          ...(sections[2] ? sections[2].querySelectorAll("h3, p") : []), // Brand story
-          ...(sections[3] ? sections[3].querySelectorAll(".absolute > h4, .absolute > p") : []), // Orbital text
-          sections[4] ? sections[4].querySelector("p") : null // Garden Magic heading
+          sections[0] ? sections[0].querySelector(".z-10") : null, 
+          ...(sections[1] ? sections[1].querySelectorAll(".max-w-2xl > *") : []), 
+          ...(sections[2] ? sections[2].querySelectorAll("h3, p") : []), 
+          ...(sections[3] ? sections[3].querySelectorAll(".absolute > h4, .absolute > p") : []), 
+          sections[4] ? sections[4].querySelector("p") : null 
         ].filter(Boolean);
 
         textSelectors.forEach((textNode) => {
-          // Double split technique for mask reveal
-          const childSplit = new SplitText(textNode, {
-            type: "lines",
-            linesClass: "split-child"
-          });
-          const parentSplit = new SplitText(textNode, {
-            type: "lines",
-            linesClass: "split-parent overflow-hidden"
-          });
+          const childSplit = new SplitText(textNode, { type: "lines", linesClass: "split-child" });
+          const parentSplit = new SplitText(textNode, { type: "lines", linesClass: "split-parent overflow-hidden" });
 
           gsap.fromTo(childSplit.lines, 
             { yPercent: 110 },
             {
-              yPercent: 0,
-              duration: 0.8,
-              stagger: 0.08,
-              ease: "osmo-ease",
-              scrollTrigger: {
-                trigger: textNode,
-                start: "top 85%"
-              }
+              yPercent: 0, duration: 0.8, stagger: 0.08, ease: "osmo-ease",
+              scrollTrigger: { trigger: textNode, start: "top 85%" }
             }
           );
         });
 
-        // Other non-text animations (images, corners)
-        if (sections[1]) {
-          const corners = sections[1].querySelectorAll("div.hidden.lg\\:block.absolute");
-          if (corners.length) {
-            gsap.from(corners, {
-              scale: 0.8, opacity: 0, duration: 1.2, stagger: 0.15, ease: "back.out(1.5)",
-              scrollTrigger: { trigger: sections[1], start: "top 65%" }
-            });
+        // 2. Parallax Animations for Images (Scrub: true)
+        
+        // Hero Section Parallax
+        if (sections[0]) {
+          const heroImg = sections[0].querySelector("img");
+          if(heroImg) {
+            gsap.fromTo(heroImg, 
+              { yPercent: -10, scale: 1.05 },
+              { yPercent: 10, ease: "none", scrollTrigger: { trigger: sections[0], start: "top top", end: "bottom top", scrub: true } }
+            );
           }
         }
 
+        // Four Corners Parallax
+        if (sections[1]) {
+          const corners = sections[1].querySelectorAll("div.hidden.lg\\:block.absolute");
+          corners.forEach((corner, i) => {
+            // Give different speeds to different corners
+            const speed = (i % 2 === 0) ? -15 : 15;
+            gsap.fromTo(corner,
+              { yPercent: speed },
+              { yPercent: -speed, ease: "none", scrollTrigger: { trigger: sections[1], start: "top bottom", end: "bottom top", scrub: true } }
+            );
+          });
+        }
+
+        // Brand Story Parallax
         if (sections[2]) {
           const rows = sections[2].querySelectorAll(".flex.flex-col.lg\\:flex-row");
-          rows.forEach((row) => {
+          rows.forEach((row, idx) => {
             const imgNode = row.querySelector("img.object-cover:not([src*='watermark'])");
             if (imgNode) {
-              gsap.from(imgNode, {
-                y: 50, opacity: 0, duration: 1.2, ease: "power3.out",
-                scrollTrigger: { trigger: row, start: "top 75%" }
+              const speed = idx === 0 ? 10 : -10;
+              gsap.fromTo(imgNode, { yPercent: -speed }, {
+                yPercent: speed, ease: "none",
+                scrollTrigger: { trigger: row, start: "top bottom", end: "bottom top", scrub: true }
               });
             }
           });
           const watermarks = sections[2].querySelectorAll("img[src*='watermark']");
           if (watermarks.length) {
-            gsap.to(watermarks, {
-              yPercent: 15, ease: "none",
+            gsap.fromTo(watermarks, { yPercent: -20 }, {
+              yPercent: 20, ease: "none",
               scrollTrigger: { trigger: sections[2], start: "top bottom", end: "bottom top", scrub: true }
             });
           }
         }
 
+        // Orbital Parallax
         if (sections[3]) {
           const orbital = sections[3].querySelector("img[alt='About Section 2 Orbital']");
           const frame20 = sections[3].querySelector("img[alt='Frame 20 Overlay']");
           if (orbital) {
-            gsap.from(orbital, {
-              rotation: 5, scale: 0.95, opacity: 0, duration: 2, ease: "power2.out",
-              scrollTrigger: { trigger: sections[3], start: "top 65%" }
+            gsap.fromTo(orbital, { yPercent: -10, rotation: -2 }, {
+              yPercent: 10, rotation: 2, ease: "none",
+              scrollTrigger: { trigger: sections[3], start: "top bottom", end: "bottom top", scrub: true }
             });
           }
           if (frame20) {
-            gsap.from(frame20, {
-              scale: 0.5, opacity: 0, duration: 1.2, delay: 0.5, ease: "back.out(2)",
-              scrollTrigger: { trigger: sections[3], start: "top 65%" }
+            gsap.fromTo(frame20, { yPercent: 25 }, {
+              yPercent: -25, ease: "none",
+              scrollTrigger: { trigger: sections[3], start: "top bottom", end: "bottom top", scrub: true }
             });
           }
         }
 
+        // Garden Magic Parallax
         if (sections[4]) {
           const bgImg = sections[4].querySelector("img[alt='About Section 3']");
           const overlayImg = sections[4].querySelector("img[alt='About Section 4']");
           if (bgImg) {
             gsap.fromTo(bgImg, 
-              { scale: 1.1, yPercent: -5 },
-              { scale: 1.1, yPercent: 5, ease: "none", scrollTrigger: { trigger: sections[4], start: "top bottom", end: "bottom top", scrub: true } }
+              { scale: 1.15, yPercent: -15 },
+              { yPercent: 15, ease: "none", scrollTrigger: { trigger: sections[4], start: "top bottom", end: "bottom top", scrub: true } }
             );
           }
           if (overlayImg) {
-            gsap.from(overlayImg, {
-              y: 80, rotation: -2, opacity: 0, duration: 1.5, ease: "power3.out",
-              scrollTrigger: { trigger: sections[4], start: "top 70%" }
+            gsap.fromTo(overlayImg, { yPercent: 20 }, {
+              yPercent: -20, ease: "none",
+              scrollTrigger: { trigger: sections[4], start: "top bottom", end: "bottom top", scrub: true }
             });
           }
         }
