@@ -134,7 +134,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
       
       <!-- ==================== SIDEBAR (Figma 88:489) ==================== -->
-      <aside class="lg:col-span-3 space-y-10 lg:sticky lg:top-28 lg:self-start lg:max-h-[calc(100vh-120px)] overflow-y-auto pr-2 scrollbar-hide">
+      <aside class="lg:col-span-3 space-y-6 lg:sticky lg:top-28 lg:self-start">
         
         <!-- Category Sidebar (Figma 88:1647) -->
         <div class="w-full">
@@ -145,66 +145,66 @@
             
             <!-- Category 1: 精油與香氛 (Expanded) -->
             <div class="py-2">
-              <button type="button" onclick="toggleSub(this)" class="shop-sidebar-btn w-full flex items-center justify-between text-left font-serif font-medium text-base text-[#435a44] hover:text-[#787e5e] transition-colors py-2 px-3 -mx-3 rounded-md">
+              <button type="button" onclick="toggleSub(this)" class="shop-sidebar-btn w-full flex items-center justify-between text-left font-serif font-medium text-base text-[#435a44] hover:text-[#787e5e] py-2 px-3 -mx-3">
                 <span>精油與香氛</span>
                 <span class="text-xs transition-transform duration-200 rotate-90">&gt;</span>
               </button>
               <div class="sub-list pt-2 pl-4 space-y-1 text-xs sm:text-sm text-[#78725c]">
-                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] transition-colors py-1.5 px-3 -mx-3 rounded-md" onclick="filterBySub('複方精油')">複方精油</div>
-                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] transition-colors py-1.5 px-3 -mx-3 rounded-md" onclick="filterBySub('單方精油')">單方精油</div>
-                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] transition-colors py-1.5 px-3 -mx-3 rounded-md" onclick="filterBySub('擴香石')">擴香石</div>
-                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] transition-colors py-1.5 px-3 -mx-3 rounded-md" onclick="filterBySub('香氛蠟燭')">香氛蠟燭</div>
+                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] py-1.5 px-3 -mx-3" onclick="filterBySub('複方精油')">複方精油</div>
+                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] py-1.5 px-3 -mx-3" onclick="filterBySub('單方精油')">單方精油</div>
+                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] py-1.5 px-3 -mx-3" onclick="filterBySub('擴香石')">擴香石</div>
+                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] py-1.5 px-3 -mx-3" onclick="filterBySub('香氛蠟燭')">香氛蠟燭</div>
               </div>
             </div>
 
             <!-- Category 2: 水晶礦石 -->
             <div class="py-2">
-              <button type="button" onclick="toggleSub(this)" class="shop-sidebar-btn w-full flex items-center justify-between text-left font-serif font-medium text-base text-[#435a44] hover:text-[#787e5e] transition-colors py-2 px-3 -mx-3 rounded-md">
+              <button type="button" onclick="toggleSub(this)" class="shop-sidebar-btn w-full flex items-center justify-between text-left font-serif font-medium text-base text-[#435a44] hover:text-[#787e5e] py-2 px-3 -mx-3">
                 <span>水晶礦石</span>
                 <span class="text-xs transition-transform duration-200">&gt;</span>
               </button>
               <div class="sub-list hidden pt-2 pl-4 space-y-1 text-xs sm:text-sm text-[#78725c]">
-                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] transition-colors py-1.5 px-3 -mx-3 rounded-md" onclick="filterBySub('原石系列')">原石系列</div>
-                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] transition-colors py-1.5 px-3 -mx-3 rounded-md" onclick="filterBySub('手鍊飾品')">手鍊飾品</div>
-                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] transition-colors py-1.5 px-3 -mx-3 rounded-md" onclick="filterBySub('淨化套組')">淨化套組</div>
+                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] py-1.5 px-3 -mx-3" onclick="filterBySub('原石系列')">原石系列</div>
+                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] py-1.5 px-3 -mx-3" onclick="filterBySub('手鍊飾品')">手鍊飾品</div>
+                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] py-1.5 px-3 -mx-3" onclick="filterBySub('淨化套組')">淨化套組</div>
               </div>
             </div>
 
             <!-- Category 3: 身體護理 -->
             <div class="py-2">
-              <button type="button" onclick="toggleSub(this)" class="shop-sidebar-btn w-full flex items-center justify-between text-left font-serif font-medium text-base text-[#435a44] hover:text-[#787e5e] transition-colors py-2 px-3 -mx-3 rounded-md">
+              <button type="button" onclick="toggleSub(this)" class="shop-sidebar-btn w-full flex items-center justify-between text-left font-serif font-medium text-base text-[#435a44] hover:text-[#787e5e] py-2 px-3 -mx-3">
                 <span>身體護理</span>
                 <span class="text-xs transition-transform duration-200">&gt;</span>
               </button>
               <div class="sub-list hidden pt-2 pl-4 space-y-1 text-xs sm:text-sm text-[#78725c]">
-                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] transition-colors py-1.5 px-3 -mx-3 rounded-md" onclick="filterBySub('精華液')">精華液</div>
-                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] transition-colors py-1.5 px-3 -mx-3 rounded-md" onclick="filterBySub('身體乳')">身體乳</div>
-                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] transition-colors py-1.5 px-3 -mx-3 rounded-md" onclick="filterBySub('沐浴用品')">沐浴用品</div>
+                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] py-1.5 px-3 -mx-3" onclick="filterBySub('精華液')">精華液</div>
+                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] py-1.5 px-3 -mx-3" onclick="filterBySub('身體乳')">身體乳</div>
+                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] py-1.5 px-3 -mx-3" onclick="filterBySub('沐浴用品')">沐浴用品</div>
               </div>
             </div>
 
             <!-- Category 4: 靈性工具 -->
             <div class="py-2">
-              <button type="button" onclick="toggleSub(this)" class="shop-sidebar-btn w-full flex items-center justify-between text-left font-serif font-medium text-base text-[#435a44] hover:text-[#787e5e] transition-colors py-2 px-3 -mx-3 rounded-md">
+              <button type="button" onclick="toggleSub(this)" class="shop-sidebar-btn w-full flex items-center justify-between text-left font-serif font-medium text-base text-[#435a44] hover:text-[#787e5e] py-2 px-3 -mx-3">
                 <span>靈性工具</span>
                 <span class="text-xs transition-transform duration-200">&gt;</span>
               </button>
               <div class="sub-list hidden pt-2 pl-4 space-y-1 text-xs sm:text-sm text-[#78725c]">
-                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] transition-colors py-1.5 px-3 -mx-3 rounded-md" onclick="filterBySub('塔羅牌')">塔羅牌</div>
-                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] transition-colors py-1.5 px-3 -mx-3 rounded-md" onclick="filterBySub('占卜水晶球')">占卜水晶球</div>
-                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] transition-colors py-1.5 px-3 -mx-3 rounded-md" onclick="filterBySub('靈擺')">靈擺</div>
+                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] py-1.5 px-3 -mx-3" onclick="filterBySub('塔羅牌')">塔羅牌</div>
+                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] py-1.5 px-3 -mx-3" onclick="filterBySub('占卜水晶球')">占卜水晶球</div>
+                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] py-1.5 px-3 -mx-3" onclick="filterBySub('靈擺')">靈擺</div>
               </div>
             </div>
 
             <!-- Category 5: 禮盒組合 -->
             <div class="py-2">
-              <button type="button" onclick="toggleSub(this)" class="shop-sidebar-btn w-full flex items-center justify-between text-left font-serif font-medium text-base text-[#435a44] hover:text-[#787e5e] transition-colors py-2 px-3 -mx-3 rounded-md">
+              <button type="button" onclick="toggleSub(this)" class="shop-sidebar-btn w-full flex items-center justify-between text-left font-serif font-medium text-base text-[#435a44] hover:text-[#787e5e] py-2 px-3 -mx-3">
                 <span>禮盒組合</span>
                 <span class="text-xs transition-transform duration-200">&gt;</span>
               </button>
               <div class="sub-list hidden pt-2 pl-4 space-y-1 text-xs sm:text-sm text-[#78725c]">
-                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] transition-colors py-1.5 px-3 -mx-3 rounded-md" onclick="filterBySub('節慶限定')">節慶限定禮盒</div>
-                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] transition-colors py-1.5 px-3 -mx-3 rounded-md" onclick="filterBySub('初心體驗')">初心體驗組</div>
+                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] py-1.5 px-3 -mx-3" onclick="filterBySub('節慶限定')">節慶限定禮盒</div>
+                <div class="shop-sidebar-link cursor-pointer hover:text-[#435a44] py-1.5 px-3 -mx-3" onclick="filterBySub('初心體驗')">初心體驗組</div>
               </div>
             </div>
 
@@ -769,18 +769,18 @@
         
         sidebarLinks.forEach(link => {
           link.addEventListener('mouseenter', () => {
+            gsap.set(link, { backgroundColor: '#FCFAF8' });
             gsap.to(link, { 
               x: 4, 
-              backgroundColor: '#eae7e0', 
               duration: 0.3, 
               ease: 'power2.out' 
             });
           });
           
           link.addEventListener('mouseleave', () => {
+            gsap.set(link, { backgroundColor: 'transparent' });
             gsap.to(link, { 
               x: 0, 
-              backgroundColor: 'transparent', 
               duration: 0.3, 
               ease: 'power2.out' 
             });
