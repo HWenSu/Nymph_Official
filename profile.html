@@ -120,8 +120,8 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
       
       <!-- ==================== LEFT: NAV SIDEBAR (Figma 90:223) ==================== -->
-      <aside class="lg:col-span-3">
-        <div class="bg-white/60 p-6 rounded-lg border border-[#d0cbb6]/60 shadow-sm flex flex-col items-center text-center">
+      <aside class="lg:col-span-3 lg:sticky lg:top-28 lg:self-start">
+        <div class="bg-white/60 p-6 rounded border border-[#d0cbb6]/60 shadow-sm flex flex-col items-center text-center">
           
           <!-- Avatar (Figma 90:225) -->
           <div class="w-20 h-20 rounded-full overflow-hidden mb-4 shadow-sm border border-[#d0cbb6]">
@@ -170,18 +170,8 @@
       <!-- ==================== RIGHT: CONTENT PANE (Figma 90:248) ==================== -->
       <section class="lg:col-span-9 space-y-6">
         
-        <!-- Header (Figma 90:249) -->
-        <div>
-          <h1 class="font-serif font-normal text-3xl sm:text-4xl text-[#1c1c1a] mb-2">
-            個人資料
-          </h1>
-          <p class="font-sans text-sm text-[#78725c]">
-            管理您的基本帳戶資訊與配送地址
-          </p>
-        </div>
-
         <!-- Form Card Container (Figma 90:252) -->
-        <div class="bg-white p-6 sm:p-10 rounded-lg border border-[#d0cbb6]/60 shadow-sm space-y-8">
+        <div class="bg-white p-6 sm:p-10 rounded border border-[#d0cbb6]/60 shadow-sm space-y-8">
           
           <!-- Avatar Upload Header (Figma 90:253) -->
           <div class="flex flex-col sm:flex-row items-center sm:items-center gap-6">
@@ -208,11 +198,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <label for="name-zh" class="block font-sans text-sm font-medium text-[#1c1c1a] mb-2">中文姓名</label>
-                <input type="text" id="name-zh" value="林南舒" required class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] transition-colors">
+                <input type="text" id="name-zh" value="林南舒" required class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors">
               </div>
               <div>
                 <label for="name-en" class="block font-sans text-sm font-medium text-[#1c1c1a] mb-2">英文姓名</label>
-                <input type="text" id="name-en" value="Nanshu Lin" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] transition-colors">
+                <input type="text" id="name-en" value="Nanshu Lin" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors">
               </div>
             </div>
 
@@ -224,7 +214,7 @@
               </div>
               <div>
                 <label for="phone" class="block font-sans text-sm font-medium text-[#1c1c1a] mb-2">聯絡電話</label>
-                <input type="tel" id="phone" value="0912-345-678" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] transition-colors">
+                <input type="tel" id="phone" value="0912-345-678" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors">
               </div>
             </div>
 
@@ -232,18 +222,18 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <label for="birthday" class="block font-sans text-sm font-medium text-[#1c1c1a] mb-2">出生日期</label>
-                <input type="text" id="birthday" value="1995 / 10 / 12" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] transition-colors">
+                <input type="text" id="birthday" value="1995 / 10 / 12" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors">
               </div>
               <div>
                 <label for="gender" class="block font-sans text-sm font-medium text-[#1c1c1a] mb-2">性別</label>
-                <input type="text" id="gender" value="女性" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] transition-colors">
+                <input type="text" id="gender" value="女性" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors">
               </div>
             </div>
 
             <!-- Row 4: 預設收件地址 (Full Width) -->
             <div>
               <label for="address" class="block font-sans text-sm font-medium text-[#1c1c1a] mb-2">預設收件地址</label>
-              <input type="text" id="address" value="台北市大安區新生南路三段 99 號 4 樓" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] transition-colors">
+              <input type="text" id="address" value="台北市大安區新生南路三段 99 號 4 樓" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors">
             </div>
 
             <!-- Action Buttons (Figma 90:291) -->

@@ -120,8 +120,8 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
       
       <!-- ==================== LEFT: NAV SIDEBAR (Figma 90:375) ==================== -->
-      <aside class="lg:col-span-3">
-        <div class="bg-white/60 p-6 rounded-lg border border-[#d0cbb6]/60 shadow-sm flex flex-col items-center text-center">
+      <aside class="lg:col-span-3 lg:sticky lg:top-28 lg:self-start">
+        <div class="bg-white/60 p-6 rounded border border-[#d0cbb6]/60 shadow-sm flex flex-col items-center text-center">
           
           <!-- Avatar -->
           <div class="w-20 h-20 rounded-full overflow-hidden mb-4 shadow-sm border border-[#d0cbb6]">
@@ -167,18 +167,8 @@
       <!-- ==================== RIGHT: ORDERS TABLE (Figma 90:398) ==================== -->
       <section class="lg:col-span-9 space-y-6">
         
-        <!-- Header -->
-        <div>
-          <h1 class="font-serif font-normal text-3xl sm:text-4xl text-[#1c1c1a] mb-2">
-            我的訂單
-          </h1>
-          <p class="font-sans text-sm text-[#78725c]">
-            查詢您的購買記錄、課程兌換與出貨狀態
-          </p>
-        </div>
-
         <!-- Orders Table Container (Figma 90:402) -->
-        <div class="bg-white rounded-lg border border-[#d0cbb6]/60 shadow-sm overflow-hidden">
+        <div class="bg-white rounded border border-[#d0cbb6]/60 shadow-sm overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse font-sans">
               

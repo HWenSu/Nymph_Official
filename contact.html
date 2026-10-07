@@ -120,8 +120,8 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
       
       <!-- ==================== LEFT: NAV SIDEBAR (Figma 90:520) ==================== -->
-      <aside class="lg:col-span-3">
-        <div class="bg-white/60 p-6 rounded-lg border border-[#d0cbb6]/60 shadow-sm flex flex-col items-center text-center">
+      <aside class="lg:col-span-3 lg:sticky lg:top-28 lg:self-start">
+        <div class="bg-white/60 p-6 rounded border border-[#d0cbb6]/60 shadow-sm flex flex-col items-center text-center">
           
           <!-- Avatar (Figma 90:522) -->
           <div class="w-20 h-20 rounded-full overflow-hidden mb-4 shadow-sm border border-[#d0cbb6]">
@@ -170,21 +170,11 @@
       <!-- ==================== RIGHT: CONTENT PANE (Figma 90:545) ==================== -->
       <section class="lg:col-span-9 space-y-6">
         
-        <!-- Header (Figma 90:546) -->
-        <div>
-          <h1 class="font-serif font-normal text-3xl sm:text-4xl text-[#1c1c1a] mb-2">
-            聯絡客服
-          </h1>
-          <p class="font-sans text-sm text-[#78725c]">
-            為您解答關於心靈課程、水晶保養消磁或訂單派送的任何疑問
-          </p>
-        </div>
-
         <!-- Support Columns (Figma 90:549) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
           <!-- ==================== LEFT COLUMN: 諮詢表單 (Figma 90:550) ==================== -->
-          <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-lg border border-[#d0cbb6]/60 shadow-sm">
+          <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded border border-[#d0cbb6]/60 shadow-sm">
             <h2 class="font-serif font-medium text-xl text-[#1c1c1a] mb-6">
               諮詢表單
             </h2>
@@ -196,7 +186,7 @@
                   問題類型
                 </label>
                 <div class="relative">
-                  <select id="support-category" required class="w-full appearance-none px-4 py-2.5 bg-[#fdfbf7] border border-[#d0cbb6] rounded text-sm text-[#1c1c1a] focus:outline-none focus:border-[#435a44] cursor-pointer pr-10 transition-colors">
+                  <select id="support-category" required class="w-full appearance-none px-4 py-2.5 bg-[#fdfbf7] border border-[#d0cbb6] rounded text-sm text-[#1c1c1a] focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] cursor-pointer pr-10 transition-colors">
                     <option value="course" selected>課程播放與觀看問題</option>
                     <option value="crystal">水晶消磁與能量日常養護</option>
                     <option value="shipping">商品出貨與物流進度查詢</option>
@@ -216,7 +206,7 @@
                 <label for="support-subject" class="block text-xs font-medium text-[#435a44] mb-1.5">
                   主旨
                 </label>
-                <input id="support-subject" type="text" required placeholder="輸入說明問題的主旨..." class="w-full px-4 py-2.5 bg-[#fdfbf7] border border-[#d0cbb6] rounded text-sm text-[#1c1c1a] placeholder:text-[#78725c]/50 focus:outline-none focus:border-[#435a44] transition-colors">
+                <input id="support-subject" type="text" required placeholder="輸入說明問題的主旨..." class="w-full px-4 py-2.5 bg-[#fdfbf7] border border-[#d0cbb6] rounded text-sm text-[#1c1c1a] placeholder:text-[#78725c]/50 focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors">
               </div>
 
               <!-- 詳細訊息內容 (Figma 90:562) -->
@@ -224,7 +214,7 @@
                 <label for="support-details" class="block text-xs font-medium text-[#435a44] mb-1.5">
                   詳細訊息內容
                 </label>
-                <textarea id="support-details" rows="5" required placeholder="請提供您的詳細遭遇，包含章節單元、瀏覽器類型或您的具體需求，我們將在 24 小時內儘速回覆..." class="w-full px-4 py-2.5 bg-[#fdfbf7] border border-[#d0cbb6] rounded text-sm text-[#1c1c1a] placeholder:text-[#78725c]/50 focus:outline-none focus:border-[#435a44] transition-colors resize-y leading-relaxed"></textarea>
+                <textarea id="support-details" rows="5" required placeholder="請提供您的詳細遭遇，包含章節單元、瀏覽器類型或您的具體需求，我們將在 24 小時內儘速回覆..." class="w-full px-4 py-2.5 bg-[#fdfbf7] border border-[#d0cbb6] rounded text-sm text-[#1c1c1a] placeholder:text-[#78725c]/50 focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors resize-y leading-relaxed"></textarea>
               </div>
 
               <!-- 上傳附件 Attachment (選填) (Figma 90:566) -->
@@ -251,7 +241,7 @@
           </div>
 
           <!-- ==================== RIGHT COLUMN: 常見問題精選 Quick FAQ (Figma 90:574) ==================== -->
-          <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-lg border border-[#d0cbb6]/60 shadow-sm flex flex-col justify-between">
+          <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded border border-[#d0cbb6]/60 shadow-sm flex flex-col justify-between">
             <div>
               <!-- Header (Figma 90:575) -->
               <h2 class="font-serif font-medium text-xl text-[#1c1c1a] mb-1">
