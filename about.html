@@ -468,10 +468,21 @@
 
       const sections = document.querySelectorAll("section");
 
+      // Helper function for the signature text animation
+      const textAnimProps = {
+        y: 100,
+        opacity: 0,
+        ease: "power4.out",
+        duration: 1.8,
+        skewY: 7,
+        stagger: { amount: 0.3 }
+      };
+
       // --- Section 1: Hero ---
       if (sections[0]) {
         gsap.from(sections[0].querySelector(".z-10"), {
-          y: 40, opacity: 0, duration: 1.2, ease: "power3.out",
+          ...textAnimProps,
+          delay: 0.5,
           scrollTrigger: { trigger: sections[0], start: "top center" }
         });
       }
@@ -479,9 +490,8 @@
       // --- Section 2: Four Corners & Wordmark ---
       if (sections[1]) {
         const corners = sections[1].querySelectorAll("div.hidden.lg\\:block.absolute");
-        const wordmark = sections[1].querySelector(".max-w-2xl");
+        const wordmarkElements = sections[1].querySelectorAll(".max-w-2xl > *"); // animate children
 
-        // Animate corners scaling in
         if (corners.length) {
           gsap.from(corners, {
             scale: 0.8, opacity: 0, duration: 1.2, stagger: 0.15, ease: "back.out(1.5)",
@@ -489,10 +499,10 @@
           });
         }
         
-        // Animate center wordmark fading up
-        if (wordmark) {
-          gsap.from(wordmark, {
-            y: 40, opacity: 0, duration: 1.2, delay: 0.3, ease: "power3.out",
+        if (wordmarkElements.length) {
+          gsap.from(wordmarkElements, {
+            ...textAnimProps,
+            delay: 0.3,
             scrollTrigger: { trigger: sections[1], start: "top 65%" }
           });
         }
@@ -502,10 +512,22 @@
       if (sections[2]) {
         const rows = sections[2].querySelectorAll(".flex.flex-col.lg\\:flex-row");
         rows.forEach((row, index) => {
-          gsap.from(row, {
-            y: 50, opacity: 0, duration: 1.2, ease: "power3.out",
-            scrollTrigger: { trigger: row, start: "top 75%" }
-          });
+          const textNodes = row.querySelectorAll("h3, p");
+          const imgNode = row.querySelector("img.object-cover:not([src*='watermark'])");
+          
+          if (imgNode) {
+            gsap.from(imgNode, {
+              y: 50, opacity: 0, duration: 1.2, ease: "power3.out",
+              scrollTrigger: { trigger: row, start: "top 75%" }
+            });
+          }
+          if (textNodes.length) {
+            gsap.from(textNodes, {
+              ...textAnimProps,
+              delay: 0.2,
+              scrollTrigger: { trigger: row, start: "top 75%" }
+            });
+          }
         });
 
         // Slight parallax for watermarks
@@ -540,8 +562,9 @@
 
         if (textBlocks.length) {
           textBlocks.forEach((textNode) => {
-            gsap.from(textNode.parentElement, {
-              y: 20, opacity: 0, duration: 1, stagger: 0.15, delay: 0.8, ease: "power2.out",
+            gsap.from([textNode, textNode.nextElementSibling], {
+              ...textAnimProps,
+              delay: 0.5,
               scrollTrigger: { trigger: sections[3], start: "top 65%" }
             });
           });
@@ -555,7 +578,6 @@
         const heading = sections[4].querySelector("p");
 
         if (bgImg) {
-          // Parallax background
           gsap.fromTo(bgImg, 
             { scale: 1.1, yPercent: -5 },
             { scale: 1.1, yPercent: 5, ease: "none", scrollTrigger: { trigger: sections[4], start: "top bottom", end: "bottom top", scrub: true } }
@@ -571,7 +593,8 @@
 
         if (heading) {
           gsap.from(heading, {
-            y: 40, opacity: 0, duration: 1.2, delay: 0.4, ease: "power3.out",
+            ...textAnimProps,
+            delay: 0.4,
             scrollTrigger: { trigger: sections[4], start: "top 70%" }
           });
         }
