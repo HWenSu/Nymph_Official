@@ -120,20 +120,24 @@
       <div class="flex items-center gap-6 sm:gap-10">
         
         <!-- Price Range Slider -->
-        <div class="hidden sm:block w-[180px] lg:w-[240px]">
-          <div class="flex items-center justify-between text-xs text-[#787e5e] font-sans font-medium mb-2.5">
-            <span id="price-min-label">NT$ 300</span>
-            <span class="font-serif font-medium text-sm text-[#435a44] px-2">價格區間</span>
-            <span id="price-max-label">NT$ 3,000</span>
-          </div>
-          <!-- Custom Dual Slider -->
-          <div class="relative w-full h-1.5 bg-[#d0cbb6] rounded-full">
-            <div id="price-slider-track" class="absolute h-full bg-[#787e5e] rounded-full left-[10%] right-[30%]"></div>
-            <input type="range" min="300" max="3000" value="300" id="slider-min" oninput="updatePriceSlider()" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer pointer-events-auto">
-            <input type="range" min="300" max="3000" value="3000" id="slider-max" oninput="updatePriceSlider()" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer pointer-events-auto">
-            <!-- Visual Handles -->
-            <div id="handle-min" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#787e5e] border-[1.5px] border-[#ece9e3] shadow-sm pointer-events-none left-[10%]"></div>
-            <div id="handle-max" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#787e5e] border-[1.5px] border-[#ece9e3] shadow-sm pointer-events-none left-[70%]"></div>
+        <div class="hidden sm:flex items-center gap-4 pt-1.5">
+          <!-- Title on Left -->
+          <span class="font-serif font-medium text-[15px] text-[#435a44] whitespace-nowrap pt-2.5">價格區間</span>
+          
+          <div class="w-[140px] lg:w-[180px]">
+            <div class="flex items-center justify-between text-[11px] text-[#787e5e] font-sans font-medium mb-1.5 px-0.5">
+              <span id="price-min-label">NT$ 300</span>
+              <span id="price-max-label">NT$ 3,000</span>
+            </div>
+            <!-- Custom Dual Slider -->
+            <div class="relative w-full h-1.5 bg-[#d0cbb6] rounded-full">
+              <div id="price-slider-track" class="absolute h-full bg-[#787e5e] rounded-full left-[10%] right-[30%]"></div>
+              <input type="range" min="300" max="3000" value="300" id="slider-min" oninput="updatePriceSlider()" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer pointer-events-auto">
+              <input type="range" min="300" max="3000" value="3000" id="slider-max" oninput="updatePriceSlider()" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer pointer-events-auto">
+              <!-- Visual Handles -->
+              <div id="handle-min" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#787e5e] border-[1.5px] border-[#ece9e3] shadow-sm pointer-events-none left-[10%]"></div>
+              <div id="handle-max" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#787e5e] border-[1.5px] border-[#ece9e3] shadow-sm pointer-events-none left-[70%]"></div>
+            </div>
           </div>
         </div>
 
