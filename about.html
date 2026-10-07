@@ -477,23 +477,33 @@
       document.fonts.ready.then(function () {
         
         // 1. Text Reveal Animation
-        const textSelectors = [
-          sections[0] ? sections[0].querySelector(".z-10") : null, 
-          ...(sections[1] ? sections[1].querySelectorAll(".max-w-2xl > *") : []), 
-          ...(sections[2] ? sections[2].querySelectorAll("h3, p") : []), 
-          ...(sections[3] ? sections[3].querySelectorAll(".absolute > h4, .absolute > p") : []), 
-          sections[4] ? sections[4].querySelector("p") : null 
-        ].filter(Boolean);
+        // Only target actual text elements to avoid breaking flex layouts and images
+        const textNodes = document.querySelectorAll("section h1, section h2, section h3, section h4, section p");
 
-        textSelectors.forEach((textNode) => {
-          const childSplit = new SplitText(textNode, { type: "lines", linesClass: "split-child" });
-          const parentSplit = new SplitText(textNode, { type: "lines", linesClass: "split-parent overflow-hidden" });
+        textNodes.forEach((node) => {
+          // Double split technique for mask reveal
+          const childSplit = new SplitText(node, {
+            type: "lines",
+            linesClass: "split-child"
+          });
+          const parentSplit = new SplitText(node, {
+            type: "lines",
+            linesClass: "split-parent overflow-hidden" // Tailwind class for overflow: hidden
+          });
 
+          // Animate the inner lines (childSplit.lines) to slide up from below the parent mask
           gsap.fromTo(childSplit.lines, 
             { yPercent: 110 },
             {
-              yPercent: 0, duration: 0.8, stagger: 0.08, ease: "osmo-ease",
-              scrollTrigger: { trigger: textNode, start: "top 85%" }
+              yPercent: 0,
+              duration: 1.2,
+              stagger: 0.1,
+              ease: "osmo-ease",
+              scrollTrigger: {
+                trigger: node,
+                start: "top 90%", // Trigger slightly earlier to ensure it appears
+                toggleActions: "play none none reverse" // Optional: allows replay if scrolled back
+              }
             }
           );
         });
