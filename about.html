@@ -458,5 +458,127 @@
   <!-- Shared Cart Drawer & App Logic -->
   <script src="./assets/app.js"></script>
 
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      const sections = document.querySelectorAll("section");
+
+      // --- Section 1: Hero ---
+      if (sections[0]) {
+        gsap.from(sections[0].querySelector(".z-10"), {
+          y: 40, opacity: 0, duration: 1.2, ease: "power3.out",
+          scrollTrigger: { trigger: sections[0], start: "top center" }
+        });
+      }
+
+      // --- Section 2: Four Corners & Wordmark ---
+      if (sections[1]) {
+        const corners = sections[1].querySelectorAll("div.hidden.lg\\:block.absolute");
+        const wordmark = sections[1].querySelector(".max-w-2xl");
+
+        // Animate corners scaling in
+        if (corners.length) {
+          gsap.from(corners, {
+            scale: 0.8, opacity: 0, duration: 1.2, stagger: 0.15, ease: "back.out(1.5)",
+            scrollTrigger: { trigger: sections[1], start: "top 65%" }
+          });
+        }
+        
+        // Animate center wordmark fading up
+        if (wordmark) {
+          gsap.from(wordmark, {
+            y: 40, opacity: 0, duration: 1.2, delay: 0.3, ease: "power3.out",
+            scrollTrigger: { trigger: sections[1], start: "top 65%" }
+          });
+        }
+      }
+
+      // --- Section 3: Brand Story ---
+      if (sections[2]) {
+        const rows = sections[2].querySelectorAll(".flex.flex-col.lg\\:flex-row");
+        rows.forEach((row, index) => {
+          gsap.from(row, {
+            y: 50, opacity: 0, duration: 1.2, ease: "power3.out",
+            scrollTrigger: { trigger: row, start: "top 75%" }
+          });
+        });
+
+        // Slight parallax for watermarks
+        const watermarks = sections[2].querySelectorAll("img[src*='watermark']");
+        if (watermarks.length) {
+          gsap.to(watermarks, {
+            yPercent: 15, ease: "none",
+            scrollTrigger: { trigger: sections[2], start: "top bottom", end: "bottom top", scrub: true }
+          });
+        }
+      }
+
+      // --- Section 4: About BG 2 (Orbital) ---
+      if (sections[3]) {
+        const orbital = sections[3].querySelector("img[alt='About Section 2 Orbital']");
+        const frame20 = sections[3].querySelector("img[alt='Frame 20 Overlay']");
+        const textBlocks = sections[3].querySelectorAll(".absolute > h4");
+        
+        if (orbital) {
+          gsap.from(orbital, {
+            rotation: 5, scale: 0.95, opacity: 0, duration: 2, ease: "power2.out",
+            scrollTrigger: { trigger: sections[3], start: "top 65%" }
+          });
+        }
+        
+        if (frame20) {
+          gsap.from(frame20, {
+            scale: 0.5, opacity: 0, duration: 1.2, delay: 0.5, ease: "back.out(2)",
+            scrollTrigger: { trigger: sections[3], start: "top 65%" }
+          });
+        }
+
+        if (textBlocks.length) {
+          textBlocks.forEach((textNode) => {
+            gsap.from(textNode.parentElement, {
+              y: 20, opacity: 0, duration: 1, stagger: 0.15, delay: 0.8, ease: "power2.out",
+              scrollTrigger: { trigger: sections[3], start: "top 65%" }
+            });
+          });
+        }
+      }
+
+      // --- Section 5: Garden Magic ---
+      if (sections[4]) {
+        const bgImg = sections[4].querySelector("img[alt='About Section 3']");
+        const overlayImg = sections[4].querySelector("img[alt='About Section 4']");
+        const heading = sections[4].querySelector("p");
+
+        if (bgImg) {
+          // Parallax background
+          gsap.fromTo(bgImg, 
+            { scale: 1.1, yPercent: -5 },
+            { scale: 1.1, yPercent: 5, ease: "none", scrollTrigger: { trigger: sections[4], start: "top bottom", end: "bottom top", scrub: true } }
+          );
+        }
+
+        if (overlayImg) {
+          gsap.from(overlayImg, {
+            y: 80, rotation: -2, opacity: 0, duration: 1.5, ease: "power3.out",
+            scrollTrigger: { trigger: sections[4], start: "top 70%" }
+          });
+        }
+
+        if (heading) {
+          gsap.from(heading, {
+            y: 40, opacity: 0, duration: 1.2, delay: 0.4, ease: "power3.out",
+            scrollTrigger: { trigger: sections[4], start: "top 70%" }
+          });
+        }
+      }
+
+    });
+  </script>
+
 </body>
 </html>
