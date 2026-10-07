@@ -18,6 +18,15 @@
 
   <!-- Site Header Component Styles -->
   <link rel="stylesheet" href="./assets/header.css">
+  
+  <style>
+    /* Prevent SplitText mask from cutting off english text descenders (g, y, p, j, q) */
+    .line-mask {
+      padding-bottom: 0.25em;
+      margin-bottom: -0.25em;
+    }
+  </style>
+
   <script>
     tailwind.config = {
       theme: {
