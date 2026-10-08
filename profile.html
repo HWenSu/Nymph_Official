@@ -105,22 +105,24 @@
   </header>
 
   <!-- ==================== MAIN PROFILE CONTENT (Figma 90:183) ==================== -->
-  <main class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 pt-8 sm:pt-12 pb-20 flex-1 w-full">
+  <main class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 py-8 flex-1 w-full">
     
     <!-- Breadcrumb (Figma 90:213) -->
-    <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#787e5e] font-sans mb-8">
-      <a href="index.html" class="hover:underline">首頁</a>
-      <span>/</span>
-      <span class="text-[#787e5e]">會員中心</span>
-      <span>/</span>
-      <span class="text-[#435a44] font-medium">個人資料</span>
-    </nav>
+    <div class="sticky top-0 z-40 bg-[#ece9e3] flex items-center justify-between pb-4 pt-4 -mt-4 mb-5 border-b border-[#d0cbb6]/60">
+      <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#787e5e] font-sans">
+        <a href="index.html" class="hover:underline">首頁</a>
+        <span>/</span>
+        <span class="text-[#787e5e]">會員中心</span>
+        <span>/</span>
+        <span class="text-[#435a44] font-medium">個人資料</span>
+      </nav>
+    </div>
 
     <!-- Dashboard Columns (Figma 90:222) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
       
       <!-- ==================== LEFT: NAV SIDEBAR (Figma 90:223) ==================== -->
-      <aside class="lg:col-span-3 lg:sticky lg:top-28 lg:self-start">
+      <aside class="lg:col-span-3 lg:sticky lg:top-[72px] lg:self-start">
         <div class="bg-white/60 p-6 rounded border border-[#d0cbb6]/60 shadow-sm flex flex-col items-center text-center">
           
           <!-- Avatar (Figma 90:225) -->
