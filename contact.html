@@ -123,7 +123,7 @@
       
       <!-- ==================== LEFT: NAV SIDEBAR (Figma 90:520) ==================== -->
       <aside class="lg:col-span-3 lg:sticky lg:top-[72px] lg:self-start">
-        <div class="bg-white/60 p-6 rounded border border-[#d0cbb6]/60 shadow-sm flex flex-col items-center text-center">
+        <div class="bg-white/60 p-6 rounded-none border border-[#d0cbb6]/60 shadow-sm flex flex-col items-center text-center">
           
           <!-- Avatar (Figma 90:522) -->
           <div class="w-20 h-20 rounded-full overflow-hidden mb-4 shadow-sm border border-[#d0cbb6]">
@@ -142,17 +142,17 @@
           <!-- Nav List (Figma 90:527) -->
           <div class="w-full space-y-2 text-left font-sans text-sm">
             <!-- 個人資料 -->
-            <a href="profile.html" class="block px-4 py-2.5 rounded hover:bg-white/50 text-[#78725c] hover:text-[#435a44] transition-colors">
+            <a href="profile.html" class="block px-4 py-2.5 rounded-none hover:bg-white/50 text-[#78725c] hover:text-[#435a44] transition-colors">
               <span class="text-sm">個人資料</span>
             </a>
             
             <!-- 我的訂單 -->
-            <a href="orders.html" class="block px-4 py-2.5 rounded hover:bg-white/50 text-[#78725c] hover:text-[#435a44] transition-colors">
+            <a href="orders.html" class="block px-4 py-2.5 rounded-none hover:bg-white/50 text-[#78725c] hover:text-[#435a44] transition-colors">
               <span class="text-sm">我的訂單</span>
             </a>
 
             <!-- Active: 聯絡客服 -->
-            <a href="contact.html" class="block px-4 py-2.5 rounded bg-white shadow-sm border-l-4 border-[#435a44] text-[#435a44] font-medium">
+            <a href="contact.html" class="block px-4 py-2.5 rounded-none bg-white shadow-sm border-l-4 border-[#435a44] text-[#435a44] font-medium">
               <span class="text-sm">聯絡客服</span>
             </a>
           </div>
@@ -167,7 +167,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
           <!-- ==================== LEFT COLUMN: 諮詢表單 (Figma 90:550) ==================== -->
-          <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded border border-[#d0cbb6]/60 shadow-sm">
+          <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-none border border-[#d0cbb6]/60 shadow-sm">
             <h2 class="font-serif font-medium text-xl text-[#1c1c1a] mb-6">
               諮詢表單
             </h2>
@@ -179,7 +179,7 @@
                   問題類型
                 </label>
                 <div class="relative">
-                  <select id="support-category" required class="w-full appearance-none px-4 py-2.5 bg-[#fdfbf7] border border-[#d0cbb6] rounded text-sm text-[#1c1c1a] focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] cursor-pointer pr-10 transition-colors">
+                  <select id="support-category" required class="w-full appearance-none px-4 py-2.5 bg-[#fdfbf7] border border-[#d0cbb6] rounded-none text-sm text-[#1c1c1a] focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] cursor-pointer pr-10 transition-colors">
                     <option value="course" selected>課程播放與觀看問題</option>
                     <option value="crystal">水晶消磁與能量日常養護</option>
                     <option value="shipping">商品出貨與物流進度查詢</option>
@@ -199,7 +199,7 @@
                 <label for="support-subject" class="block text-xs font-medium text-[#435a44] mb-1.5">
                   主旨
                 </label>
-                <input id="support-subject" type="text" required placeholder="輸入說明問題的主旨..." class="w-full px-4 py-2.5 bg-[#fdfbf7] border border-[#d0cbb6] rounded text-sm text-[#1c1c1a] placeholder:text-[#78725c]/50 focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors">
+                <input id="support-subject" type="text" required placeholder="輸入說明問題的主旨..." class="w-full px-4 py-2.5 bg-[#fdfbf7] border border-[#d0cbb6] rounded-none text-sm text-[#1c1c1a] placeholder:text-[#78725c]/50 focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors">
               </div>
 
               <!-- 詳細訊息內容 (Figma 90:562) -->
@@ -207,7 +207,7 @@
                 <label for="support-details" class="block text-xs font-medium text-[#435a44] mb-1.5">
                   詳細訊息內容
                 </label>
-                <textarea id="support-details" rows="5" required placeholder="請提供您的詳細遭遇，包含章節單元、瀏覽器類型或您的具體需求，我們將在 24 小時內儘速回覆..." class="w-full px-4 py-2.5 bg-[#fdfbf7] border border-[#d0cbb6] rounded text-sm text-[#1c1c1a] placeholder:text-[#78725c]/50 focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors resize-y leading-relaxed"></textarea>
+                <textarea id="support-details" rows="5" required placeholder="請提供您的詳細遭遇，包含章節單元、瀏覽器類型或您的具體需求，我們將在 24 小時內儘速回覆..." class="w-full px-4 py-2.5 bg-[#fdfbf7] border border-[#d0cbb6] rounded-none text-sm text-[#1c1c1a] placeholder:text-[#78725c]/50 focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors resize-y leading-relaxed"></textarea>
               </div>
 
               <!-- 上傳附件 Attachment (選填) (Figma 90:566) -->
@@ -215,7 +215,7 @@
                 <label class="block text-xs font-medium text-[#435a44] mb-1.5">
                   上傳附件 Attachment (選填)
                 </label>
-                <div id="dropzone" onclick="document.getElementById('file-upload-input').click()" class="border-2 border-dashed border-[#d0cbb6] hover:border-[#435a44] rounded p-4 text-center cursor-pointer bg-[#fdfbf7]/50 hover:bg-[#fdfbf7] transition-all flex items-center justify-center gap-2 text-xs text-[#78725c]">
+                <div id="dropzone" onclick="document.getElementById('file-upload-input').click()" class="border-2 border-dashed border-[#d0cbb6] hover:border-[#435a44] rounded-none p-4 text-center cursor-pointer bg-[#fdfbf7]/50 hover:bg-[#fdfbf7] transition-all flex items-center justify-center gap-2 text-xs text-[#78725c]">
                   <svg class="w-4 h-4 text-[#787e5e] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
                   </svg>
@@ -234,7 +234,7 @@
           </div>
 
           <!-- ==================== RIGHT COLUMN: 常見問題精選 Quick FAQ (Figma 90:574) ==================== -->
-          <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded border border-[#d0cbb6]/60 shadow-sm flex flex-col justify-between">
+          <div class="lg:col-span-5 bg-white p-6 sm:p-8 rounded-none border border-[#d0cbb6]/60 shadow-sm flex flex-col justify-between">
             <div>
               <!-- Header (Figma 90:575) -->
               <h2 class="font-serif font-medium text-xl text-[#1c1c1a] mb-1">
@@ -290,13 +290,13 @@
                 如果問題非常緊急，您也可以透過 LINE 官方帳號 <span class="text-[#435a44] font-medium">@nymph.tw</span> (工作日 10:00 - 18:00) 尋求即時線上客服協助。
               </p>
               <div class="flex items-center gap-3">
-                <a href="https://line.me" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#435a44]/10 text-[#435a44] text-xs font-medium hover:bg-[#435a44]/20 transition-colors">
+                <a href="https://line.me" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[#435a44]/10 text-[#435a44] text-xs font-medium hover:bg-[#435a44]/20 transition-colors">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2C6.48 2 2 5.82 2 10.53c0 2.96 1.76 5.56 4.41 7.08l-.66 2.46a.5.5 0 00.74.54l3.18-1.74c.75.14 1.53.22 2.33.22 5.52 0 10-3.82 10-8.53S17.52 2 12 2z"/>
                   </svg>
                   LINE 客服諮詢
                 </a>
-                <a href="mailto:service@nymph.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#fdfbf7] border border-[#d0cbb6] text-[#78725c] text-xs hover:border-[#435a44] hover:text-[#435a44] transition-colors">
+                <a href="mailto:service@nymph.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[#fdfbf7] border border-[#d0cbb6] text-[#78725c] text-xs hover:border-[#435a44] hover:text-[#435a44] transition-colors">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                   </svg>
