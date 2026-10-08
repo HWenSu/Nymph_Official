@@ -473,3 +473,57 @@ if (typeof MutationObserver !== 'undefined') {
   }
 }
 
+
+// Search Modal Logic
+function openSearchModal() {
+  const modal = document.getElementById('search-modal');
+  const content = document.getElementById('search-modal-content');
+  const suggestions = document.getElementById('search-modal-suggestions');
+  const input = modal?.querySelector('input[name="q"]');
+  
+  if (modal && content) {
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100');
+    content.classList.remove('-translate-y-8');
+    content.classList.add('translate-y-0');
+    if (suggestions) {
+      suggestions.classList.remove('opacity-0');
+      suggestions.classList.add('opacity-100');
+    }
+    document.body.classList.add('overflow-hidden');
+    if (input) {
+      setTimeout(() => input.focus(), 300);
+    }
+  }
+}
+
+function closeSearchModal() {
+  const modal = document.getElementById('search-modal');
+  const content = document.getElementById('search-modal-content');
+  const suggestions = document.getElementById('search-modal-suggestions');
+  
+  if (modal && content) {
+    modal.classList.add('opacity-0', 'pointer-events-none');
+    modal.classList.remove('opacity-100');
+    content.classList.add('-translate-y-8');
+    content.classList.remove('translate-y-0');
+    if (suggestions) {
+      suggestions.classList.add('opacity-0');
+      suggestions.classList.remove('opacity-100');
+    }
+    document.body.classList.remove('overflow-hidden');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.search-trigger-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openSearchModal();
+    });
+  });
+  document.getElementById('search-modal-close')?.addEventListener('click', closeSearchModal);
+  document.getElementById('search-modal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'search-modal') closeSearchModal();
+  });
+});

@@ -162,9 +162,9 @@
       <!-- Right: Action Icons (Search, Cart, User) -->
       <div class="flex items-center gap-4 sm:gap-6">
         <!-- Search Button -->
-        <a href="shop.html" aria-label="搜尋商品" class="text-nymph-tan hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10">
+        <button type="button" aria-label="搜尋商品" class="search-trigger-btn text-nymph-tan hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10">
           <img src="./assets/487bb933c6c4df0bf30234ea3368f3e0a4dd6fdb.svg" alt="Search" class="w-5 h-5 object-contain">
-        </a>
+        </button>
 
         <!-- Cart Button -->
         <div class="relative flex items-center justify-center">
@@ -1384,6 +1384,33 @@
       </button>
     </div>
   </aside>
+
+  
+  <!-- ==================== SEARCH MODAL ==================== -->
+  <div id="search-modal" class="fixed inset-0 z-[60] bg-nymph-cream/95 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex flex-col items-center justify-start pt-32 px-6">
+    <div class="w-full max-w-3xl relative transform -translate-y-8 transition-transform duration-300" id="search-modal-content">
+      <button id="search-modal-close" class="absolute -top-12 right-0 p-2 text-nymph-darkGreen hover:bg-nymph-sand/30 rounded-full transition-colors" aria-label="關閉搜尋">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+      
+      <form action="shop.html" method="GET" class="relative w-full border-b-2 border-nymph-olive pb-2">
+        <input type="text" name="q" placeholder="尋找南芙靈感..." class="w-full bg-transparent border-none text-2xl md:text-4xl font-serif text-nymph-darkGreen placeholder-nymph-olive/50 focus:outline-none focus:ring-0 px-2 py-4" autocomplete="off">
+        <button type="submit" class="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-nymph-olive hover:text-nymph-darkGreen transition-colors">
+          <svg class="w-6 h-6 md:w-8 md:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+        </button>
+      </form>
+      
+      <div class="mt-10 text-center opacity-0 transition-opacity duration-500 delay-100" id="search-modal-suggestions">
+        <p class="font-sans text-sm text-nymph-olive mb-4">熱門搜尋</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="shop.html?q=蠟燭" class="px-4 py-1.5 border border-nymph-sage rounded-full text-sm text-nymph-darkGreen hover:bg-nymph-sage/30 transition-colors">香氛蠟燭</a>
+          <a href="shop.html?q=礦石" class="px-4 py-1.5 border border-nymph-sage rounded-full text-sm text-nymph-darkGreen hover:bg-nymph-sage/30 transition-colors">療癒礦石</a>
+          <a href="shop.html?q=禮盒" class="px-4 py-1.5 border border-nymph-sage rounded-full text-sm text-nymph-darkGreen hover:bg-nymph-sage/30 transition-colors">節慶禮盒</a>
+          <a href="shop.html?q=精油" class="px-4 py-1.5 border border-nymph-sage rounded-full text-sm text-nymph-darkGreen hover:bg-nymph-sage/30 transition-colors">精油</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== SHARED & PAGE SCRIPTS ==================== -->
   <script src="./assets/app.js"></script>
