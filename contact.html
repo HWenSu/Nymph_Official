@@ -517,9 +517,14 @@
         <span class="font-sans text-sm text-nymph-olive">小計 Subtotal</span>
         <span id="cart-drawer-subtotal" class="font-serif text-xl font-bold text-nymph-darkGreen">NT$ 0</span>
       </div>
-      <button type="button" onclick="showToast('正在導向安全結帳頁面...');" class="w-full bg-nymph-darkGreen hover:bg-nymph-forest text-nymph-cream py-3.5 rounded-[1px] font-sans font-semibold text-xs tracking-wider uppercase transition-colors">
-        前往結帳 CHECKOUT
-      </button>
+      <div class="grid grid-cols-2 gap-3">
+          <a href="cart.html" class="flex items-center justify-center w-full border border-nymph-olive text-nymph-olive hover:bg-nymph-olive hover:text-white py-3.5 rounded-[1px] font-sans font-semibold text-xs tracking-wider uppercase transition-colors">
+            檢視購物車
+          </a>
+          <a href="#" onclick="showToast('導向結帳中...'); return false;" class="flex items-center justify-center w-full bg-nymph-darkGreen hover:bg-nymph-forest text-nymph-cream py-3.5 rounded-[1px] font-sans font-semibold text-xs tracking-wider uppercase transition-colors">
+            前往結帳
+          </a>
+        </div>
     </div>
   </aside>
 
