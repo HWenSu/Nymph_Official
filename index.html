@@ -1843,9 +1843,9 @@
             }
           });
           
-          tl.to('#hero-logo-container img', { scale: 1.5, opacity: 0, duration: 1 })
+          tl.to('#hero-logo-container img', { scale: 1.5, opacity: 0, duration: 0.5 })
             .to('#hero-dark-overlay', { opacity: 1, duration: 1 }, "<")
-            .to('.hero-text', { opacity: 1, y: 0, stagger: 0.2, duration: 1 }, "<0.2");
+            .to('.hero-text', { opacity: 1, y: 0, stagger: 0.1, duration: 0.5 });
         } else {
           // 進場淡入效果 (Fade-in on scroll)
           gsap.fromTo(panel, 
@@ -2046,6 +2046,8 @@
   </script>
 </body>
 </html>
+
+
 
 
 
