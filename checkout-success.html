@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>訂單完成 | Nymph 南芙 Atelier</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Geist:wght@300;400;500;600;700&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP & ScrollTrigger Animation Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Site Header Component Styles -->
+  <link rel="stylesheet" href="./assets/header.css">
+  
+  <style>
+    /* Prevent SplitText mask from cutting off english text descenders (g, y, p, j, q) */
+    .line-mask {
+      overflow-clip-margin: 30px; /* Expands the overflow:clip boundary significantly for large script fonts */
+      padding-bottom: 0.3em;
+      margin-bottom: -0.3em;
+      padding-top: 0.1em;
+      margin-top: -0.1em;
+    }
+    
+    /* Ensure the inner lines themselves don't tightly clip if they have any hidden bounds */
+    .line {
+      line-height: 1.2;
+    }
+  </style>
+
+  
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCheckoutSidebar();
+      // Optionally clear cart after rendering
+      // if (typeof window.saveCart !== 'undefined') {
+      //   window.saveCart([]);
+      //   if (typeof window.updateCartBadges === 'function') window.updateCartBadges();
+      // }
+    });
+
+    function renderCheckoutSidebar() {
+      const container = document.getElementById('checkout-items');
+      const subtotalEl = document.getElementById('checkout-subtotal');
+      const totalEl = document.getElementById('checkout-total');
+      
+      if (!container || typeof window.getCart === 'undefined') return;
+      
+      const cart = window.getCart();
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const shipping = 100;
+      const total = subtotal + shipping;
+      
+      if (subtotalEl) subtotalEl.textContent = `NT$ ${subtotal.toLocaleString()}`;
+      if (totalEl) totalEl.textContent = `NT$ ${total.toLocaleString()}`;
+      
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="text-sm text-nymph-olive py-4">您的訂單沒有商品</p>';
+        return;
+      }
+      
+      let html = '';
+      cart.forEach(item => {
+        html += `
+          <div class="flex gap-6 items-center p-4 bg-white border border-nymph-sage/30 rounded">
+            <div class="w-20 h-20 bg-[#F5F2ED] relative overflow-hidden flex-shrink-0">
+              <img src="${item.image || './assets/placeholder.jpg'}" alt="${item.name}" class="w-full h-full object-cover">
+              <div class="absolute -top-2 -right-2 bg-nymph-forest text-nymph-cream text-[10px] w-6 h-6 flex items-center justify-center rounded-full z-10">${item.qty}</div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif text-base text-nymph-darkGreen truncate">${item.name}</h4>
+              ${item.variant ? `<p class="font-sans text-sm text-nymph-olive truncate">${item.variant}</p>` : ''}
+              <p class="font-sans text-xs text-nymph-olive mt-1">單價: NT$ ${item.price.toLocaleString()}</p>
+            </div>
+            <div class="font-sans text-base font-medium text-nymph-darkGreen whitespace-nowrap">
+              NT$ ${(item.price * item.qty).toLocaleString()}
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+  </script>
+
+
+</body>
+</html>
+
+
+
+
+
