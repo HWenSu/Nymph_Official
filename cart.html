@@ -137,174 +137,110 @@
     </div>
   </header>
 
-  <!-- ==================== 1. ABOUT HERO (Figma 83:177) ==================== -->
-  <section class="relative w-full h-[380px] sm:h-[480px] lg:h-[579px] flex items-center justify-center overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none">
-      <img src="./assets/f4eac19e4a922329fe5b3ebe7811b1ca505a6742.png" alt="About Hero" class="w-full h-full object-cover">
-      <div class="absolute inset-0 bg-[#1c1c1a]/25"></div>
-    </div>
-    <div class="relative z-10 flex flex-col items-center justify-center text-center px-4">
-      <div class="flex flex-col items-center">
-        <!-- Glowing Nymph Emblem -->
-        <div class="w-[60px] sm:w-[76px] h-auto mb-6">
-          <img src="./assets/e1a9ba9bba27310a2c2be7f93b67d8f80d4f2a67.svg" alt="Emblem" class="about-hero-logo w-full h-auto object-contain brightness-0 invert drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
-        </div>
-        <!-- Wordmark NYMPH -->
-        <div class="w-[130px] sm:w-[164px] h-auto mb-2">
-          <img src="./assets/e55976c0d7cbe3fc0646ae276111f8c423e0684a.svg" alt="NYMPH" class="about-hero-logo w-full h-auto object-contain brightness-0 invert drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
-        </div>
-        <!-- Chinese Wordmark 南芙女神 -->
-        <div class="w-[130px] sm:w-[164px] h-auto">
-          <img src="./assets/0c5c3a9478573436e84dcaaf785ca915bf3412ea.svg" alt="南芙女神" class="about-hero-logo w-full h-auto object-contain brightness-0 invert drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 2. ABOUT BG 1 (Four Corners) ==================== -->
-  <section class="w-full bg-[#ece9e3] flex items-center justify-center overflow-hidden min-h-[600px] lg:h-[785px]">
-    <div class="w-full max-w-[1440px] h-full relative flex items-center justify-center">
+  <main class="flex-grow pt-24 pb-20">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
       
-      <!-- Desktop Corner Images (Figma accurate positioning and size) -->
-      <!-- Top-Left Circle (Bouquet) -->
-      <div class="hidden lg:block absolute left-[71px] top-[65px] w-[181px] h-[204px]">
-      <img src="./assets/about_wordmark_tl.png" alt="Botanical Bouquet" class="w-full h-full object-contain">
-    </div>
+      <!-- Breadcrumb -->
+      <nav class="mb-6">
+        <ol class="flex items-center space-x-2 text-xs sm:text-sm font-sans text-nymph-olive">
+          <li><a href="index.html" class="hover:text-nymph-darkGreen transition-colors">首頁</a></li>
+          <li><span class="mx-1">/</span></li>
+          <li class="text-nymph-darkGreen" aria-current="page">購物車</li>
+        </ol>
+      </nav>
 
-    <!-- Top-Right Circle (Tarot) -->
-    <div class="hidden lg:block absolute right-[71px] top-[65px] w-[181px] h-[204px]">
-      <img src="./assets/about_wordmark_tr.png" alt="Tarot Mystic" class="w-full h-full object-contain">
-    </div>
-
-    <!-- Bottom-Left Circle (Crystals) -->
-    <div class="hidden lg:block absolute left-[71px] bottom-[118px] w-[181px] h-[204px]">
-      <img src="./assets/about_wordmark_bl.png" alt="Crystal Cluster" class="w-full h-full object-contain">
-    </div>
-
-    <!-- Bottom-Right Circle (Perfume) -->
-    <div class="hidden lg:block absolute right-[71px] bottom-[118px] w-[181px] h-[204px]">
-      <img src="./assets/about_wordmark_br.png" alt="Perfume Elixir" class="w-full h-full object-contain">
-    </div>
-
-    <!-- Center Wordmark Block -->
-    <div class="relative z-10 flex flex-col items-center justify-center max-w-2xl px-4 py-8 text-center">
-      <!-- Brand Name Nymph -->
-      <h2 class="font-display text-6xl sm:text-7xl lg:text-[96px] text-[#435a44] tracking-tight leading-none mb-6">
-        Nymph
-      </h2>
-      
-      <!-- SINCE - EMBLEM - 2026 -->
-      <div class="flex items-center justify-center gap-6 sm:gap-10 font-display text-2xl sm:text-3xl text-[#787e5e] mb-10">
-        <span>SINCE</span>
-        <div class="w-12 h-16 sm:w-16 sm:h-20 flex items-center justify-center">
-          <img src="./assets/d31e98292031e0395ce95d1c5af41fd5e1a3abd8.svg" alt="Emblem" class="w-8 h-12 object-contain">
-        </div>
-        <span>2026</span>
+      <!-- Page Heading -->
+      <div class="mb-10 sm:mb-14">
+        <h1 class="font-serif font-normal text-3xl sm:text-4xl lg:text-[40px] text-nymph-darkGreen leading-tight">
+          購物車
+        </h1>
+        <p class="font-sans text-sm sm:text-base text-nymph-olive mt-3">
+          檢視您的選購商品
+        </p>
       </div>
 
-      <!-- Cursive Heading & Subtitle -->
-      <p class="font-script text-4xl sm:text-5xl lg:text-[64px] text-[#787e5e] underline underline-offset-8 decoration-1 mb-12 leading-tight drop-shadow-sm">
-        Lorem ipsum dolor sit amet consectetur.
-      </p>
-      <p class="font-display text-xl sm:text-2xl lg:text-[36px] text-[#787e5e] drop-shadow-sm">
-        Magic for living, apple, banana
-      </p>
-    </div>
-
-    </div>
-  </section>
-
-  <!-- ==================== 3. BRAND STORY (Figma 83:183) ==================== -->
-  <section class="w-full bg-[#d0cbb6] py-20 lg:py-24 relative overflow-hidden">
-    <!-- Watermarks -->
-    <img src="./assets/about_story_watermark.png" alt="" class="hidden lg:block absolute left-[-122px] top-[43px] w-[487px] h-[987px] object-cover opacity-60 pointer-events-none z-0">
-    <img src="./assets/about_story_watermark.png" alt="" class="hidden lg:block absolute right-[-122px] top-[68px] w-[487px] h-[987px] object-cover opacity-60 pointer-events-none z-0">
-
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 space-y-20 lg:space-y-32 relative z-10">
-      <!-- Story Row 1: Genesis -->
-      <div class="flex flex-col lg:flex-row gap-10 lg:gap-20 items-center">
-        <!-- Left Text -->
-        <div class="flex-1 flex flex-col items-start gap-6">
-          <div class="flex items-center gap-4">
-            <div class="w-10 h-14 flex items-center justify-center">
-              <img src="./assets/favicon.svg" alt="Leaf" class="w-full h-full object-contain">
+      <!-- Checkout Progress -->
+      <div class="mb-10 sm:mb-16">
+        <div class="flex items-center max-w-2xl">
+          <!-- Step 1 -->
+          <div class="flex items-center">
+            <div class="w-6 h-6 rounded-full bg-nymph-forest text-nymph-cream flex items-center justify-center text-xs font-sans font-bold">
+              1
             </div>
-            <h3 class="font-serif font-semibold text-3xl lg:text-[36px] text-[#787e5e]">
-              南芙女神的誕生
-            </h3>
+            <span class="ml-2 font-sans text-sm sm:text-base text-nymph-darkGreen font-medium">購物車</span>
           </div>
-          <p class="font-sans text-[15px] text-[#78725c] leading-[1.8] tracking-wide">
-            「南芙」象徵源自土地的蘊育（南）與純淨出塵的心靈（芙）。我們相信，在快節奏的現代生活中，每個人都需要一處靜謐的聖域，讓疲憊的感官回歸純粹。 創辦人在喜馬拉雅山腳下的冥想中獲得啟發，決定創立一個融合自然芳香、晶礦能量與心靈感知的美學品牌。南芙女神 nymph 不僅提供感官的奢華體驗，更是尋求生命平衡的溫柔媒介。
-          </p>
-        </div>
-        <!-- Right Image -->
-        <div class="flex-1 w-full flex justify-center lg:justify-end">
-          <img src="./assets/about_story_1.png" alt="南芙工藝手作" class="w-full max-w-[520px] h-[300px] lg:h-[400px] object-cover">
+          <div class="flex-1 h-px bg-nymph-olive/30 mx-4"></div>
+          <!-- Step 2 -->
+          <div class="flex items-center">
+            <div class="w-6 h-6 rounded-full border border-nymph-olive text-nymph-olive flex items-center justify-center text-xs font-sans font-bold">
+              2
+            </div>
+            <span class="ml-2 font-sans text-sm sm:text-base text-nymph-olive">配送資料</span>
+          </div>
+          <div class="flex-1 h-px bg-nymph-olive/30 mx-4 hidden sm:block"></div>
+          <!-- Step 3 -->
+          <div class="flex items-center hidden sm:flex">
+            <div class="w-6 h-6 rounded-full border border-nymph-olive text-nymph-olive flex items-center justify-center text-xs font-sans font-bold">
+              3
+            </div>
+            <span class="ml-2 font-sans text-sm sm:text-base text-nymph-olive">付款與確認</span>
+          </div>
         </div>
       </div>
 
-      <!-- Story Row 2: Sustainability -->
-      <div class="flex flex-col lg:flex-row gap-10 lg:gap-20 items-center">
-        <!-- Left Image -->
-        <div class="order-2 lg:order-1 flex-1 w-full flex justify-center lg:justify-start">
-          <img src="./assets/about_story_2.png" alt="手作美學與永續堅持" class="w-full max-w-[520px] h-[300px] lg:h-[400px] object-cover">
+      <div class="flex flex-col lg:flex-row gap-10 lg:gap-20">
+        
+        <!-- Cart Items (Left) -->
+        <div class="flex-1">
+          <div class="flex items-end justify-between border-b border-nymph-sage/60 pb-4 mb-6">
+            <h2 class="font-serif text-xl sm:text-2xl text-nymph-darkGreen">訂單內容</h2>
+            <span class="font-sans text-sm text-nymph-olive" id="cart-page-count">0 件商品</span>
+          </div>
+          
+          <div id="cart-page-items" class="min-h-[200px]">
+            <!-- Items rendered via JS -->
+            <div class="flex items-center justify-center h-48 text-nymph-olive font-sans text-sm">
+              載入中...
+            </div>
+          </div>
         </div>
-        <!-- Right Text -->
-        <div class="order-1 lg:order-2 flex-1 flex flex-col items-start gap-6">
-          <h3 class="font-serif font-semibold text-3xl lg:text-[36px] text-[#787e5e]">
-            我們的手作美學與永續堅持
-          </h3>
-          <p class="font-sans text-[15px] text-[#726d64] leading-[1.8] tracking-wide">
-            我們所有的產品皆遵循永續環境的承諾。從純大豆蠟、有機蜂蠟，到公平貿易採購的珍稀草本植物與淨化鼠尾草，絕不添加人工合成防腐劑與人造香精。 每一顆蠟燭、每一款香氛，皆由工匠小量手工灌製、調配。水晶與礦石則逐一挑選、以山泉水與日光完成洗禮、消磁淨化。這不只是產品，更是一份虔誠的祝福。
-          </p>
+        
+        <!-- Order Summary (Right) -->
+        <div class="w-full lg:w-[400px]">
+          <div class="bg-[#FCFAF8] p-6 sm:p-8 border border-nymph-sage/30 sticky top-32">
+            <h2 class="font-serif text-xl sm:text-2xl text-nymph-darkGreen mb-6 pb-4 border-b border-nymph-sage/60">訂單摘要</h2>
+            
+            <div class="space-y-4 font-sans text-sm sm:text-base text-nymph-darkGreen mb-6">
+              <div class="flex justify-between">
+                <span>小計</span>
+                <span id="cart-page-subtotal">NT$ 0</span>
+              </div>
+              <div class="flex justify-between">
+                <span>運費</span>
+                <span class="text-nymph-olive">預計於下一步計算</span>
+              </div>
+            </div>
+            
+            <div class="border-t border-nymph-sage/60 pt-4 mb-8">
+              <div class="flex justify-between items-end">
+                <span class="font-sans font-medium text-nymph-darkGreen">總計</span>
+                <span id="cart-page-total" class="font-serif text-2xl font-bold text-nymph-darkGreen">NT$ 0</span>
+              </div>
+              <p class="font-sans text-xs text-nymph-olive mt-2 text-right">包含所有相關稅費</p>
+            </div>
+            
+            <a href="checkout.html" class="block w-full py-3.5 bg-nymph-forest text-nymph-cream text-center font-sans tracking-wider text-sm hover:bg-nymph-darkGreen transition-colors mb-4 uppercase">
+              前往結帳
+            </a>
+            <a href="shop.html" class="block w-full py-3.5 border border-nymph-olive text-nymph-olive text-center font-sans tracking-wider text-sm hover:bg-nymph-olive hover:text-white transition-colors uppercase">
+              繼續選購
+            </a>
+          </div>
         </div>
+        
       </div>
     </div>
-  </section>
-
-  <!-- ==================== 4. ABOUT BG 2 ==================== -->
-  <section class="w-full bg-[#ece9e3] relative overflow-hidden py-10 lg:py-0">
-    <div class="w-full max-w-[1440px] mx-auto relative lg:h-[729px] flex items-center justify-center">
-      <img src="./assets/about_bg_2.png" alt="About Section 2 Orbital" class="w-[90%] lg:w-[1354px] lg:absolute lg:top-[43px] lg:left-[25px] h-auto object-contain z-0">
-      
-      <!-- Frame 20 Image Overlay -->
-      <img src="./assets/frame_20.png" alt="Frame 20 Overlay" class="hidden lg:block absolute left-[553px] top-[234px] w-[342px] h-[342px] object-cover rounded-full z-10 drop-shadow-lg">
-      
-      <!-- Text Blocks overlaid for Desktop -->
-      <div class="hidden lg:block absolute left-[134px] top-[152px]">
-        <h4 class="font-serif font-bold text-[24px] text-[#726d64]">Lorem ipsum</h4>
-        <p class="font-serif font-medium text-[16px] text-[#726d64] w-[385px] mt-2 leading-relaxed">Lorem ipsum dolor sit amet consectetur. Et laoreet eleifend odio ut. Non enim ut vitae non bibendum arcu arcu vitae. Auctor eget tincidunt scelerisque elementum. Fames duis eu tellus vulputate amet sed ac at etiam.</p>
-      </div>
-      <div class="hidden lg:block absolute left-[896px] top-[152px]">
-        <h4 class="font-serif font-bold text-[24px] text-[#726d64]">Lorem ipsum</h4>
-        <p class="font-serif font-medium text-[16px] text-[#726d64] w-[406px] mt-2 leading-relaxed">Lorem ipsum dolor sit amet consectetur. Et laoreet eleifend odio ut. Non enim ut vitae non bibendum arcu arcu vitae. Auctor eget tincidunt scelerisque elementum. Fames duis eu tellus vulputate amet sed ac at etiam.</p>
-      </div>
-      <div class="hidden lg:block absolute left-[134px] top-[492px]">
-        <h4 class="font-serif font-bold text-[24px] text-[#726d64]">Lorem ipsum</h4>
-        <p class="font-serif font-medium text-[16px] text-[#726d64] w-[374px] mt-2 leading-relaxed">Lorem ipsum dolor sit amet consectetur. Et laoreet eleifend odio ut. Non enim ut vitae non bibendum arcu arcu vitae. Auctor eget tincidunt scelerisque elementum. Fames duis eu tellus vulputate amet sed ac at etiam.</p>
-      </div>
-      <div class="hidden lg:block absolute left-[897px] top-[492px]">
-        <h4 class="font-serif font-bold text-[24px] text-[#726d64]">Lorem ipsum</h4>
-        <p class="font-serif font-medium text-[16px] text-[#726d64] w-[406px] mt-2 leading-relaxed">Lorem ipsum dolor sit amet consectetur. Et laoreet eleifend odio ut. Non enim ut vitae non bibendum arcu arcu vitae. Auctor eget tincidunt scelerisque elementum. Fames duis eu tellus vulputate amet sed ac at etiam.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 5. ABOUT BG 3 & 4 ==================== -->
-  <section class="w-full relative bg-[#ece9e3] overflow-hidden flex items-center justify-center min-h-[600px] lg:h-[785px]">
-    <div class="absolute inset-0 w-full h-full">
-      <img src="./assets/about_bg_3.jpg" alt="About Section 3" class="w-full h-full object-cover">
-    </div>
-    
-    <div class="relative z-10 w-full max-w-[1440px] h-full flex items-center justify-center">
-      <div class="absolute lg:top-[149px] lg:left-[355px] flex items-center justify-center transform rotate-[1.81deg] w-[90%] lg:w-[716px]">
-        <img src="./assets/about_bg_4.png" alt="About Section 4" class="w-full h-auto object-contain drop-shadow-xl">
-      </div>
-      <p class="absolute font-display capitalize text-[#435a44] text-5xl sm:text-7xl lg:text-[96px] leading-[0.75] lg:top-[265px] lg:left-[551px] text-center lg:text-left z-20 w-[90%] lg:w-[327px] pointer-events-none drop-shadow-md">
-        The Garden Magic
-      </p>
-    </div>
-  </section>
+  </main>
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="mt-auto bg-[#435a44] border-t border-[#787e5e] text-[#ece9e3] pt-16 sm:pt-20 pb-10">
