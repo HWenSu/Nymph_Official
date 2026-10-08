@@ -474,23 +474,14 @@ if (typeof MutationObserver !== 'undefined') {
 }
 
 
-// Search Modal Logic
+
 function openSearchModal() {
-  const modal = document.getElementById('search-modal');
-  const content = document.getElementById('search-modal-content');
-  const suggestions = document.getElementById('search-modal-suggestions');
-  const input = modal?.querySelector('input[name="q"]');
+  const bar = document.getElementById('header-search-bar');
+  const input = bar?.querySelector('input[name="q"]');
   
-  if (modal && content) {
-    modal.classList.remove('opacity-0', 'pointer-events-none');
-    modal.classList.add('opacity-100');
-    content.classList.remove('-translate-y-8');
-    content.classList.add('translate-y-0');
-    if (suggestions) {
-      suggestions.classList.remove('opacity-0');
-      suggestions.classList.add('opacity-100');
-    }
-    document.body.classList.add('overflow-hidden');
+  if (bar) {
+    bar.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-full');
+    bar.classList.add('opacity-100', 'translate-y-0');
     if (input) {
       setTimeout(() => input.focus(), 300);
     }
@@ -498,32 +489,19 @@ function openSearchModal() {
 }
 
 function closeSearchModal() {
-  const modal = document.getElementById('search-modal');
-  const content = document.getElementById('search-modal-content');
-  const suggestions = document.getElementById('search-modal-suggestions');
+  const bar = document.getElementById('header-search-bar');
   
-  if (modal && content) {
-    modal.classList.add('opacity-0', 'pointer-events-none');
-    modal.classList.remove('opacity-100');
-    content.classList.add('-translate-y-8');
-    content.classList.remove('translate-y-0');
-    if (suggestions) {
-      suggestions.classList.add('opacity-0');
-      suggestions.classList.remove('opacity-100');
-    }
-    document.body.classList.remove('overflow-hidden');
+  if (bar) {
+    bar.classList.add('opacity-0', 'pointer-events-none', '-translate-y-full');
+    bar.classList.remove('opacity-100', 'translate-y-0');
   }
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.search-trigger-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".search-trigger-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
       e.preventDefault();
       openSearchModal();
     });
   });
-  document.getElementById('search-modal-close')?.addEventListener('click', closeSearchModal);
-  document.getElementById('search-modal')?.addEventListener('click', (e) => {
-    if (e.target.id === 'search-modal') closeSearchModal();
-  });
+  document.getElementById("close-header-search")?.addEventListener("click", closeSearchModal);
 });
