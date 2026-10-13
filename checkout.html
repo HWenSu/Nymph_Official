@@ -200,9 +200,9 @@
                 <label for="email" class="block font-sans text-sm text-nymph-darkGreen mb-2">電子郵件</label>
                 <input type="email" id="email" class="w-full bg-[#FCFAF8] border border-nymph-olive/50 focus:border-nymph-forest focus:ring-1 focus:ring-nymph-forest rounded px-4 py-3 font-sans text-nymph-darkGreen outline-none transition-colors" placeholder="請輸入電子郵件">
               </div>
-              <div class="flex items-start gap-3 pt-2">
-                <input type="checkbox" id="newsletter" class="mt-1 border-nymph-olive text-nymph-forest focus:ring-nymph-forest rounded-sm" checked>
-                <label for="newsletter" class="font-sans text-sm text-nymph-darkGreen cursor-pointer">
+              <div class="flex items-center gap-3 pt-2">
+                <input type="checkbox" id="newsletter" class="nymph-checkbox" checked>
+                <label for="newsletter" class="font-sans text-sm text-nymph-darkGreen cursor-pointer select-none">
                   接收南芙最新消息、專屬優惠與新品資訊
                 </label>
               </div>
@@ -215,26 +215,32 @@
               <h2 class="font-serif text-xl sm:text-2xl text-nymph-darkGreen">配送方式</h2>
             </div>
             
-            <div class="space-y-3">
-              <label class="flex items-center justify-between p-4 border border-nymph-forest bg-nymph-cream/40 rounded cursor-pointer group hover:bg-nymph-cream transition-colors">
+            <div class="space-y-3" id="shipping-options-container">
+              <!-- Home Delivery (Default Selected) -->
+              <label class="shipping-option selected flex items-center justify-between p-4 rounded cursor-pointer transition-all border-2 border-nymph-forest bg-[#d2dec7] shadow-xs" onclick="selectShippingOption('home', 100)">
+                <input type="radio" name="shipping_method" value="100" checked class="sr-only">
                 <div class="flex items-center gap-4">
-                  <div class="relative flex items-center justify-center w-5 h-5 rounded-full border border-nymph-forest">
-                    <div class="w-3 h-3 rounded-full bg-nymph-forest"></div>
+                  <div class="radio-indicator relative flex items-center justify-center w-5 h-5 rounded-full border-2 border-nymph-forest bg-white">
+                    <div class="w-2.5 h-2.5 rounded-full bg-nymph-forest"></div>
                   </div>
                   <div class="text-nymph-darkGreen">
-                    <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8n-8 14l-4-4m5-4h-2a2 2 0 00-2 2v2m4 6h-4"></path></svg>
+                    <svg class="w-6 h-6 mb-1 text-nymph-forest transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8n-8 14l-4-4m5-4h-2a2 2 0 00-2 2v2m4 6h-4"></path></svg>
                     <span class="font-sans font-medium block">宅配到府</span>
                     <span class="font-sans text-xs text-nymph-olive">2-3個工作天內送達</span>
                   </div>
                 </div>
                 <span class="font-sans font-medium text-nymph-darkGreen">NT$ 100</span>
               </label>
-              <label class="flex items-center justify-between p-4 border border-nymph-olive/50 bg-[#FCFAF8] rounded cursor-pointer group hover:bg-nymph-cream/50 transition-colors">
+
+              <!-- Store Pickup -->
+              <label class="shipping-option flex items-center justify-between p-4 rounded cursor-pointer transition-all border border-nymph-olive/40 bg-[#FCFAF8]" onclick="selectShippingOption('store', 65)">
+                <input type="radio" name="shipping_method" value="65" class="sr-only">
                 <div class="flex items-center gap-4">
-                  <div class="relative flex items-center justify-center w-5 h-5 rounded-full border border-nymph-olive/50">
+                  <div class="radio-indicator relative flex items-center justify-center w-5 h-5 rounded-full border-2 border-nymph-olive/50 bg-white">
+                    <div class="w-2.5 h-2.5 rounded-full bg-nymph-forest hidden"></div>
                   </div>
                   <div class="text-nymph-darkGreen">
-                    <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    <svg class="w-6 h-6 mb-1 text-nymph-olive transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
                     <span class="font-sans font-medium block">超商取貨</span>
                     <span class="font-sans text-xs text-nymph-olive">3-5個工作天內送達</span>
                   </div>
@@ -289,9 +295,9 @@
                 <input type="tel" id="phone" class="w-full bg-[#FCFAF8] border border-nymph-olive/50 focus:border-nymph-forest focus:ring-1 focus:ring-nymph-forest rounded px-4 py-3 font-sans text-nymph-darkGreen outline-none transition-colors" placeholder="09XX-XXX-XXX">
               </div>
 
-              <div class="flex items-start gap-3 pt-2">
-                <input type="checkbox" id="saveInfo" class="mt-1 border-nymph-olive text-nymph-forest focus:ring-nymph-forest rounded-sm" checked>
-                <label for="saveInfo" class="font-sans text-sm text-nymph-darkGreen cursor-pointer">
+              <div class="flex items-center gap-3 pt-2">
+                <input type="checkbox" id="saveInfo" class="nymph-checkbox" checked>
+                <label for="saveInfo" class="font-sans text-sm text-nymph-darkGreen cursor-pointer select-none">
                   儲存此資料以供下次結帳使用
                 </label>
               </div>
@@ -321,7 +327,7 @@
               </div>
               <div class="flex justify-between">
                 <span>運費</span>
-                <span>NT$ 100</span>
+                <span id="checkout-shipping">NT$ 100</span>
               </div>
             </div>
             
@@ -674,14 +680,59 @@
 
   
   <script>
+    let currentShippingFee = 100;
+
     document.addEventListener('DOMContentLoaded', () => {
       renderCheckoutSidebar();
     });
+
+    function selectShippingOption(type, fee) {
+      currentShippingFee = fee;
+      const options = document.querySelectorAll('#shipping-options-container .shipping-option');
+      options.forEach(opt => {
+        const radio = opt.querySelector('input[type="radio"]');
+        const indicator = opt.querySelector('.radio-indicator');
+        const dot = indicator ? indicator.querySelector('div') : null;
+        const svg = opt.querySelector('svg');
+        const isSelected = parseInt(radio.value) === fee;
+        
+        if (isSelected) {
+          opt.classList.add('selected');
+          opt.classList.remove('border-nymph-olive/40', 'bg-[#FCFAF8]');
+          radio.checked = true;
+          if (indicator) {
+            indicator.classList.remove('border-nymph-olive/50');
+            indicator.classList.add('border-nymph-forest');
+          }
+          if (dot) dot.classList.remove('hidden');
+          if (svg) {
+            svg.classList.remove('text-nymph-olive');
+            svg.classList.add('text-nymph-forest');
+          }
+        } else {
+          opt.classList.remove('selected');
+          opt.classList.add('border-nymph-olive/40', 'bg-[#FCFAF8]');
+          radio.checked = false;
+          if (indicator) {
+            indicator.classList.add('border-nymph-olive/50');
+            indicator.classList.remove('border-nymph-forest');
+          }
+          if (dot) dot.classList.add('hidden');
+          if (svg) {
+            svg.classList.add('text-nymph-olive');
+            svg.classList.remove('text-nymph-forest');
+          }
+        }
+      });
+      
+      renderCheckoutSidebar();
+    }
 
     function renderCheckoutSidebar() {
       const container = document.getElementById('checkout-items');
       const countEl = document.getElementById('checkout-count');
       const subtotalEl = document.getElementById('checkout-subtotal');
+      const shippingEl = document.getElementById('checkout-shipping');
       const totalEl = document.getElementById('checkout-total');
       
       if (!container || typeof window.getCart === 'undefined') return;
@@ -689,11 +740,12 @@
       const cart = window.getCart();
       const count = cart.reduce((sum, item) => sum + item.qty, 0);
       const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-      const shipping = 100;
+      const shipping = currentShippingFee;
       const total = subtotal + shipping;
       
       if (countEl) countEl.textContent = `${count} 件`;
       if (subtotalEl) subtotalEl.textContent = `NT$ ${subtotal.toLocaleString()}`;
+      if (shippingEl) shippingEl.textContent = `NT$ ${shipping.toLocaleString()}`;
       if (totalEl) totalEl.textContent = `NT$ ${total.toLocaleString()}`;
       
       if (cart.length === 0) {

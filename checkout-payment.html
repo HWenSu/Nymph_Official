@@ -196,19 +196,21 @@
               </span>
             </div>
             <div class="space-y-4">
-              <div class="border border-nymph-forest rounded overflow-hidden">
-                <label class="flex items-center justify-between p-4 bg-nymph-cream/40 cursor-pointer group">
+              <!-- Credit Card (Active) -->
+              <div class="border-2 border-nymph-forest rounded overflow-hidden shadow-xs">
+                <label class="flex items-center justify-between p-4 bg-[#d2dec7] cursor-pointer group transition-colors">
                   <div class="flex items-center gap-4">
-                    <div class="relative flex items-center justify-center w-5 h-5 rounded-full border border-nymph-forest">
-                      <div class="w-3 h-3 rounded-full bg-nymph-forest"></div>
+                    <div class="relative flex items-center justify-center w-5 h-5 rounded-full border-2 border-nymph-forest bg-white">
+                      <div class="w-2.5 h-2.5 rounded-full bg-nymph-forest"></div>
                     </div>
                     <div class="text-nymph-darkGreen">
-                      <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                      <svg class="w-6 h-6 mb-1 text-nymph-forest" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
                       <span class="font-sans font-medium block">信用卡 / 金融卡</span>
                       <span class="font-sans text-xs text-nymph-olive">支援 Visa, MasterCard, JCB</span>
                     </div>
                   </div>
                 </label>
+                <!-- Card Details Form -->
                 <div class="p-4 sm:p-6 bg-white border-t border-nymph-sage/30 space-y-4">
                   <div>
                     <label for="cardNumber" class="block font-sans text-sm text-nymph-darkGreen mb-2">信用卡卡號</label>
@@ -232,9 +234,9 @@
                   </div>
                 </div>
               </div>
-              <label class="flex items-center justify-between p-4 border border-nymph-olive/50 bg-[#FCFAF8] rounded cursor-pointer group hover:bg-nymph-cream/50 transition-colors">
+              <label class="flex items-center justify-between p-4 border border-nymph-olive/40 bg-[#FCFAF8] hover:bg-[#eaf1e4] hover:border-nymph-forest rounded cursor-pointer group transition-all">
                 <div class="flex items-center gap-4">
-                  <div class="relative flex items-center justify-center w-5 h-5 rounded-full border border-nymph-olive/50"></div>
+                  <div class="relative flex items-center justify-center w-5 h-5 rounded-full border-2 border-nymph-olive/50 bg-white"></div>
                   <div class="text-nymph-darkGreen">
                     <span class="font-sans font-medium block">行動支付</span>
                     <span class="font-sans text-xs text-nymph-olive">Apple Pay / Google Pay / LINE Pay</span>
@@ -287,9 +289,9 @@
                 <span id="checkout-total" class="font-serif text-2xl font-bold text-nymph-darkGreen">NT$ 0</span>
               </div>
             </div>
-            <div class="flex items-start gap-3 mb-6 bg-nymph-sage/10 p-4 border border-nymph-sage/40 rounded">
-              <input type="checkbox" id="agreement" class="mt-1 border-nymph-olive" checked>
-              <label for="agreement" class="font-sans text-xs sm:text-sm text-nymph-darkGreen">我同意服務條款與退換貨政策</label>
+            <div class="flex items-center gap-3 mb-6 bg-nymph-sage/10 p-4 border border-nymph-sage/40 rounded">
+              <input type="checkbox" id="agreement" class="nymph-checkbox" checked>
+              <label for="agreement" class="font-sans text-xs sm:text-sm text-nymph-darkGreen cursor-pointer select-none">我同意服務條款與退換貨政策</label>
             </div>
             <a href="checkout-success.html" class="flex items-center justify-center w-full py-3.5 bg-nymph-forest text-nymph-cream text-center font-sans tracking-wider text-sm hover:bg-nymph-darkGreen mb-4 uppercase">確認付款</a>
             <a href="checkout.html" class="flex items-center justify-center w-full py-3.5 border border-nymph-olive text-nymph-olive text-center font-sans tracking-wider text-sm hover:bg-nymph-olive hover:text-white uppercase">返回上一步</a>

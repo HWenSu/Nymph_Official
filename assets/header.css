@@ -206,3 +206,58 @@ body {
   --pos-ripple-bg: #344635;
 }
 
+/* ==================== NYMPH FORM CONTROLS ==================== */
+/* Large Green Checkbox with Crisp White Checkmark */
+.nymph-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.25rem; /* 20px */
+  height: 1.25rem; /* 20px */
+  min-width: 1.25rem;
+  border: 1.5px solid rgba(120, 126, 94, 0.6);
+  border-radius: 4px;
+  background-color: #FCFAF8;
+  cursor: pointer;
+  display: inline-block;
+  vertical-align: middle;
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.nymph-checkbox:hover {
+  border-color: #435a44;
+  background-color: #eef3ea;
+}
+
+.nymph-checkbox:checked {
+  background-color: #435a44; /* Nymph Forest Green */
+  border-color: #435a44;
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M3.5 8.5l3 3 6-6'/%3e%3c/svg%3e");
+  background-size: 85% 85%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.nymph-checkbox:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(67, 90, 68, 0.25);
+}
+
+/* Shipping Method Selection Styles */
+.shipping-option {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shipping-option.selected {
+  background-color: #d2dec7 !important;
+  border-color: #435a44 !important;
+  border-width: 2px !important;
+}
+
+.shipping-option:not(.selected):hover {
+  background-color: #eaf1e4 !important;
+  border-color: #435a44 !important;
+}
+
