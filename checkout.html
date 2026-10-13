@@ -209,44 +209,66 @@
             </div>
           </section>
 
-          <!-- Shipping Methods -->
+          <!-- Shipping Methods (Figma 160:680) -->
           <section>
             <div class="border-b border-nymph-sage/60 pb-4 mb-6">
-              <h2 class="font-serif text-xl sm:text-2xl text-nymph-darkGreen">配送方式</h2>
+              <h2 class="font-serif text-xl sm:text-2xl text-[#44422b]">配送方式</h2>
             </div>
             
-            <div class="space-y-3" id="shipping-options-container">
-              <!-- Home Delivery (Default Selected) -->
-              <label class="shipping-option selected flex items-center justify-between p-4 rounded cursor-pointer transition-all border-2 border-nymph-forest bg-[#d2dec7] shadow-xs" onclick="selectShippingOption('home', 100)">
-                <input type="radio" name="shipping_method" value="100" checked class="sr-only">
-                <div class="flex items-center gap-4">
-                  <div class="radio-indicator relative flex items-center justify-center w-5 h-5 rounded-full border-2 border-nymph-forest bg-white">
-                    <div class="w-2.5 h-2.5 rounded-full bg-nymph-forest"></div>
+            <div class="flex flex-col gap-[14px]" id="shipping-options-container">
+              <!-- Option 1: 宅配到府 (Default Selected) -->
+              <div class="shipping-option selected bg-[#e8eee5] border-2 border-[#787e5e] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" onclick="selectShippingOption('home', 0, this)">
+                <input type="radio" name="shipping_method" value="0" checked class="sr-only">
+                <div class="flex items-center gap-[12px] min-w-0">
+                  <div class="radio-indicator size-[18px] shrink-0">
+                    <img alt="" class="size-full selection-icon" src="./assets/5ab92adc59497d742a729c0b3d98e23a8c1cf943.svg">
                   </div>
-                  <div class="text-nymph-darkGreen">
-                    <svg class="w-6 h-6 mb-1 text-nymph-forest transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8n-8 14l-4-4m5-4h-2a2 2 0 00-2 2v2m4 6h-4"></path></svg>
-                    <span class="font-sans font-medium block">宅配到府</span>
-                    <span class="font-sans text-xs text-nymph-olive">2-3個工作天內送達</span>
+                  <div class="size-[20px] shrink-0">
+                    <img alt="" class="size-full" src="./assets/9e2a3146c9dae68af952e39f51daf9b137b25008.svg">
+                  </div>
+                  <div class="flex flex-col gap-[3px] min-w-0">
+                    <p class="font-sans font-bold text-[13px] text-[#44422b]">宅配到府</p>
+                    <p class="font-sans font-normal text-[11px] leading-[1.4] text-[#726d64]">黑貓宅急便 · 預計 2–3 個工作天送達</p>
                   </div>
                 </div>
-                <span class="font-sans font-medium text-nymph-darkGreen">NT$ 100</span>
-              </label>
+                <span class="font-sans font-semibold text-[12px] text-[#44422b] whitespace-nowrap pl-2">免費</span>
+              </div>
 
-              <!-- Store Pickup -->
-              <label class="shipping-option flex items-center justify-between p-4 rounded cursor-pointer transition-all border border-nymph-olive/40 bg-[#FCFAF8]" onclick="selectShippingOption('store', 65)">
-                <input type="radio" name="shipping_method" value="65" class="sr-only">
-                <div class="flex items-center gap-4">
-                  <div class="radio-indicator relative flex items-center justify-center w-5 h-5 rounded-full border-2 border-nymph-olive/50 bg-white">
-                    <div class="w-2.5 h-2.5 rounded-full bg-nymph-forest hidden"></div>
+              <!-- Option 2: 7-ELEVEN 超商取貨 -->
+              <div class="shipping-option bg-white border border-[#d9d4c8] hover:border-[#787e5e] hover:bg-[#f7f9f6] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" onclick="selectShippingOption('store', 60, this)">
+                <input type="radio" name="shipping_method" value="60" class="sr-only">
+                <div class="flex items-center gap-[12px] min-w-0">
+                  <div class="radio-indicator size-[18px] shrink-0">
+                    <img alt="" class="size-full selection-icon" src="./assets/c04ba5ac0eea3c1ce919f0d38abb736a5fb0e1fc.svg">
                   </div>
-                  <div class="text-nymph-darkGreen">
-                    <svg class="w-6 h-6 mb-1 text-nymph-olive transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-                    <span class="font-sans font-medium block">超商取貨</span>
-                    <span class="font-sans text-xs text-nymph-olive">3-5個工作天內送達</span>
+                  <div class="size-[20px] shrink-0">
+                    <img alt="" class="size-full" src="./assets/771841ccd0e006ffddff49f9ad9570b00ecc60c2.svg">
+                  </div>
+                  <div class="flex flex-col gap-[3px] min-w-0">
+                    <p class="font-sans font-bold text-[13px] text-[#44422b]">7-ELEVEN 超商取貨</p>
+                    <p class="font-sans font-normal text-[11px] leading-[1.4] text-[#726d64]">選擇門市後約 3–5 個工作天到店</p>
                   </div>
                 </div>
-                <span class="font-sans font-medium text-nymph-darkGreen">NT$ 65</span>
-              </label>
+                <span class="font-sans font-semibold text-[12px] text-[#44422b] whitespace-nowrap pl-2">NT$ 60</span>
+              </div>
+
+              <!-- Option 3: 工作室自取 -->
+              <div class="shipping-option bg-white border border-[#d9d4c8] hover:border-[#787e5e] hover:bg-[#f7f9f6] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" onclick="selectShippingOption('studio', 0, this)">
+                <input type="radio" name="shipping_method" value="0" class="sr-only">
+                <div class="flex items-center gap-[12px] min-w-0">
+                  <div class="radio-indicator size-[18px] shrink-0">
+                    <img alt="" class="size-full selection-icon" src="./assets/c04ba5ac0eea3c1ce919f0d38abb736a5fb0e1fc.svg">
+                  </div>
+                  <div class="size-[20px] shrink-0">
+                    <img alt="" class="size-full" src="./assets/55bf4b262cdc15f59dd13eab16f464500be9863f.svg">
+                  </div>
+                  <div class="flex flex-col gap-[3px] min-w-0">
+                    <p class="font-sans font-bold text-[13px] text-[#44422b]">工作室自取</p>
+                    <p class="font-sans font-normal text-[11px] leading-[1.4] text-[#726d64]">台北市大安區 · 備貨完成後以 Email 通知</p>
+                  </div>
+                </div>
+                <span class="font-sans font-semibold text-[12px] text-[#44422b] whitespace-nowrap pl-2">免費</span>
+              </div>
             </div>
           </section>
 
@@ -333,7 +355,7 @@
               </div>
               <div class="flex justify-between">
                 <span>運費</span>
-                <span id="checkout-shipping">NT$ 100</span>
+                <span id="checkout-shipping">免費</span>
               </div>
             </div>
             
@@ -686,48 +708,26 @@
 
   
   <script>
-    let currentShippingFee = 100;
+    let currentShippingFee = 0;
 
-    document.addEventListener('DOMContentLoaded', () => {
-      renderCheckoutSidebar();
-    });
-
-    function selectShippingOption(type, fee) {
+    function selectShippingOption(type, fee, targetEl) {
       currentShippingFee = fee;
       const options = document.querySelectorAll('#shipping-options-container .shipping-option');
       options.forEach(opt => {
+        const isSelected = (opt === targetEl);
         const radio = opt.querySelector('input[type="radio"]');
-        const indicator = opt.querySelector('.radio-indicator');
-        const dot = indicator ? indicator.querySelector('div') : null;
-        const svg = opt.querySelector('svg');
-        const isSelected = parseInt(radio.value) === fee;
+        const icon = opt.querySelector('.selection-icon');
         
         if (isSelected) {
-          opt.classList.add('selected');
-          opt.classList.remove('border-nymph-olive/40', 'bg-[#FCFAF8]');
-          radio.checked = true;
-          if (indicator) {
-            indicator.classList.remove('border-nymph-olive/50');
-            indicator.classList.add('border-nymph-forest');
-          }
-          if (dot) dot.classList.remove('hidden');
-          if (svg) {
-            svg.classList.remove('text-nymph-olive');
-            svg.classList.add('text-nymph-forest');
-          }
+          opt.classList.add('selected', 'bg-[#e8eee5]', 'border-2', 'border-[#787e5e]');
+          opt.classList.remove('bg-white', 'border-[#d9d4c8]');
+          if (radio) radio.checked = true;
+          if (icon) icon.src = './assets/5ab92adc59497d742a729c0b3d98e23a8c1cf943.svg';
         } else {
-          opt.classList.remove('selected');
-          opt.classList.add('border-nymph-olive/40', 'bg-[#FCFAF8]');
-          radio.checked = false;
-          if (indicator) {
-            indicator.classList.add('border-nymph-olive/50');
-            indicator.classList.remove('border-nymph-forest');
-          }
-          if (dot) dot.classList.add('hidden');
-          if (svg) {
-            svg.classList.add('text-nymph-olive');
-            svg.classList.remove('text-nymph-forest');
-          }
+          opt.classList.remove('selected', 'bg-[#e8eee5]', 'border-2', 'border-[#787e5e]');
+          opt.classList.add('bg-white', 'border-[#d9d4c8]');
+          if (radio) radio.checked = false;
+          if (icon) icon.src = './assets/c04ba5ac0eea3c1ce919f0d38abb736a5fb0e1fc.svg';
         }
       });
       
@@ -751,7 +751,7 @@
       
       if (countEl) countEl.textContent = `${count} 件`;
       if (subtotalEl) subtotalEl.textContent = `NT$ ${subtotal.toLocaleString()}`;
-      if (shippingEl) shippingEl.textContent = `NT$ ${shipping.toLocaleString()}`;
+      if (shippingEl) shippingEl.textContent = shipping === 0 ? "免費" : `NT$ ${shipping.toLocaleString()}`;
       if (totalEl) totalEl.textContent = `NT$ ${total.toLocaleString()}`;
       
       if (cart.length === 0) {

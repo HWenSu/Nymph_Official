@@ -211,9 +211,70 @@
 
     </div>
 
-    <!-- Footer Specs Bar (Figma 161:1055) -->
+    <!-- ==================== FIGMA 160:680 單選表單 (配送方式 Shipping methods) ==================== -->
+    <div class="bg-white border border-[#c2c4ac] rounded-[12px] p-6 flex flex-col gap-[14px] shadow-sm drop-shadow-[0px_8px_12px_rgba(47,57,41,0.05)]">
+      <div class="flex items-center justify-between border-b border-[#c2c4ac]/60 pb-3">
+        <h2 class="font-serif font-semibold text-[20px] text-[#44422b]">單選表單 (配送方式 Shipping methods)</h2>
+        <span class="text-[12px] text-[#726d64]">Figma 160:680 規格展示</span>
+      </div>
+
+      <div class="flex flex-col gap-[14px]" id="demo-shipping-container">
+        <!-- Choice 1: 宅配到府 (Selected) -->
+        <div class="demo-shipping-item selected bg-[#e8eee5] border-2 border-[#787e5e] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" onclick="selectDemoShipping(this)">
+          <div class="flex items-center gap-[12px] min-w-0">
+            <div class="demo-radio size-[18px] shrink-0">
+              <img alt="" class="size-full selection-img" src="./assets/5ab92adc59497d742a729c0b3d98e23a8c1cf943.svg">
+            </div>
+            <div class="size-[20px] shrink-0">
+              <img alt="" class="size-full" src="./assets/9e2a3146c9dae68af952e39f51daf9b137b25008.svg">
+            </div>
+            <div class="flex flex-col gap-[3px] min-w-0">
+              <p class="font-sans font-bold text-[13px] text-[#44422b]">宅配到府</p>
+              <p class="font-sans font-normal text-[11px] leading-[1.4] text-[#726d64]">黑貓宅急便 · 預計 2–3 個工作天送達</p>
+            </div>
+          </div>
+          <span class="font-sans font-semibold text-[12px] text-[#44422b] whitespace-nowrap pl-2">免費</span>
+        </div>
+
+        <!-- Choice 2: 7-ELEVEN 超商取貨 -->
+        <div class="demo-shipping-item bg-white border border-[#d9d4c8] hover:border-[#787e5e] hover:bg-[#f7f9f6] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" onclick="selectDemoShipping(this)">
+          <div class="flex items-center gap-[12px] min-w-0">
+            <div class="demo-radio size-[18px] shrink-0">
+              <img alt="" class="size-full selection-img" src="./assets/c04ba5ac0eea3c1ce919f0d38abb736a5fb0e1fc.svg">
+            </div>
+            <div class="size-[20px] shrink-0">
+              <img alt="" class="size-full" src="./assets/771841ccd0e006ffddff49f9ad9570b00ecc60c2.svg">
+            </div>
+            <div class="flex flex-col gap-[3px] min-w-0">
+              <p class="font-sans font-bold text-[13px] text-[#44422b]">7-ELEVEN 超商取貨</p>
+              <p class="font-sans font-normal text-[11px] leading-[1.4] text-[#726d64]">選擇門市後約 3–5 個工作天到店</p>
+            </div>
+          </div>
+          <span class="font-sans font-semibold text-[12px] text-[#44422b] whitespace-nowrap pl-2">NT$ 60</span>
+        </div>
+
+        <!-- Choice 3: 工作室自取 -->
+        <div class="demo-shipping-item bg-white border border-[#d9d4c8] hover:border-[#787e5e] hover:bg-[#f7f9f6] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" onclick="selectDemoShipping(this)">
+          <div class="flex items-center gap-[12px] min-w-0">
+            <div class="demo-radio size-[18px] shrink-0">
+              <img alt="" class="size-full selection-img" src="./assets/c04ba5ac0eea3c1ce919f0d38abb736a5fb0e1fc.svg">
+            </div>
+            <div class="size-[20px] shrink-0">
+              <img alt="" class="size-full" src="./assets/55bf4b262cdc15f59dd13eab16f464500be9863f.svg">
+            </div>
+            <div class="flex flex-col gap-[3px] min-w-0">
+              <p class="font-sans font-bold text-[13px] text-[#44422b]">工作室自取</p>
+              <p class="font-sans font-normal text-[11px] leading-[1.4] text-[#726d64]">台北市大安區 · 備貨完成後以 Email 通知</p>
+            </div>
+          </div>
+          <span class="font-sans font-semibold text-[12px] text-[#44422b] whitespace-nowrap pl-2">免費</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Specs Bar (Figma 161:1055 & 160:680) -->
     <div class="flex items-center justify-between border-t border-[#c2c4ac] pt-4 text-[12px]">
-      <p class="text-[#726d64]">核取框 20 × 20　・　選單高度 48　・　標籤 14</p>
+      <p class="text-[#726d64]">單選框 18 × 18　・　核取框 20 × 20　・　選單高度 48　・　標籤 14</p>
       <p class="text-[#78725c]">各狀態獨立命名，可轉為元件</p>
     </div>
 
@@ -225,7 +286,9 @@
       <span>・</span>
       <a href="contact.html" class="hover:underline">聯絡客服 (問題下拉與晨報方塊)</a>
       <span>・</span>
-      <a href="checkout.html" class="hover:underline">結帳頁面 (地址下拉與偏好方塊)</a>
+      <a href="checkout.html" class="hover:underline">結帳頁面 (單選配送與地址下拉)</a>
+      <span>・</span>
+      <a href="checkout-payment.html" class="hover:underline">付款確認 (單選付款方式)</a>
     </div>
 
   </div>
@@ -237,6 +300,20 @@
       const ind = document.getElementById('chk-indeterminate');
       if (ind) ind.indeterminate = true;
     });
+
+    function selectDemoShipping(targetEl) {
+      document.querySelectorAll('#demo-shipping-container .demo-shipping-item').forEach(el => {
+        const isSel = (el === targetEl);
+        const img = el.querySelector('.selection-img');
+        if (isSel) {
+          el.className = 'demo-shipping-item selected bg-[#e8eee5] border-2 border-[#787e5e] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all';
+          if (img) img.src = './assets/5ab92adc59497d742a729c0b3d98e23a8c1cf943.svg';
+        } else {
+          el.className = 'demo-shipping-item bg-white border border-[#d9d4c8] hover:border-[#787e5e] hover:bg-[#f7f9f6] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all';
+          if (img) img.src = './assets/c04ba5ac0eea3c1ce919f0d38abb736a5fb0e1fc.svg';
+        }
+      });
+    }
   </script>
 </body>
 </html>

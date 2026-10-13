@@ -196,53 +196,64 @@
               </span>
             </div>
             <div class="space-y-4">
-              <!-- Credit Card (Active) -->
-              <div class="border-2 border-nymph-forest rounded overflow-hidden shadow-xs">
-                <label class="flex items-center justify-between p-4 bg-[#d2dec7] cursor-pointer group transition-colors">
-                  <div class="flex items-center gap-4">
-                    <div class="relative flex items-center justify-center w-5 h-5 rounded-full border-2 border-nymph-forest bg-white">
-                      <div class="w-2.5 h-2.5 rounded-full bg-nymph-forest"></div>
+              <!-- Credit Card (Active - Figma 160:680) -->
+              <div id="payment-card-box" class="payment-option selected bg-[#e8eee5] border-2 border-[#787e5e] rounded-[8px] overflow-hidden transition-all shadow-xs">
+                <label class="flex items-center justify-between p-[14px] cursor-pointer" onclick="selectPaymentMethod('card')">
+                  <div class="flex items-center gap-[12px] min-w-0">
+                    <div class="radio-indicator size-[18px] shrink-0">
+                      <img id="radio-card-icon" alt="" class="size-full" src="./assets/5ab92adc59497d742a729c0b3d98e23a8c1cf943.svg">
                     </div>
-                    <div class="text-nymph-darkGreen">
-                      <svg class="w-6 h-6 mb-1 text-nymph-forest" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
-                      <span class="font-sans font-medium block">信用卡 / 金融卡</span>
-                      <span class="font-sans text-xs text-nymph-olive">支援 Visa, MasterCard, JCB</span>
+                    <div class="size-[20px] shrink-0 text-[#787e5e]">
+                      <svg class="size-full" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                    </div>
+                    <div class="flex flex-col gap-[3px] min-w-0">
+                      <span class="font-sans font-bold text-[13px] text-[#44422b]">信用卡 / 金融卡</span>
+                      <span class="font-sans font-normal text-[11px] leading-[1.4] text-[#726d64]">支援 Visa, MasterCard, JCB · 線上安全加密</span>
                     </div>
                   </div>
                 </label>
                 <!-- Card Details Form -->
-                <div class="p-4 sm:p-6 bg-white border-t border-nymph-sage/30 space-y-4">
+                <div id="card-fields" class="p-4 sm:p-6 bg-white border-t border-[#d9d4c8] space-y-4">
                   <div>
-                    <label for="cardNumber" class="block font-sans text-sm text-nymph-darkGreen mb-2">信用卡卡號</label>
-                    <input type="text" id="cardNumber" class="w-full bg-[#FCFAF8] border border-nymph-olive/50 focus:border-nymph-forest focus:ring-1 focus:ring-nymph-forest rounded px-4 py-3 font-sans text-nymph-darkGreen outline-none transition-colors" placeholder="0000 0000 0000 0000">
+                    <label for="cardNumber" class="block font-sans text-xs font-medium text-[#44422b] mb-1.5">信用卡卡號</label>
+                    <input type="text" id="cardNumber" class="w-full bg-[#FCFAF8] border border-[#d9d4c8] focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] rounded-[4px] px-4 py-2.5 font-sans text-sm text-[#44422b] outline-none transition-colors" placeholder="0000 0000 0000 0000">
                   </div>
                   <div>
-                    <label for="cardName" class="block font-sans text-sm text-nymph-darkGreen mb-2">持卡人姓名</label>
-                    <input type="text" id="cardName" class="w-full bg-[#FCFAF8] border border-nymph-olive/50 focus:border-nymph-forest focus:ring-1 focus:ring-nymph-forest rounded px-4 py-3 font-sans text-nymph-darkGreen outline-none transition-colors" placeholder="同卡片上顯示之姓名">
+                    <label for="cardName" class="block font-sans text-xs font-medium text-[#44422b] mb-1.5">持卡人姓名</label>
+                    <input type="text" id="cardName" class="w-full bg-[#FCFAF8] border border-[#d9d4c8] focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] rounded-[4px] px-4 py-2.5 font-sans text-sm text-[#44422b] outline-none transition-colors" placeholder="同卡片上顯示之姓名">
                   </div>
                   <div class="grid grid-cols-2 gap-4">
                     <div>
-                      <label for="cardExpiry" class="block font-sans text-sm text-nymph-darkGreen mb-2">有效期限 (MM/YY)</label>
-                      <input type="text" id="cardExpiry" class="w-full bg-[#FCFAF8] border border-nymph-olive/50 focus:border-nymph-forest focus:ring-1 focus:ring-nymph-forest rounded px-4 py-3 font-sans text-nymph-darkGreen outline-none transition-colors" placeholder="MM/YY">
+                      <label for="cardExpiry" class="block font-sans text-xs font-medium text-[#44422b] mb-1.5">有效期限 (MM/YY)</label>
+                      <input type="text" id="cardExpiry" class="w-full bg-[#FCFAF8] border border-[#d9d4c8] focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] rounded-[4px] px-4 py-2.5 font-sans text-sm text-[#44422b] outline-none transition-colors" placeholder="MM/YY">
                     </div>
                     <div>
-                      <label for="cardCVC" class="block font-sans text-sm text-nymph-darkGreen mb-2 flex justify-between items-center">
+                      <label for="cardCVC" class="block font-sans text-xs font-medium text-[#44422b] mb-1.5 flex justify-between items-center">
                         <span>安全碼 (CVC)</span>
                       </label>
-                      <input type="text" id="cardCVC" class="w-full bg-[#FCFAF8] border border-nymph-olive/50 focus:border-nymph-forest focus:ring-1 focus:ring-nymph-forest rounded px-4 py-3 font-sans text-nymph-darkGreen outline-none transition-colors" placeholder="3碼或4碼">
+                      <input type="text" id="cardCVC" class="w-full bg-[#FCFAF8] border border-[#d9d4c8] focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] rounded-[4px] px-4 py-2.5 font-sans text-sm text-[#44422b] outline-none transition-colors" placeholder="3碼或4碼">
                     </div>
                   </div>
                 </div>
               </div>
-              <label class="flex items-center justify-between p-4 border border-nymph-olive/40 bg-[#FCFAF8] hover:bg-[#eaf1e4] hover:border-nymph-forest rounded cursor-pointer group transition-all">
-                <div class="flex items-center gap-4">
-                  <div class="relative flex items-center justify-center w-5 h-5 rounded-full border-2 border-nymph-olive/50 bg-white"></div>
-                  <div class="text-nymph-darkGreen">
-                    <span class="font-sans font-medium block">行動支付</span>
-                    <span class="font-sans text-xs text-nymph-olive">Apple Pay / Google Pay / LINE Pay</span>
+
+              <!-- Mobile Pay (Figma 160:680) -->
+              <div id="payment-mobile-box" class="payment-option bg-white border border-[#d9d4c8] hover:border-[#787e5e] hover:bg-[#f7f9f6] rounded-[8px] overflow-hidden transition-all" onclick="selectPaymentMethod('mobile')">
+                <label class="flex items-center justify-between p-[14px] cursor-pointer">
+                  <div class="flex items-center gap-[12px] min-w-0">
+                    <div class="radio-indicator size-[18px] shrink-0">
+                      <img id="radio-mobile-icon" alt="" class="size-full" src="./assets/c04ba5ac0eea3c1ce919f0d38abb736a5fb0e1fc.svg">
+                    </div>
+                    <div class="size-[20px] shrink-0 text-[#787e5e]">
+                      <svg class="size-full" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <div class="flex flex-col gap-[3px] min-w-0">
+                      <span class="font-sans font-bold text-[13px] text-[#44422b]">行動支付</span>
+                      <span class="font-sans font-normal text-[11px] leading-[1.4] text-[#726d64]">支援 Apple Pay / Google Pay / LINE Pay</span>
+                    </div>
                   </div>
-                </div>
-              </label>
+                </label>
+              </div>
             </div>
           </section>
           
