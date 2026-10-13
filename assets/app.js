@@ -504,4 +504,210 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
   document.getElementById("close-header-search")?.addEventListener("click", closeSearchModal);
+
+  // Initialize Nymph Custom Dropdowns (Figma 161:971)
+  initNymphDropdowns();
 });
+
+// ==================== NYMPH CUSTOM DROPDOWN (Figma 161:971) ====================
+function initNymphDropdowns() {
+  document.querySelectorAll('select.nymph-select').forEach(select => {
+    if (select.dataset.nymphEnhanced === 'true') {
+      updateNymphDropdown(select);
+      return;
+    }
+    createNymphDropdown(select);
+  });
+}
+
+function createNymphDropdown(select) {
+  select.dataset.nymphEnhanced = 'true';
+  select.classList.add('sr-only');
+
+  const container = document.createElement('div');
+  container.className = 'nymph-dropdown';
+  if (select.id) container.dataset.targetId = select.id;
+
+  const trigger = document.createElement('div');
+  trigger.className = 'nymph-dropdown-trigger';
+  trigger.tabIndex = select.disabled ? -1 : 0;
+  if (select.disabled) trigger.classList.add('is-disabled');
+
+  const textSpan = document.createElement('span');
+  textSpan.className = 'nymph-dropdown-label flex-1 truncate';
+
+  const arrowSpan = document.createElement('span');
+  arrowSpan.className = 'nymph-dropdown-arrow';
+  arrowSpan.innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="#44422B" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+
+  trigger.appendChild(textSpan);
+  trigger.appendChild(arrowSpan);
+
+  const menu = document.createElement('div');
+  menu.className = 'nymph-dropdown-menu';
+
+  container.appendChild(trigger);
+  container.appendChild(menu);
+
+  select.parentNode.insertBefore(container, select);
+  container.appendChild(select);
+
+  function populateOptions() {
+    menu.innerHTML = '';
+    const selectedOption = select.options[select.selectedIndex];
+    
+    if (selectedOption) {
+      textSpan.textContent = selectedOption.textContent;
+      if (!selectedOption.value && select.selectedIndex === 0) {
+        textSpan.classList.add('placeholder-text');
+      } else {
+        textSpan.classList.remove('placeholder-text');
+      }
+    } else {
+      textSpan.textContent = '請選擇';
+      textSpan.classList.add('placeholder-text');
+    }
+
+    Array.from(select.options).forEach((opt, idx) => {
+      if (opt.hidden) return;
+      const item = document.createElement('div');
+      item.className = 'nymph-dropdown-item';
+      item.dataset.value = opt.value;
+      item.dataset.index = idx;
+
+      const itemText = document.createElement('span');
+      itemText.className = 'truncate';
+      itemText.textContent = opt.textContent;
+      item.appendChild(itemText);
+
+      if (idx === select.selectedIndex) {
+        item.classList.add('is-selected');
+        const check = document.createElement('span');
+        check.className = 'check-icon';
+        check.innerHTML = `<svg width="13.5" height="11" viewBox="0 0 13.5 10.9" fill="none"><path d="M0.75 4.9L4.95 9.75L12.75 0.75" stroke="#435A44" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+        item.appendChild(check);
+      }
+
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        select.selectedIndex = idx;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        closeMenu();
+        populateOptions();
+      });
+
+      menu.appendChild(item);
+    });
+  }
+
+  function toggleMenu() {
+    if (select.disabled) return;
+    const isOpen = menu.classList.contains('is-open');
+    document.querySelectorAll('.nymph-dropdown-menu.is-open').forEach(m => {
+      m.classList.remove('is-open');
+      m.previousElementSibling?.classList.remove('is-open');
+    });
+    if (!isOpen) {
+      menu.classList.add('is-open');
+      trigger.classList.add('is-open');
+    }
+  }
+
+  function closeMenu() {
+    menu.classList.remove('is-open');
+    trigger.classList.remove('is-open');
+  }
+
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMenu();
+  });
+
+  trigger.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleMenu();
+    } else if (e.key === 'Escape') {
+      closeMenu();
+    }
+  });
+
+  select.addEventListener('change', () => {
+    populateOptions();
+  });
+
+  populateOptions();
+}
+
+function updateNymphDropdown(select) {
+  const container = select.closest('.nymph-dropdown');
+  if (!container) return;
+  const trigger = container.querySelector('.nymph-dropdown-trigger');
+  const textSpan = container.querySelector('.nymph-dropdown-label');
+  const menu = container.querySelector('.nymph-dropdown-menu');
+  if (!trigger || !textSpan || !menu) return;
+
+  trigger.tabIndex = select.disabled ? -1 : 0;
+  if (select.disabled) {
+    trigger.classList.add('is-disabled');
+  } else {
+    trigger.classList.remove('is-disabled');
+  }
+
+  const selectedOption = select.options[select.selectedIndex];
+  if (selectedOption) {
+    textSpan.textContent = selectedOption.textContent;
+    if (!selectedOption.value && select.selectedIndex === 0) {
+      textSpan.classList.add('placeholder-text');
+    } else {
+      textSpan.classList.remove('placeholder-text');
+    }
+  }
+
+  menu.innerHTML = '';
+  Array.from(select.options).forEach((opt, idx) => {
+    if (opt.hidden) return;
+    const item = document.createElement('div');
+    item.className = 'nymph-dropdown-item';
+    item.dataset.value = opt.value;
+    item.dataset.index = idx;
+
+    const itemText = document.createElement('span');
+    itemText.className = 'truncate';
+    itemText.textContent = opt.textContent;
+    item.appendChild(itemText);
+
+    if (idx === select.selectedIndex) {
+      item.classList.add('is-selected');
+      const check = document.createElement('span');
+      check.className = 'check-icon';
+      check.innerHTML = `<svg width="13.5" height="11" viewBox="0 0 13.5 10.9" fill="none"><path d="M0.75 4.9L4.95 9.75L12.75 0.75" stroke="#435A44" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+      item.appendChild(check);
+    }
+
+    item.addEventListener('click', (e) => {
+      e.stopPropagation();
+      select.selectedIndex = idx;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      menu.classList.remove('is-open');
+      trigger.classList.remove('is-open');
+      updateNymphDropdown(select);
+    });
+
+    menu.appendChild(item);
+  });
+}
+
+window.initNymphDropdowns = initNymphDropdowns;
+window.updateNymphDropdown = updateNymphDropdown;
+
+// Close dropdown on click outside
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.nymph-dropdown')) {
+    document.querySelectorAll('.nymph-dropdown-menu.is-open').forEach(m => {
+      m.classList.remove('is-open');
+      m.previousElementSibling?.classList.remove('is-open');
+    });
+  }
+});
+

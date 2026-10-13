@@ -189,25 +189,18 @@
             </h2>
 
             <form id="support-inquiry-form" onsubmit="handleInquirySubmit(event)" class="space-y-5 font-sans">
-              <!-- 問題類型 (Figma 90:553) -->
+              <!-- 問題類型 (Figma 161:971 & 90:553) -->
               <div>
-                <label for="support-category" class="block text-xs font-medium text-[#435a44] mb-1.5">
+                <label for="support-category" class="block font-sans font-semibold text-[14px] text-[#44422b] mb-2">
                   問題類型
                 </label>
-                <div class="relative">
-                  <select id="support-category" required class="w-full appearance-none px-4 py-2.5 bg-[#fdfbf7] border border-[#d0cbb6] rounded text-sm text-[#1c1c1a] focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] cursor-pointer pr-10 transition-colors">
-                    <option value="course" selected>課程播放與觀看問題</option>
-                    <option value="crystal">水晶消磁與能量日常養護</option>
-                    <option value="shipping">商品出貨與物流進度查詢</option>
-                    <option value="refund">退換貨政策與退款申請</option>
-                    <option value="custom">企業客製禮品與品牌合作</option>
-                  </select>
-                  <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#787e5e]">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </div>
-                </div>
+                <select id="support-category" required class="nymph-select">
+                  <option value="" disabled selected>請選擇問題類型</option>
+                  <option value="course">課程播放與觀看問題</option>
+                  <option value="order">訂單與配送問題</option>
+                  <option value="crystal">水晶保養與消磁</option>
+                  <option value="other">其他問題</option>
+                </select>
               </div>
 
               <!-- 主旨 (Figma 90:558) -->
@@ -238,6 +231,14 @@
                   <span id="file-upload-label" class="text-xs">拖曳檔案至此或 <span class="text-[#435a44] underline font-medium">點擊上傳截圖</span> (Max 5MB)</span>
                   <input id="file-upload-input" type="file" class="hidden" onchange="handleFileSelect(event)">
                 </div>
+              </div>
+
+              <!-- 訂閱偏好 (Figma 161:971) -->
+              <div class="flex items-center gap-[12px] min-h-[32px] pt-1">
+                <input type="checkbox" id="newsletter-pref" class="nymph-checkbox" checked>
+                <label for="newsletter-pref" class="font-sans text-[14px] text-[#44422b] cursor-pointer select-none leading-[22px]">
+                  訂閱南芙晨報
+                </label>
               </div>
 
               <!-- 送出諮詢單 (Figma 90:571) -->

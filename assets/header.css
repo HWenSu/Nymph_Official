@@ -206,43 +206,230 @@ body {
   --pos-ripple-bg: #344635;
 }
 
-/* ==================== NYMPH FORM CONTROLS ==================== */
-/* Large Green Checkbox with Crisp White Checkmark */
+/* ==================== NYMPH FORM CONTROLS (Figma 161:971) ==================== */
+/* 1. 核取方塊 Checkbox: 20 × 20, 圓角 3px */
 .nymph-checkbox {
   appearance: none;
   -webkit-appearance: none;
-  width: 1.25rem; /* 20px */
-  height: 1.25rem; /* 20px */
-  min-width: 1.25rem;
-  border: 1.5px solid rgba(120, 126, 94, 0.6);
-  border-radius: 4px;
-  background-color: #FCFAF8;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  border: 1px solid #787E5E;
+  border-radius: 3px;
+  background-color: #ffffff;
   cursor: pointer;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   vertical-align: middle;
   position: relative;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.15s ease-in-out;
   flex-shrink: 0;
   margin: 0;
 }
 
-.nymph-checkbox:hover {
-  border-color: #435a44;
-  background-color: #eef3ea;
+.nymph-checkbox:hover:not(:disabled) {
+  border-color: #435A44;
 }
 
 .nymph-checkbox:checked {
-  background-color: #435a44; /* Nymph Forest Green */
-  border-color: #435a44;
-  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M3.5 8.5l3 3 6-6'/%3e%3c/svg%3e");
-  background-size: 85% 85%;
+  background-color: #435A44; /* Forest Green */
+  border-color: #435A44;
+  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 9.65385L8.2 14.5L16 5.5' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+.nymph-checkbox:indeterminate {
+  background-color: #435A44;
+  border-color: #435A44;
+  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='5' y='9' width='10' height='2' rx='1' fill='white'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.nymph-checkbox:disabled {
+  background-color: #dadcdb;
+  border-color: #d0cbb6;
+  cursor: not-allowed;
+}
+
+.nymph-checkbox:disabled ~ label,
+.nymph-checkbox:disabled + span,
+label:has(.nymph-checkbox:disabled) {
+  color: #969489 !important;
+  cursor: not-allowed;
 }
 
 .nymph-checkbox:focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px rgba(67, 90, 68, 0.25);
+}
+
+/* 2. 原生下拉式選單 Native Select: 高度 48, 圓角 4, 標籤 14 */
+.nymph-select {
+  height: 48px;
+  min-height: 48px;
+  border-radius: 4px;
+  padding-left: 14px;
+  padding-right: 40px;
+  background-color: #ffffff;
+  border: 1px solid #c2c4ac;
+  color: #44422b;
+  font-family: 'Geist', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6L8 10L12 6' stroke='%2344422B' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 14px) center;
+  background-size: 16px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+}
+
+.nymph-select:hover:not(:disabled) {
+  border-color: #787e5e;
+}
+
+.nymph-select:focus {
+  outline: none;
+  border-color: #435a44;
+  border-width: 1.5px;
+  box-shadow: 0 0 0 1px #435a44;
+}
+
+.nymph-select:disabled {
+  background-color: #ece9e3;
+  border-color: #d0cbb6;
+  color: #969489;
+  cursor: not-allowed;
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.4'%3E%3Cpath d='M4 6L8 10L12 6' stroke='%2344422B' stroke-width='1.5' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* 3. 自訂下拉式選單組件 Custom Dropdown Component */
+.nymph-dropdown {
+  position: relative;
+  width: 100%;
+  font-family: 'Geist', system-ui, sans-serif;
+}
+
+.nymph-dropdown-trigger {
+  height: 48px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 4px;
+  background-color: #ffffff;
+  border: 1px solid #c2c4ac;
+  color: #44422b;
+  font-size: 14px;
+  line-height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.nymph-dropdown-trigger:hover:not(.is-disabled) {
+  border-color: #787e5e;
+}
+
+.nymph-dropdown-trigger.is-open {
+  border-color: #435a44;
+  border-width: 1.5px;
+}
+
+.nymph-dropdown-trigger.is-disabled {
+  background-color: #ece9e3;
+  border-color: #d0cbb6;
+  color: #969489;
+  cursor: not-allowed;
+}
+
+.nymph-dropdown-trigger .placeholder-text {
+  color: #726d64;
+}
+
+.nymph-dropdown-arrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.nymph-dropdown-trigger.is-open .nymph-dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.nymph-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border: 1px solid #c2c4ac;
+  border-radius: 4px;
+  padding: 4px;
+  box-shadow: 0px 4px 12px 0px rgba(68, 66, 43, 0.07);
+  z-index: 50;
+  display: none;
+  flex-direction: column;
+  max-height: 240px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.nymph-dropdown-menu.is-open {
+  display: flex;
+}
+
+.nymph-dropdown-item {
+  height: 40px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 2px;
+  font-size: 14px;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #44422b;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  user-select: none;
+}
+
+.nymph-dropdown-item:hover:not(.is-selected) {
+  background-color: #f0f2eb;
+}
+
+.nymph-dropdown-item.is-selected {
+  background-color: #f0f2eb;
+  color: #435a44;
+  font-weight: 500;
+}
+
+.nymph-dropdown-item .check-icon {
+  width: 13.5px;
+  height: 11px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Shipping Method Selection Styles */
@@ -260,4 +447,5 @@ body {
   background-color: #eaf1e4 !important;
   border-color: #435a44 !important;
 }
+
 
