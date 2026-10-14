@@ -1552,31 +1552,60 @@
       // Mouse & Pointer Dragging (matching CodePen RwKwLWK drag-proxy experience)
       let isDragging = false;
       let startX = 0;
+      let startY = 0;
       let startOffset = 0;
       let hasDragged = false;
-      // Drag factor: dragging ~260px corresponds to 1 card (spacing 0.1)
-      const DRAG_FACTOR = 0.00038;
+      let isCaptured = false;
+      // Drag factor: responsive dragging scale (snappier on mobile)
+      const getDragFactor = () => window.innerWidth < 640 ? 0.0006 : 0.00038;
 
       stage.addEventListener('pointerdown', (e) => {
         if (e.button !== 0) return; // Only main mouse button or touch
         isDragging = true;
         hasDragged = false;
+        isCaptured = false;
         startX = e.clientX;
+        startY = e.clientY;
         startOffset = scrub.vars.offset;
         stopAutoPlay();
-        try {
-          stage.setPointerCapture(e.pointerId);
-        } catch (_) {}
+        if (e.pointerType !== 'touch') {
+          isCaptured = true;
+          try {
+            stage.setPointerCapture(e.pointerId);
+          } catch (_) {}
+        }
       });
 
       stage.addEventListener('pointermove', (e) => {
         if (!isDragging) return;
-        const dx = startX - e.clientX;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        // On touch screens: disambiguate vertical page scroll vs horizontal carousel swipe
+        if (!isCaptured && e.pointerType === 'touch') {
+          if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 7) {
+            // User is scrolling vertically: release drag state and let native page scroll proceed
+            isDragging = false;
+            startAutoPlay();
+            return;
+          }
+          if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 7) {
+            // User is swiping horizontally: capture pointer for carousel rotation
+            isCaptured = true;
+            try {
+              stage.setPointerCapture(e.pointerId);
+            } catch (_) {}
+          } else {
+            return;
+          }
+        }
+
         if (Math.abs(dx) > 4) {
           hasDragged = true;
           stage.classList.add('is-dragging');
         }
-        const currentOffset = startOffset + dx * DRAG_FACTOR;
+        const deltaX = startX - e.clientX;
+        const currentOffset = startOffset + deltaX * getDragFactor();
         playhead.offset = currentOffset;
         scrub.vars.offset = currentOffset;
         seamlessLoop.time(wrapTime(currentOffset));
@@ -1586,6 +1615,7 @@
       const onPointerEnd = (e) => {
         if (!isDragging) return;
         isDragging = false;
+        isCaptured = false;
         stage.classList.remove('is-dragging');
         try {
           if (stage.hasPointerCapture(e.pointerId)) {
@@ -1924,45 +1954,61 @@
         }
       });
 
-      // Snap points = top of each panel (and, for tall panels, the moment their bottom is reached)
+      // Snap points = top of each panel, Collection section, and moments bottom is reached
       function getSnapPoints() {
         const pts = [];
-        pinTriggers.forEach((st, i) => {
-          const panel = panels[i];
-          const top = i === 0 ? 0 : st.start - Math.max(0, panel.offsetHeight - window.innerHeight);
-          pts.push(top);
+        const heroTrigger = pinTriggers[0];
+        const promoTrigger = pinTriggers[1];
+        const colEl = document.getElementById('collection');
+        const promoPanel = panels[1];
 
-          if (i === 0) {
-            const spacer = document.getElementById('hero-spacer');
-            if (spacer) pts.push(st.start + spacer.offsetHeight);
-          }
+        // 1. Hero top
+        pts.push(0);
 
-          if (i > 0 && i < pinTriggers.length - 1 && isTall(panel)) {
-            pts.push(st.start);
+        // 2. Collection top (exact point when Hero unpins and Collection arrives at top of screen)
+        const collectionTop = heroTrigger ? heroTrigger.end : (document.getElementById('hero-spacer') ? document.getElementById('hero-spacer').offsetTop + document.getElementById('hero-spacer').offsetHeight : 0);
+        pts.push(collectionTop);
+
+        // If collection is taller than the viewport, add its bottom resting point
+        if (colEl && colEl.offsetHeight > window.innerHeight + 10) {
+          pts.push(collectionTop + (colEl.offsetHeight - window.innerHeight));
+        }
+
+        // 3. Promo banner top & bottom
+        if (promoTrigger) {
+          pts.push(promoTrigger.start);
+          if (promoPanel && isTall(promoPanel)) {
+            pts.push(promoTrigger.start + (promoPanel.offsetHeight - window.innerHeight));
           }
-        });
-        return pts;
+        }
+
+        return Array.from(new Set(pts)).sort((a, b) => a - b);
       }
 
-      ScrollTrigger.create({
-        start: 0,
-        end: () => {
-          const pts = getSnapPoints();
-          return pts[pts.length - 1]; // stop snapping once the last panel reaches the top
-        },
-        invalidateOnRefresh: true,
-        snap: {
-          snapTo: (progress, self) => {
-            const range = self.end - self.start;
-            if (range <= 0) return progress;
-            const values = getSnapPoints().map(p => gsap.utils.clamp(0, 1, (p - self.start) / range));
-            return ScrollTrigger.snapDirectional(values)(progress, self.direction);
+      // Only enable ScrollTrigger page snap on desktop devices to preserve natural mobile touch momentum
+      const isTouchOrMobile = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.innerWidth < 1024);
+
+      if (!isTouchOrMobile) {
+        ScrollTrigger.create({
+          start: 0,
+          end: () => {
+            const pts = getSnapPoints();
+            return pts[pts.length - 1]; // stop snapping once the last panel reaches the top
           },
-          duration: { min: 0.1, max: 0.6 },
-          delay: 0,
-          ease: 'power2.inOut'
-        }
-      });
+          invalidateOnRefresh: true,
+          snap: {
+            snapTo: (progress, self) => {
+              const range = self.end - self.start;
+              if (range <= 0) return progress;
+              const values = getSnapPoints().map(p => gsap.utils.clamp(0, 1, (p - self.start) / range));
+              return ScrollTrigger.snapDirectional(values)(progress, self.direction);
+            },
+            duration: { min: 0.15, max: 0.6 },
+            delay: 0.05,
+            ease: 'power2.inOut'
+          }
+        });
+      }
 
       window.addEventListener('load', () => ScrollTrigger.refresh());
     })();
