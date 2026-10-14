@@ -308,34 +308,34 @@
   <div id="hero-spacer" class="w-full h-[220vh] pointer-events-none"></div>
 
   <!-- ==================== COLLECTION / CATEGORIES (Matches Figma 70:35) ==================== -->
-  <section id="collection" class="relative z-20 bg-[#435a44] text-nymph-cream overflow-visible flex flex-col justify-start pt-[24px]" style="min-height: 100vh; min-height: 100dvh;">
+  <section id="collection" class="relative z-20 bg-[#435a44] text-nymph-cream overflow-visible flex flex-col justify-start pt-[48px] lg:pt-[24px]" style="min-height: 100vh; min-height: 100dvh;">
     
-    <!-- Top-Left Botanical Line Art Illustration (Figma 126:358) - Layered on very top -->
-    <div id="botanical-left" class="absolute h-[155px] lg:h-[170px] left-1/2 -translate-x-[560px] top-[-35px] lg:top-[-45px] w-auto pointer-events-none select-none z-[140] opacity-95 hidden sm:block">
-      <img src="./assets/2cc6c8a673e88ac964ca04c14b1ea3be9850afea.png" alt="" class="w-full h-full object-contain drop-shadow-md">
+    <!-- Top-Left Botanical Line Art Illustration (Figma 120:377 on Mobile, 126:358 on Desktop) - Layered on very top -->
+    <div id="botanical-left" class="absolute w-[92px] h-[71px] left-[12px] top-[-15px] opacity-80 sm:left-1/2 sm:-translate-x-[420px] lg:-translate-x-[560px] sm:top-[-35px] lg:top-[-45px] sm:w-auto sm:h-[155px] lg:h-[170px] sm:opacity-95 pointer-events-none select-none z-[140] block">
+      <img src="./assets/2cc6c8a673e88ac964ca04c14b1ea3be9850afea.png" alt="" class="w-full h-full object-cover sm:object-contain drop-shadow-md">
     </div>
 
-    <!-- Top-Right Botanical Line Art Illustration (Figma 126:359) - Layered on very top -->
-    <div id="botanical-right" class="absolute flex h-[220px] lg:h-[240px] items-center justify-center left-1/2 translate-x-[260px] top-[-70px] lg:top-[-80px] w-auto pointer-events-none select-none z-[140] opacity-95 hidden sm:block">
-      <div class="rotate-[160.19deg] w-[189px] h-[232px]">
-        <img src="./assets/b660fd47becf99c4f51f8ecf5a75e9a7516f01ce.png" alt="" class="w-full h-full object-contain drop-shadow-md">
+    <!-- Top-Right Botanical Line Art Illustration (Figma 120:378 on Mobile, 126:359 on Desktop) - Layered on very top -->
+    <div id="botanical-right" class="absolute flex items-center justify-center w-[80px] h-[88px] right-[21px] top-[-15px] opacity-80 sm:right-auto sm:left-1/2 sm:translate-x-[200px] lg:translate-x-[260px] sm:top-[-70px] lg:top-[-80px] sm:w-auto sm:h-[220px] lg:h-[240px] sm:opacity-95 pointer-events-none select-none z-[140]">
+      <div class="rotate-[160.19deg] w-[59px] h-[72px] sm:w-[189px] sm:h-[232px]">
+        <img src="./assets/b660fd47becf99c4f51f8ecf5a75e9a7516f01ce.png" alt="" class="w-full h-full object-cover sm:object-contain drop-shadow-md">
       </div>
     </div>
 
-    <!-- Section Header (Figma 70:36) -->
-    <div id="collection-header" class="relative z-10 max-w-[1280px] mx-auto flex flex-col items-center justify-center text-center mb-1.5 sm:mb-2 lg:mb-3 px-4 shrink-0">
-      <h2 class="split font-display font-bold text-2xl sm:text-3xl lg:text-[34px] tracking-[0.05em] uppercase text-[#ece9e3] leading-tight">
+    <!-- Section Header (Figma 95:26 on Mobile, 70:36 on Desktop) -->
+    <div id="collection-header" class="relative z-10 max-w-[1280px] mx-auto flex flex-col items-center justify-center text-center px-4 sm:px-6 mb-1.5 sm:mb-2 lg:mb-3 shrink-0">
+      <h2 class="split font-display font-bold text-[28px] sm:text-3xl lg:text-[34px] tracking-[0.05em] uppercase text-[#ece9e3] leading-tight">
         Collection
       </h2>
-      <p class="split font-script text-base sm:text-lg lg:text-xl text-[#ece9e3] tracking-wide mt-0.5 mb-1.5">
+      <p class="split font-script text-[18px] sm:text-lg lg:text-xl text-[#ece9e3] tracking-wide mt-0.5 mb-1.5">
         Explore Our Healing Mediums
       </p>
-      <div class="flex items-center justify-center gap-3 w-full max-w-xs mx-auto">
-        <div class="w-[120px] sm:w-[140px] h-px bg-[#787e5e] opacity-35"></div>
-        <div class="w-[18px] h-[18px] rounded-full bg-[#787e5e] flex items-center justify-center shrink-0">
+      <div class="flex items-center justify-center gap-3 w-full max-w-[350px] sm:max-w-xs mx-auto pt-2 pb-4 sm:py-0">
+        <div class="flex-1 sm:w-[140px] h-px bg-[#787e5e] opacity-35"></div>
+        <div class="size-[18px] rounded-[10px] sm:rounded-full bg-[#787e5e] flex items-center justify-center shrink-0">
           <span class="font-serif font-bold text-[#ece9e3] text-[10px] leading-none">✦</span>
         </div>
-        <div class="w-[120px] sm:w-[140px] h-px bg-[#787e5e] opacity-35"></div>
+        <div class="flex-1 sm:w-[140px] h-px bg-[#787e5e] opacity-35"></div>
       </div>
     </div>
 
@@ -343,7 +343,7 @@
     <div id="category-stage" class="relative w-full h-[370px] sm:h-[425px] lg:h-[500px] mt-[30px] overflow-hidden select-none cursor-nav-arrows touch-pan-y shrink-0">
 
       <!-- Outer Sacred Geometry Ring for Center Card (Fixed in Screen Center, Figma 72:793) -->
-      <div id="sacred-center-ring" class="absolute border border-[#d2c2a7] rounded-full left-1/2 -translate-x-1/2 pointer-events-none z-[110] flex items-center justify-end
+      <div id="sacred-center-ring" class="hidden lg:flex absolute border border-[#d2c2a7] rounded-full left-1/2 -translate-x-1/2 pointer-events-none z-[110] items-center justify-end
                   w-[185px] h-[293px] sm:w-[214px] sm:h-[338px] lg:w-[258px] lg:h-[424px]
                   top-[10px] sm:top-[12px] lg:top-[14px]">
         <!-- Tiny diamond sparkle on ring (Figma 72:759) -->
@@ -649,7 +649,14 @@
       </div>
     </div>
 
-    <!-- Subtle Leaf Watermarks (Figma 82:153 & 82:159) - Anchored to the bottom of the Collection section -->
+    <!-- Mobile Subtle Botanical Watermark (Figma 120:381) - Center-anchored behind cards -->
+    <div class="lg:hidden absolute flex h-[374px] items-center justify-center left-1/2 -translate-x-1/2 top-[210px] w-[303px] opacity-10 pointer-events-none select-none z-0">
+      <div class="-scale-y-100 flex-none rotate-180 w-full h-full">
+        <img src="./assets/3656dee5cb10347156c0ba6de2bd21bae20a16ce.png" alt="" class="w-full h-full object-cover">
+      </div>
+    </div>
+
+    <!-- Subtle Leaf Watermarks (Figma 82:153 & 82:159) - Anchored to the bottom of Desktop Collection section -->
     <div class="absolute h-[460px] left-[5%] bottom-0 w-[380px] lg:w-[420px] opacity-10 pointer-events-none select-none z-[130] hidden lg:block">
       <img src="./assets/3656dee5cb10347156c0ba6de2bd21bae20a16ce.png" alt="" class="w-full h-full object-cover">
     </div>
