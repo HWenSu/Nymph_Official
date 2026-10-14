@@ -305,7 +305,7 @@
   </section>
 
   <!-- Spacer for Hero scrub animation before Collection slides over -->
-  <div id="hero-spacer" class="w-full h-[120vh] pointer-events-none"></div>
+  <div id="hero-spacer" class="w-full h-[220vh] pointer-events-none"></div>
 
   <!-- ==================== COLLECTION / CATEGORIES (Matches Figma 70:35) ==================== -->
   <section id="collection" class="relative z-20 bg-[#435a44] text-nymph-cream overflow-visible flex flex-col justify-start pt-[24px]" style="min-height: 100vh; min-height: 100dvh;">
@@ -1877,7 +1877,7 @@
                 }
 
                 // Hard mutual exclusion guard: logo and text can NEVER be simultaneously visible
-                if (p >= 0.3) {
+                if (p >= 0.25) {
                   if (logoContainer) {
                     logoContainer.style.visibility = 'hidden';
                     logoContainer.style.opacity = '0';
@@ -1900,41 +1900,41 @@
             }
           });
           
-          // Phase 1: Logo exits completely (0.0 -> 0.25)
+          // Phase 1: Logo exits completely (0.0 -> 0.18)
           tl.fromTo('#hero-logo-container img', 
             { scale: 1, opacity: 1 },
             { 
               scale: 1.35, 
               opacity: 0, 
-              duration: 0.25, 
+              duration: 0.18, 
               ease: "power2.inOut",
               immediateRender: false
             }, 
             0
           )
-          .set('#hero-logo-container', { autoAlpha: 0 }, 0.25)
+          .set('#hero-logo-container', { autoAlpha: 0 }, 0.18)
           
           // Dark background transition across hero scrub
           .to('#hero-dark-overlay', { 
             opacity: 0.85, 
-            duration: 0.7, 
+            duration: 0.52, 
             ease: "none" 
           }, 0)
           
-          // Phase 2: Buffer dead zone (0.25 -> 0.35) logo is 100% gone, text not yet appearing
+          // Phase 2: Buffer dead zone (0.18 -> 0.25) logo is 100% gone, text not yet appearing
           
-          // Phase 3: Text entrances (0.35 -> 0.85)
+          // Phase 3: Text entrances (0.25 -> 0.52), leaving 0.52 -> 1.0 (~105vh) for reading before Collection
           .fromTo('.hero-text', 
             { opacity: 0, y: 28, autoAlpha: 0 },
             { 
               opacity: 1, 
               y: 0, 
               autoAlpha: 1, 
-              stagger: 0.08, 
-              duration: 0.45, 
+              stagger: 0.05, 
+              duration: 0.27, 
               ease: "power2.out" 
             }, 
-            0.35
+            0.25
           );
         } else {
           // 進場淡入效果 (Fade-in on scroll)
@@ -1961,12 +1961,18 @@
         const promoTrigger = pinTriggers[1];
         const colEl = document.getElementById('collection');
         const promoPanel = panels[1];
+        const spacer = document.getElementById('hero-spacer');
 
-        // 1. Hero top
+        // 1. Hero top (Logo state)
         pts.push(0);
 
-        // 2. Collection top (exact point when Hero unpins and Collection arrives at top of screen)
-        const collectionTop = heroTrigger ? heroTrigger.end : (document.getElementById('hero-spacer') ? document.getElementById('hero-spacer').offsetTop + document.getElementById('hero-spacer').offsetHeight : 0);
+        // 2. Hero text fully displayed state (allows reading without rushing to Collection)
+        if (heroTrigger && spacer) {
+          pts.push(heroTrigger.start + spacer.offsetHeight * 0.65);
+        }
+
+        // 3. Collection top (exact point when Hero unpins and Collection arrives at top of screen)
+        const collectionTop = heroTrigger ? heroTrigger.end : (spacer ? spacer.offsetTop + spacer.offsetHeight : 0);
         pts.push(collectionTop);
 
         // If collection is taller than the viewport, add its bottom resting point
