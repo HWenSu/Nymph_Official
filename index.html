@@ -308,7 +308,7 @@
     </div>
 
     <!-- Hero Content (Text & Button) -->
-    <div id="hero-content" class="relative z-20 max-w-3xl mx-auto px-6 py-16 text-center flex flex-col items-center">
+    <div id="hero-content" class="relative z-20 max-w-3xl mx-auto px-6 py-16 text-center flex flex-col items-center" style="visibility: hidden;">
       <p class="hero-text opacity-0 translate-y-12 font-sans font-semibold text-nymph-tan text-xs sm:text-sm tracking-[0.25em] uppercase mb-4 sm:mb-6 drop-shadow-sm">
         THE ART OF SACRED RITUALS
       </p>
@@ -1807,9 +1807,14 @@
       gsap.registerPlugin(ScrollTrigger);
 
       // Hero Initial Load Animation
+      let heroInitialTween = null;
       const heroLogoImg = document.querySelector('#hero-logo-container img');
+      const heroContentEl = document.getElementById('hero-content');
+      if (heroContentEl) {
+        heroContentEl.style.visibility = 'hidden';
+      }
       if (heroLogoImg) {
-        gsap.to(heroLogoImg, {
+        heroInitialTween = gsap.to(heroLogoImg, {
           scale: 1,
           opacity: 1,
           duration: 1.8,
@@ -1846,19 +1851,85 @@
         pinTriggers.push(st);
 
         if (isHero) {
-          // Hero specific scrub timeline
+          const logoContainer = document.getElementById('hero-logo-container');
+          const heroContent = document.getElementById('hero-content');
+
+          // Hero specific scrub timeline with zero-overlap phase separation & hard mutual exclusion
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: '#hero-spacer',
               start: "top bottom",
               end: "bottom bottom",
-              scrub: 1
+              scrub: 0.2, // Snappy scrub lerp to eliminate fast-scroll smearing
+              onUpdate: (self) => {
+                const p = self.progress;
+
+                // If scrolling starts while initial intro is still running, kill it so it cannot conflict
+                if (heroInitialTween && p > 0.005) {
+                  heroInitialTween.kill();
+                  heroInitialTween = null;
+                }
+
+                // Hard mutual exclusion guard: logo and text can NEVER be simultaneously visible
+                if (p >= 0.3) {
+                  if (logoContainer) {
+                    logoContainer.style.visibility = 'hidden';
+                    logoContainer.style.opacity = '0';
+                    logoContainer.style.pointerEvents = 'none';
+                  }
+                  if (heroContent) {
+                    heroContent.style.visibility = 'visible';
+                  }
+                } else {
+                  if (logoContainer) {
+                    logoContainer.style.visibility = 'visible';
+                    logoContainer.style.opacity = '';
+                    logoContainer.style.pointerEvents = '';
+                  }
+                  if (heroContent) {
+                    heroContent.style.visibility = 'hidden';
+                  }
+                }
+              }
             }
           });
           
-          tl.to('#hero-logo-container img', { scale: 1.5, opacity: 0, duration: 0.5 })
-            .to('#hero-dark-overlay', { opacity: 1, duration: 1 }, "<")
-            .to('.hero-text', { opacity: 1, y: 0, stagger: 0.1, duration: 0.5 });
+          // Phase 1: Logo exits completely (0.0 -> 0.25)
+          tl.fromTo('#hero-logo-container img', 
+            { scale: 1, opacity: 1 },
+            { 
+              scale: 1.35, 
+              opacity: 0, 
+              duration: 0.25, 
+              ease: "power2.inOut",
+              immediateRender: false
+            }, 
+            0
+          )
+          .set('#hero-logo-container', { autoAlpha: 0 }, 0.25)
+          
+          // Dark background transition across hero scrub
+          .to('#hero-dark-overlay', { 
+            opacity: 0.85, 
+            duration: 0.7, 
+            ease: "none" 
+          }, 0)
+          
+          // Phase 2: Buffer dead zone (0.25 -> 0.35) logo is 100% gone, text not yet appearing
+          
+          // Phase 3: Text entrances (0.35 -> 0.85)
+          .fromTo('.hero-text', 
+            { opacity: 0, y: 28, autoAlpha: 0 },
+            { 
+              opacity: 1, 
+              y: 0, 
+              autoAlpha: 1, 
+              stagger: 0.08, 
+              duration: 0.45, 
+              ease: "power2.out" 
+            }, 
+            0.35
+          );
         } else {
           // 進場淡入效果 (Fade-in on scroll)
           gsap.fromTo(panel, 
