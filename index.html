@@ -276,15 +276,15 @@
     </div>
     
     <!-- Dark overlay that fades in on scroll -->
-    <div id="hero-dark-overlay" class="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-nymph-forest via-nymph-forest/70 to-transparent opacity-0 pointer-events-none z-0"></div>
+    <div id="hero-dark-overlay" class="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-nymph-forest via-nymph-forest/70 to-transparent opacity-50 lg:opacity-0 pointer-events-none z-0"></div>
 
     <!-- The giant logo that pops up initially -->
-    <div id="hero-logo-container" class="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+    <div id="hero-logo-container" class="hidden lg:flex absolute inset-0 items-center justify-center pointer-events-none z-10">
       <img src="./assets/favicon.svg" alt="Nymph" class="w-[20%] max-w-[120px] sm:max-w-[160px] lg:max-w-[200px] opacity-0" style="filter: brightness(0) invert(1) drop-shadow(0 4px 20px rgba(0,0,0,0.5)); transform: scale(0.5);">
     </div>
 
     <!-- Hero Content (Text & Button) -->
-    <div id="hero-content" class="relative z-20 max-w-3xl mx-auto px-6 py-16 text-center flex flex-col items-center" style="visibility: hidden;">
+    <div id="hero-content" class="relative z-20 max-w-3xl mx-auto px-6 py-16 text-center flex flex-col items-center">
       <p class="hero-text opacity-0 translate-y-12 font-sans font-semibold text-nymph-tan text-xs sm:text-sm tracking-[0.25em] uppercase mb-4 sm:mb-6 drop-shadow-sm">
         THE ART OF SACRED RITUALS
       </p>
@@ -305,19 +305,19 @@
   </section>
 
   <!-- Spacer for Hero scrub animation before Collection slides over -->
-  <div id="hero-spacer" class="w-full h-[220vh] pointer-events-none"></div>
+  <div id="hero-spacer" class="hidden lg:block w-full h-[220vh] pointer-events-none"></div>
 
-  <!-- ==================== COLLECTION / CATEGORIES (Matches Figma 70:35) ==================== -->
-  <section id="collection" class="relative z-20 bg-[#435a44] text-nymph-cream overflow-visible flex flex-col justify-start pt-[48px] lg:pt-[24px]" style="min-height: 100vh; min-height: 100dvh;">
+  <!-- ==================== COLLECTION / CATEGORIES (Matches Figma 70:35 on Desktop, 95:25 on Mobile) ==================== -->
+  <section id="collection" class="relative z-20 bg-[#435a44] text-nymph-cream overflow-visible flex flex-col justify-start pt-[48px] pb-[32px] lg:pb-0 lg:pt-[24px] min-h-0 lg:min-h-[100dvh]">
     
-    <!-- Top-Left Botanical Line Art Illustration (Figma 120:377 on Mobile, 126:358 on Desktop) - Layered on very top -->
-    <div id="botanical-left" class="absolute w-[92px] h-[71px] left-[12px] top-[-15px] opacity-80 sm:left-1/2 sm:-translate-x-[420px] lg:-translate-x-[560px] sm:top-[-35px] lg:top-[-45px] sm:w-auto sm:h-[155px] lg:h-[170px] sm:opacity-95 pointer-events-none select-none z-[140] block">
+    <!-- Top-Left Botanical Line Art Illustration (+20% Mobile Figma 120:377, 126:358 on Desktop) - Layered on very top -->
+    <div id="botanical-left" class="absolute w-[110px] h-[85px] left-[12px] top-[-18px] opacity-80 sm:left-1/2 sm:-translate-x-[420px] lg:-translate-x-[560px] sm:top-[-35px] lg:top-[-45px] sm:w-auto sm:h-[155px] lg:h-[170px] sm:opacity-95 pointer-events-none select-none z-[140] block">
       <img src="./assets/2cc6c8a673e88ac964ca04c14b1ea3be9850afea.png" alt="" class="w-full h-full object-cover sm:object-contain drop-shadow-md">
     </div>
 
-    <!-- Top-Right Botanical Line Art Illustration (Figma 120:378 on Mobile, 126:359 on Desktop) - Layered on very top -->
-    <div id="botanical-right" class="absolute flex items-center justify-center w-[80px] h-[88px] right-[21px] top-[-15px] opacity-80 sm:right-auto sm:left-1/2 sm:translate-x-[200px] lg:translate-x-[260px] sm:top-[-70px] lg:top-[-80px] sm:w-auto sm:h-[220px] lg:h-[240px] sm:opacity-95 pointer-events-none select-none z-[140]">
-      <div class="rotate-[160.19deg] w-[59px] h-[72px] sm:w-[189px] sm:h-[232px]">
+    <!-- Top-Right Botanical Line Art Illustration (+20% Mobile Figma 120:378, 126:359 on Desktop) - Layered on very top -->
+    <div id="botanical-right" class="absolute flex items-center justify-center w-[96px] h-[106px] right-[20px] top-[-18px] opacity-80 sm:right-auto sm:left-1/2 sm:translate-x-[200px] lg:translate-x-[260px] sm:top-[-70px] lg:top-[-80px] sm:w-auto sm:h-[220px] lg:h-[240px] sm:opacity-95 pointer-events-none select-none z-[140]">
+      <div class="rotate-[160.19deg] w-[71px] h-[86px] sm:w-[189px] sm:h-[232px]">
         <img src="./assets/b660fd47becf99c4f51f8ecf5a75e9a7516f01ce.png" alt="" class="w-full h-full object-cover sm:object-contain drop-shadow-md">
       </div>
     </div>
@@ -638,8 +638,8 @@
       </div>
     </div>
 
-    <!-- Page Scroll Zone: remaining space below the cards; wheel here scrolls the page vertically (not captured by carousel) -->
-    <div class="collection-scroll-zone cursor-scroll-down relative w-full flex-1 min-h-[72px] bg-[#435a44] flex flex-col items-center justify-center pt-0 pb-4 z-20" aria-label="向下滾動區域">
+    <!-- Page Scroll Zone: remaining space below the cards on Desktop only -->
+    <div class="hidden lg:flex collection-scroll-zone cursor-scroll-down relative w-full flex-1 min-h-[72px] bg-[#435a44] flex-col items-center justify-center pt-0 pb-4 z-20" aria-label="向下滾動區域">
       <!-- Subtle Visual Scroll Prompt -->
       <div class="flex flex-col items-center justify-center gap-1.5 opacity-60 hover:opacity-90 transition-opacity select-none pointer-events-none">
         <span class="font-sans text-[10px] sm:text-[11px] tracking-[0.25em] uppercase text-[#ece9e3] font-medium">Scroll</span>
@@ -649,8 +649,8 @@
       </div>
     </div>
 
-    <!-- Mobile Subtle Botanical Watermark (Figma 120:381) - Center-anchored behind cards -->
-    <div class="lg:hidden absolute flex h-[374px] items-center justify-center left-1/2 -translate-x-1/2 top-[210px] w-[303px] opacity-10 pointer-events-none select-none z-0">
+    <!-- Mobile Subtle Botanical Watermark (Figma 120:381) - Anchored to bottom -->
+    <div class="lg:hidden absolute flex h-[374px] items-center justify-center left-1/2 -translate-x-1/2 bottom-0 w-[303px] opacity-10 pointer-events-none select-none z-0">
       <div class="-scale-y-100 flex-none rotate-180 w-full h-full">
         <img src="./assets/3656dee5cb10347156c0ba6de2bd21bae20a16ce.png" alt="" class="w-full h-full object-cover">
       </div>
@@ -1819,189 +1819,205 @@
       if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
       gsap.registerPlugin(ScrollTrigger);
 
-      // Hero Initial Load Animation
-      let heroInitialTween = null;
-      const heroLogoImg = document.querySelector('#hero-logo-container img');
-      const heroContentEl = document.getElementById('hero-content');
-      if (heroContentEl) {
-        heroContentEl.style.visibility = 'hidden';
-      }
-      if (heroLogoImg) {
-        heroInitialTween = gsap.to(heroLogoImg, {
-          scale: 1,
+      const mm = gsap.matchMedia();
+
+      // Mobile: Natural flow without pinned scroll-jacking blocks
+      mm.add("(max-width: 1023px)", () => {
+        const heroContentEl = document.getElementById('hero-content');
+        if (heroContentEl) {
+          heroContentEl.style.visibility = 'visible';
+        }
+        gsap.to('.hero-text', {
           opacity: 1,
-          duration: 1.8,
-          ease: 'back.out(1.5)',
-          delay: 0.2
+          y: 0,
+          autoAlpha: 1,
+          stagger: 0.08,
+          duration: 0.8,
+          ease: 'power2.out',
+          delay: 0.15
         });
-      }
-
-      const panels = gsap.utils.toArray('.panel');
-      if (panels.length < 2) return;
-
-      // Stacking order: later panels paint above earlier (pinned) ones; header (z-50) stays on top
-      panels.forEach((panel, i) => { panel.style.zIndex = String(i + 1); });
-      document.querySelectorAll('.panel-after, body > footer').forEach(el => {
-        el.style.position = el.style.position || 'relative';
-        el.style.zIndex = String(panels.length + 1);
       });
 
-      const isTall = panel => panel.offsetHeight > window.innerHeight + 1;
-
-      const pinTriggers = [];
-      panels.forEach((panel, i) => {
-        const isHero = i === 0;
-
-        const st = ScrollTrigger.create({
-          trigger: panel,
-          start: () => isTall(panel) && !isHero ? 'bottom bottom' : 'top top',
-          end: isHero ? 'bottom top' : undefined, // Hero pins until spacer scrolls past
-          endTrigger: isHero ? '#hero-spacer' : undefined,
-          pin: true,
-          pinSpacing: false,
-          invalidateOnRefresh: true
-        });
-        pinTriggers.push(st);
-
-        if (isHero) {
-          const logoContainer = document.getElementById('hero-logo-container');
-          const heroContent = document.getElementById('hero-content');
-
-          // Hero specific scrub timeline with zero-overlap phase separation & hard mutual exclusion
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: '#hero-spacer',
-              start: "top bottom",
-              end: "bottom bottom",
-              scrub: 0.2, // Snappy scrub lerp to eliminate fast-scroll smearing
-              onUpdate: (self) => {
-                const p = self.progress;
-
-                // If scrolling starts while initial intro is still running, kill it so it cannot conflict
-                if (heroInitialTween && p > 0.005) {
-                  heroInitialTween.kill();
-                  heroInitialTween = null;
-                }
-
-                // Hard mutual exclusion guard: logo and text can NEVER be simultaneously visible
-                if (p >= 0.25) {
-                  if (logoContainer) {
-                    logoContainer.style.visibility = 'hidden';
-                    logoContainer.style.opacity = '0';
-                    logoContainer.style.pointerEvents = 'none';
-                  }
-                  if (heroContent) {
-                    heroContent.style.visibility = 'visible';
-                  }
-                } else {
-                  if (logoContainer) {
-                    logoContainer.style.visibility = 'visible';
-                    logoContainer.style.opacity = '';
-                    logoContainer.style.pointerEvents = '';
-                  }
-                  if (heroContent) {
-                    heroContent.style.visibility = 'hidden';
-                  }
-                }
-              }
-            }
+      // Desktop: Pinned stacked panels, hero scrub timeline, and snapping
+      mm.add("(min-width: 1024px)", () => {
+        let heroInitialTween = null;
+        const heroLogoImg = document.querySelector('#hero-logo-container img');
+        const heroContentEl = document.getElementById('hero-content');
+        if (heroContentEl) {
+          heroContentEl.style.visibility = 'hidden';
+        }
+        if (heroLogoImg) {
+          heroInitialTween = gsap.to(heroLogoImg, {
+            scale: 1,
+            opacity: 1,
+            duration: 1.8,
+            ease: 'back.out(1.5)',
+            delay: 0.2
           });
-          
-          // Phase 1: Logo exits completely (0.0 -> 0.18)
-          tl.fromTo('#hero-logo-container img', 
-            { scale: 1, opacity: 1 },
-            { 
-              scale: 1.35, 
-              opacity: 0, 
-              duration: 0.18, 
-              ease: "power2.inOut",
-              immediateRender: false
-            }, 
-            0
-          )
-          .set('#hero-logo-container', { autoAlpha: 0 }, 0.18)
-          
-          // Dark background transition across hero scrub
-          .to('#hero-dark-overlay', { 
-            opacity: 0.85, 
-            duration: 0.52, 
-            ease: "none" 
-          }, 0)
-          
-          // Phase 2: Buffer dead zone (0.18 -> 0.25) logo is 100% gone, text not yet appearing
-          
-          // Phase 3: Text entrances (0.25 -> 0.52), leaving 0.52 -> 1.0 (~105vh) for reading before Collection
-          .fromTo('.hero-text', 
-            { opacity: 0, y: 28, autoAlpha: 0 },
-            { 
-              opacity: 1, 
-              y: 0, 
-              autoAlpha: 1, 
-              stagger: 0.05, 
-              duration: 0.27, 
-              ease: "power2.out" 
-            }, 
-            0.25
-          );
-        } else {
-          // 進場淡入效果 (Fade-in on scroll)
-          gsap.fromTo(panel, 
-            { opacity: 0 }, 
-            { 
-              opacity: 1,   
-              ease: "none",
+        }
+
+        const panels = gsap.utils.toArray('.panel');
+        if (panels.length < 2) return;
+
+        // Stacking order: later panels paint above earlier (pinned) ones; header (z-50) stays on top
+        panels.forEach((panel, i) => { panel.style.zIndex = String(i + 1); });
+        document.querySelectorAll('.panel-after, body > footer').forEach(el => {
+          el.style.position = el.style.position || 'relative';
+          el.style.zIndex = String(panels.length + 1);
+        });
+
+        const isTall = panel => panel.offsetHeight > window.innerHeight + 1;
+
+        const pinTriggers = [];
+        panels.forEach((panel, i) => {
+          const isHero = i === 0;
+
+          const st = ScrollTrigger.create({
+            trigger: panel,
+            start: () => isTall(panel) && !isHero ? 'bottom bottom' : 'top top',
+            end: isHero ? 'bottom top' : undefined, // Hero pins until spacer scrolls past
+            endTrigger: isHero ? '#hero-spacer' : undefined,
+            pin: true,
+            pinSpacing: false,
+            invalidateOnRefresh: true
+          });
+          pinTriggers.push(st);
+
+          if (isHero) {
+            const logoContainer = document.getElementById('hero-logo-container');
+            const heroContent = document.getElementById('hero-content');
+
+            // Hero specific scrub timeline with zero-overlap phase separation & hard mutual exclusion
+            const tl = gsap.timeline({
               scrollTrigger: {
-                trigger: panel,
-                start: "top bottom", 
-                end: "top top",      
-                scrub: true          
+                trigger: '#hero-spacer',
+                start: "top bottom",
+                end: "bottom bottom",
+                scrub: 0.2, // Snappy scrub lerp to eliminate fast-scroll smearing
+                onUpdate: (self) => {
+                  const p = self.progress;
+
+                  // If scrolling starts while initial intro is still running, kill it so it cannot conflict
+                  if (heroInitialTween && p > 0.005) {
+                    heroInitialTween.kill();
+                    heroInitialTween = null;
+                  }
+
+                  // Hard mutual exclusion guard: logo and text can NEVER be simultaneously visible
+                  if (p >= 0.25) {
+                    if (logoContainer) {
+                      logoContainer.style.visibility = 'hidden';
+                      logoContainer.style.opacity = '0';
+                      logoContainer.style.pointerEvents = 'none';
+                    }
+                    if (heroContent) {
+                      heroContent.style.visibility = 'visible';
+                    }
+                  } else {
+                    if (logoContainer) {
+                      logoContainer.style.visibility = 'visible';
+                      logoContainer.style.opacity = '';
+                      logoContainer.style.pointerEvents = '';
+                    }
+                    if (heroContent) {
+                      heroContent.style.visibility = 'hidden';
+                    }
+                  }
+                }
               }
-            }
-          );
-        }
-      });
-
-      // Snap points = top of each panel, Collection section, and moments bottom is reached
-      function getSnapPoints() {
-        const pts = [];
-        const heroTrigger = pinTriggers[0];
-        const promoTrigger = pinTriggers[1];
-        const colEl = document.getElementById('collection');
-        const promoPanel = panels[1];
-        const spacer = document.getElementById('hero-spacer');
-
-        // 1. Hero top (Logo state)
-        pts.push(0);
-
-        // 2. Hero text fully displayed state (allows reading without rushing to Collection)
-        if (heroTrigger && spacer) {
-          pts.push(heroTrigger.start + spacer.offsetHeight * 0.65);
-        }
-
-        // 3. Collection top (exact point when Hero unpins and Collection arrives at top of screen)
-        const collectionTop = heroTrigger ? heroTrigger.end : (spacer ? spacer.offsetTop + spacer.offsetHeight : 0);
-        pts.push(collectionTop);
-
-        // If collection is taller than the viewport, add its bottom resting point
-        if (colEl && colEl.offsetHeight > window.innerHeight + 10) {
-          pts.push(collectionTop + (colEl.offsetHeight - window.innerHeight));
-        }
-
-        // 3. Promo banner top & bottom
-        if (promoTrigger) {
-          pts.push(promoTrigger.start);
-          if (promoPanel && isTall(promoPanel)) {
-            pts.push(promoTrigger.start + (promoPanel.offsetHeight - window.innerHeight));
+            });
+            
+            // Phase 1: Logo exits completely (0.0 -> 0.18)
+            tl.fromTo('#hero-logo-container img', 
+              { scale: 1, opacity: 1 },
+              { 
+                scale: 1.35, 
+                opacity: 0, 
+                duration: 0.18, 
+                ease: "power2.inOut",
+                immediateRender: false
+              }, 
+              0
+            )
+            .set('#hero-logo-container', { autoAlpha: 0 }, 0.18)
+            
+            // Dark background transition across hero scrub
+            .to('#hero-dark-overlay', { 
+              opacity: 0.85, 
+              duration: 0.52, 
+              ease: "none" 
+            }, 0)
+            
+            // Phase 2: Buffer dead zone (0.18 -> 0.25) logo is 100% gone, text not yet appearing
+            
+            // Phase 3: Text entrances (0.25 -> 0.52), leaving 0.52 -> 1.0 (~105vh) for reading before Collection
+            .fromTo('.hero-text', 
+              { opacity: 0, y: 28, autoAlpha: 0 },
+              { 
+                opacity: 1, 
+                y: 0, 
+                autoAlpha: 1, 
+                stagger: 0.05, 
+                duration: 0.27, 
+                ease: "power2.out" 
+              }, 
+              0.25
+            );
+          } else {
+            // 進場淡入效果 (Fade-in on scroll)
+            gsap.fromTo(panel, 
+              { opacity: 0 }, 
+              { 
+                opacity: 1,   
+                ease: "none",
+                scrollTrigger: {
+                  trigger: panel,
+                  start: "top bottom", 
+                  end: "top top",      
+                  scrub: true          
+                }
+              }
+            );
           }
+        });
+
+        // Snap points = top of each panel, Collection section, and moments bottom is reached
+        function getSnapPoints() {
+          const pts = [];
+          const heroTrigger = pinTriggers[0];
+          const promoTrigger = pinTriggers[1];
+          const colEl = document.getElementById('collection');
+          const promoPanel = panels[1];
+          const spacer = document.getElementById('hero-spacer');
+
+          // 1. Hero top (Logo state)
+          pts.push(0);
+
+          // 2. Hero text fully displayed state (allows reading without rushing to Collection)
+          if (heroTrigger && spacer) {
+            pts.push(heroTrigger.start + spacer.offsetHeight * 0.65);
+          }
+
+          // 3. Collection top (exact point when Hero unpins and Collection arrives at top of screen)
+          const collectionTop = heroTrigger ? heroTrigger.end : (spacer ? spacer.offsetTop + spacer.offsetHeight : 0);
+          pts.push(collectionTop);
+
+          // If collection is taller than the viewport, add its bottom resting point
+          if (colEl && colEl.offsetHeight > window.innerHeight + 10) {
+            pts.push(collectionTop + (colEl.offsetHeight - window.innerHeight));
+          }
+
+          // 3. Promo banner top & bottom
+          if (promoTrigger) {
+            pts.push(promoTrigger.start);
+            if (promoPanel && isTall(promoPanel)) {
+              pts.push(promoTrigger.start + (promoPanel.offsetHeight - window.innerHeight));
+            }
+          }
+
+          return Array.from(new Set(pts)).sort((a, b) => a - b);
         }
 
-        return Array.from(new Set(pts)).sort((a, b) => a - b);
-      }
-
-      // Only enable ScrollTrigger page snap on desktop devices to preserve natural mobile touch momentum
-      const isTouchOrMobile = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.innerWidth < 1024);
-
-      if (!isTouchOrMobile) {
         ScrollTrigger.create({
           start: 0,
           end: () => {
@@ -2021,7 +2037,7 @@
             ease: 'power2.inOut'
           }
         });
-      }
+      });
 
       window.addEventListener('load', () => ScrollTrigger.refresh());
     })();
