@@ -272,6 +272,50 @@
       </div>
     </div>
 
+    <!-- ==================== 4. 自訂義滾輪設計 (Figma 163:750) ==================== -->
+    <div class="flex flex-col gap-4 bg-white/60 p-6 rounded-lg border border-[#c2c4ac]/60">
+      <div class="flex items-center justify-between">
+        <h2 class="font-serif text-lg tracking-wide text-[#3d4a2e]">04 / 自訂義滾輪設計 Scrollbar (Figma 163:750)</h2>
+        <span class="text-xs text-[#787e5e] font-sans">無上下三角按鈕 ・ 軌道 #DADCDB ・ 滑塊 #C0C9C2 ・ 懸停 #787E5E</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <!-- Visual Component Display -->
+        <div class="flex flex-col gap-2">
+          <p class="text-[12px] font-sans text-[#726d64]">Figma 原始規範預覽：</p>
+          <div class="bg-white p-6 rounded border border-[#d9d4c8] flex items-center justify-center gap-8 h-40">
+            <div class="flex flex-col items-center gap-2">
+              <span class="text-[11px] text-[#726d64]">滾輪軌道與滑塊</span>
+              <div class="w-6 h-28 bg-white border border-[#dadcdb] rounded flex items-center justify-center p-1">
+                <div class="w-1.5 h-full bg-[#dadcdb] rounded-full relative flex items-center justify-center">
+                  <div class="w-1.5 h-12 bg-[#c0c9c2] rounded-full absolute top-4 hover:bg-[#787e5e] transition-colors cursor-pointer"></div>
+                </div>
+              </div>
+            </div>
+            <div class="text-[12px] text-[#44422b] space-y-1 font-sans">
+              <p><span class="text-[#726d64]">軌道顏色：</span>#DADCDB (Light Gray)</p>
+              <p><span class="text-[#726d64]">滑塊顏色：</span>#C0C9C2 (Sage Gray)</p>
+              <p><span class="text-[#726d64]">懸停顏色：</span>#787E5E (Nymph Olive)</p>
+              <p><span class="text-[#726d64]">端點造型：</span>圓角膠囊 (Capsule / Pill)</p>
+              <p><span class="text-[#726d64]">箭頭按鈕：</span>完全隱藏 (無上下三角)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Scroll Area Test -->
+        <div class="flex flex-col gap-2">
+          <p class="text-[12px] font-sans text-[#726d64]">互動滾動測試區（請滾動下方容器）：</p>
+          <div class="h-40 overflow-y-auto bg-white p-4 rounded border border-[#d9d4c8] text-sm text-[#44422b] space-y-3 pr-3">
+            <p class="font-medium text-[#435a44]">✦ 南芙女神 Nymph Atelier - 聖境香氛靈感</p>
+            <p class="text-xs text-[#726d64] leading-relaxed">在每一次呼吸與凝視中，尋回失落的內在平靜。源自大自然的植物芳香與礦石結晶，為日常注入神聖療癒能量。</p>
+            <p class="text-xs text-[#726d64] leading-relaxed">所有頁面（包含首頁、商品列表、商品詳情、購物車、結帳等）以及具有內部滾動條的容器（選單抽屜、訂單摘要明細、下拉選單）現均已統一套用此純淨自訂滾輪。</p>
+            <p class="text-xs text-[#726d64] leading-relaxed">已依據 Figma 163:750 設計規格，將滾動條的上下箭頭按鈕完整移除，並採用細緻圓角滑塊與淡雅灰色軌道。</p>
+            <p class="text-xs text-[#787e5e] font-serif italic text-right">— The Art of Sacred Rituals</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Footer Specs Bar (Figma 161:1055 & 160:680) -->
     <div class="flex items-center justify-between border-t border-[#c2c4ac] pt-4 text-[12px]">
       <p class="text-[#726d64]">單選框 18 × 18　・　核取框 20 × 20　・　選單高度 48　・　標籤 14</p>

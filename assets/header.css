@@ -504,5 +504,69 @@ label:has(.nymph-checkbox:disabled) {
   border: 2px solid #787e5e !important;
 }
 
+/* ==========================================================================
+   NYMPH CUSTOM SCROLLBAR (Figma 163:750)
+   Track: #DADCDB (Rectangle 7)
+   Thumb: #C0C9C2 (Rectangle 6)
+   Hover: #787E5E (Nymph Olive)
+   No arrow buttons ("不要有上下三角")
+   ========================================================================== */
 
+/* 1. WebKit & Chromium-based browsers (Chrome, Edge, Safari, Opera) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+/* Explicitly disable and remove top/bottom scrollbar arrow buttons */
+::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+/* Scrollbar Track (Figma 163:748 -> #DADCDB with rounded caps) */
+::-webkit-scrollbar-track {
+  background-color: #DADCDB;
+  border-radius: 9999px;
+}
+
+/* Scrollbar Draggable Thumb (Figma 163:737 -> #C0C9C2 with rounded caps) */
+::-webkit-scrollbar-thumb {
+  background-color: #C0C9C2;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+
+/* Hover & Active states */
+::-webkit-scrollbar-thumb:hover {
+  background-color: #787E5E; /* Nymph Olive */
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: #435A44; /* Nymph Forest */
+}
+
+/* Scrollbar corner where horizontal and vertical meet */
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 2. Firefox & W3C Standard Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #C0C9C2 #DADCDB;
+}
+
+/* Utility to hide scrollbar while keeping scroll functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
 
