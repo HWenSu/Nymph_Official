@@ -287,6 +287,17 @@ function initDirectionalHeader() {
   const header = document.getElementById('site-header') || document.querySelector('.site-header') || document.querySelector('header');
   if (!header) return;
 
+  // Keep header fixed and do not retract on checkout and cart pages so order summary stays rock-solid
+  const isCheckoutOrCart = window.location.pathname.includes('checkout') || 
+                           window.location.pathname.includes('cart') ||
+                           document.body.classList.contains('checkout-page') ||
+                           document.body.classList.contains('cart-page') ||
+                           document.getElementById('checkout-items') ||
+                           document.getElementById('cart-page-items');
+  if (isCheckoutOrCart || header.dataset.fixed === 'true') {
+    return;
+  }
+
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
     return;
   }
