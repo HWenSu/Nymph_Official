@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>表單控制元件 | Nymph Atelier 寧芙女神</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Geist:wght@300;400;500;600;700&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/header.css">
+  <link rel="stylesheet" href="./assets/site.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nymph: {
+              cream: '#ECE9E3',
+              tan: '#D0CBB6',
+              sand: '#D2C2A7',
+              forest: '#435A44',
+              darkOlive: '#44422B',
+              sage: '#C2C4AC',
+              olive: '#787E5E',
+              warmBrown: '#78725C',
+              darkGreen: '#3D4A2E',
+              lightGray: '#DADCDB',
+            }
+          },
+          fontFamily: {
+            serif: ['"EB Garamond"', 'serif'],
+            display: ['"Philosopher"', 'serif'],
+            sans: ['"Geist"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#ece9e3] text-[#44422b] font-sans antialiased min-h-screen p-6 sm:p-10 flex flex-col items-center justify-center">
+
+  <!-- ==================== FIGMA 161:971 表單控制元件 ==================== -->
+  <div class="w-full max-w-5xl bg-[#ece9e3] flex flex-col gap-6">
+
+    <!-- Header (Figma 161:972) -->
+    <div class="flex items-end justify-between border-b border-[#c2c4ac] pb-6">
+      <div class="flex flex-col gap-2">
+        <p class="font-serif text-[20px] text-[#435a44] leading-none">Nymph Atelier</p>
+        <h1 class="font-sans font-semibold text-[24px] text-[#44422b] leading-tight">表單控制元件</h1>
+      </div>
+      <p class="font-sans text-[12px] text-[#726d64]">核取方塊 ／ 下拉式選單</p>
+    </div>
+
+    <!-- Main Component Group (Figma 161:978) -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      
+      <!-- ==================== LEFT: 核取方塊 Checkbox (Figma 161:979) ==================== -->
+      <div class="md:col-span-4 bg-white border border-[#c2c4ac] rounded-[4px] p-6 flex flex-col gap-6 shadow-sm">
+        <div class="flex flex-col gap-1">
+          <h2 class="font-sans font-semibold text-[18px] text-[#44422b]">核取方塊</h2>
+          <p class="font-sans text-[12px] text-[#726d64]">多選項目與訂閱偏好</p>
+        </div>
+
+        <!-- 狀態 1: 未勾選 (Figma 161:983) -->
+        <div class="flex flex-col gap-2">
+          <span class="text-[12px] text-[#726d64]">未勾選</span>
+          <div class="flex items-center gap-[12px] min-h-[32px]">
+            <input type="checkbox" id="chk-unchecked" class="nymph-checkbox">
+            <label for="chk-unchecked" class="font-sans text-[14px] text-[#44422b] cursor-pointer select-none leading-[22px]">
+              訂閱南芙晨報
+            </label>
+          </div>
+        </div>
+
+        <!-- 狀態 2: 已勾選 (Figma 161:988) -->
+        <div class="flex flex-col gap-2">
+          <span class="text-[12px] text-[#726d64]">已勾選</span>
+          <div class="flex items-center gap-[12px] min-h-[32px]">
+            <input type="checkbox" id="chk-checked" class="nymph-checkbox" checked>
+            <label for="chk-checked" class="font-sans text-[14px] text-[#44422b] cursor-pointer select-none leading-[22px]">
+              訂閱南芙晨報
+            </label>
+          </div>
+        </div>
+
+        <!-- 狀態 3: 部分勾選 (Figma 161:994) -->
+        <div class="flex flex-col gap-2">
+          <span class="text-[12px] text-[#726d64]">部分勾選</span>
+          <div class="flex items-center gap-[12px] min-h-[32px]">
+            <input type="checkbox" id="chk-indeterminate" class="nymph-checkbox">
+            <label for="chk-indeterminate" class="font-sans text-[14px] text-[#44422b] cursor-pointer select-none leading-[22px]">
+              全選通知項目
+            </label>
+          </div>
+        </div>
+
+        <!-- 狀態 4: 停用 (Figma 161:1000) -->
+        <div class="flex flex-col gap-2">
+          <span class="text-[12px] text-[#726d64]">停用</span>
+          <div class="flex items-center gap-[12px] min-h-[32px]">
+            <input type="checkbox" id="chk-disabled" class="nymph-checkbox" disabled>
+            <label for="chk-disabled" class="font-sans text-[14px] text-[#969489] cursor-not-allowed select-none leading-[22px]">
+              訂閱南芙晨報
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== RIGHT: 下拉式選單 Dropdown (Figma 161:1005) ==================== -->
+      <div class="md:col-span-8 bg-white border border-[#c2c4ac] rounded-[4px] p-6 flex flex-col gap-6 shadow-sm">
+        <div class="flex flex-col gap-1">
+          <h2 class="font-sans font-semibold text-[18px] text-[#44422b]">下拉式選單</h2>
+          <p class="font-sans text-[12px] text-[#726d64]">單選欄位與客服問題分類</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+          
+          <!-- Column 1: 預設 & 展開 -->
+          <div class="flex flex-col gap-6">
+            
+            <!-- 狀態 1: 預設 (Figma 161:1011) -->
+            <div class="flex flex-col gap-2">
+              <span class="text-[12px] text-[#726d64]">預設</span>
+              <div class="flex flex-col gap-2 w-full">
+                <label for="dd-default" class="font-semibold text-[#44422b] text-[14px] leading-normal">問題類型</label>
+                <select id="dd-default" class="nymph-select">
+                  <option value="" selected>請選擇問題類型</option>
+                  <option value="order">訂單與配送問題</option>
+                  <option value="crystal">水晶保養與消磁</option>
+                  <option value="other">其他問題</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 狀態 2: 展開 (Figma 161:1019) -->
+            <div class="flex flex-col gap-2">
+              <span class="text-[12px] text-[#726d64]">展開</span>
+              <div class="flex flex-col gap-2 w-full relative">
+                <p class="font-semibold text-[#44422b] text-[14px] leading-normal">問題類型</p>
+                
+                <!-- Open trigger presentation matching Figma -->
+                <div class="bg-white border-[#435a44] border-[1.5px] rounded-[4px] h-[48px] px-[14px] flex items-center justify-between shadow-xs">
+                  <span class="text-[#44422b] text-[14px] leading-[22px]">訂單與配送問題</span>
+                  <span class="size-[16px] flex items-center justify-center rotate-180">
+                    <span class="n-ico n-ico--chev n-ico--down" aria-hidden="true"></span>
+                  </span>
+                </div>
+
+                <!-- Open options menu matching Figma -->
+                <div class="bg-white border border-[#c2c4ac] rounded-[4px] p-[4px] shadow-[0px_4px_12px_0px_rgba(68,66,43,0.07)] flex flex-col w-full z-10">
+                  <div class="bg-[#f0f2eb] h-[40px] px-[10px] rounded-[2px] flex items-center justify-between text-[#435a44] font-medium text-[14px]">
+                    <span>訂單與配送問題</span>
+                    <span class="flex items-center justify-center">
+                      <svg width="13.5" height="11" viewBox="0 0 13.5 10.9" fill="none"><path d="M0.75 4.9L4.95 9.75L12.75 0.75" stroke="#435A44" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </span>
+                  </div>
+                  <div class="h-[40px] px-[10px] rounded-[2px] flex items-center text-[#44422b] text-[14px] hover:bg-[#f0f2eb] cursor-pointer transition-colors">
+                    <span>水晶保養與消磁</span>
+                  </div>
+                  <div class="h-[40px] px-[10px] rounded-[2px] flex items-center text-[#44422b] text-[14px] hover:bg-[#f0f2eb] cursor-pointer transition-colors">
+                    <span>其他問題</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Column 2: 已選擇 & 停用 -->
+          <div class="flex flex-col gap-6">
+            
+            <!-- 狀態 3: 已選擇 (Figma 161:1038) -->
+            <div class="flex flex-col gap-2">
+              <span class="text-[12px] text-[#726d64]">已選擇</span>
+              <div class="flex flex-col gap-2 w-full">
+                <label for="dd-selected" class="font-semibold text-[#44422b] text-[14px] leading-normal">問題類型</label>
+                <select id="dd-selected" class="nymph-select">
+                  <option value="order" selected>訂單與配送問題</option>
+                  <option value="crystal">水晶保養與消磁</option>
+                  <option value="other">其他問題</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 狀態 4: 停用 (Figma 161:1046) -->
+            <div class="flex flex-col gap-2">
+              <span class="text-[12px] text-[#726d64]">停用</span>
+              <div class="flex flex-col gap-2 w-full">
+                <label for="dd-disabled" class="font-semibold text-[#44422b] text-[14px] leading-normal">問題類型</label>
+                <select id="dd-disabled" disabled class="nymph-select">
+                  <option value="" selected>請選擇問題類型</option>
+                  <option value="order">訂單與配送問題</option>
+                </select>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ==================== FIGMA 160:680 單選表單 (配送方式 Shipping methods) ==================== -->
+    <div class="bg-white border border-[#c2c4ac] rounded-[12px] p-6 flex flex-col gap-[14px] shadow-sm drop-shadow-[0px_8px_12px_rgba(47,57,41,0.05)]">
+      <div class="flex items-center justify-between border-b border-[#c2c4ac]/60 pb-3">
+        <h2 class="font-serif font-semibold text-[20px] text-[#44422b]">單選表單 (配送方式 Shipping methods)</h2>
+        <span class="text-[12px] text-[#726d64]">Figma 160:680 規格展示</span>
+      </div>
+
+      <div class="flex flex-col gap-[14px]" id="demo-shipping-container">
+        <!-- Choice 1: 宅配到府 (Selected) -->
+        <div class="demo-shipping-item selected bg-[#e8eee5] border-2 border-[#787e5e] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" onclick="selectDemoShipping(this)">
+          <div class="flex items-center gap-[12px] min-w-0">
+            <div class="demo-radio size-[18px] shrink-0">
+              <img alt="" class="size-full selection-img" src="./assets/5ab92adc59497d742a729c0b3d98e23a8c1cf943.svg">
+            </div>
+            <div class="size-[20px] shrink-0">
+              <img alt="" class="size-full" src="./assets/9e2a3146c9dae68af952e39f51daf9b137b25008.svg">
+            </div>
+            <div class="flex flex-col gap-[3px] min-w-0">
+              <p class="font-sans font-bold text-[13px] text-[#44422b]">宅配到府</p>
+              <p class="font-sans font-normal text-[11px] leading-[1.4] text-[#726d64]">黑貓宅急便 · 預計 2–3 個工作天送達</p>
+            </div>
+          </div>
+          <span class="font-sans font-semibold text-[12px] text-[#44422b] whitespace-nowrap pl-2">免費</span>
+        </div>
+
+        <!-- Choice 2: 7-ELEVEN 超商取貨 -->
+        <div class="demo-shipping-item bg-white border border-[#d9d4c8] hover:border-[#787e5e] hover:bg-[#f7f9f6] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" onclick="selectDemoShipping(this)">
+          <div class="flex items-center gap-[12px] min-w-0">
+            <div class="demo-radio size-[18px] shrink-0">
+              <img alt="" class="size-full selection-img" src="./assets/c04ba5ac0eea3c1ce919f0d38abb736a5fb0e1fc.svg">
+            </div>
+            <div class="size-[20px] shrink-0">
+              <img alt="" class="size-full" src="./assets/771841ccd0e006ffddff49f9ad9570b00ecc60c2.svg">
+            </div>
+            <div class="flex flex-col gap-[3px] min-w-0">
+              <p class="font-sans font-bold text-[13px] text-[#44422b]">7-ELEVEN 超商取貨</p>
+              <p class="font-sans font-normal text-[11px] leading-[1.4] text-[#726d64]">選擇門市後約 3–5 個工作天到店</p>
+            </div>
+          </div>
+          <span class="font-sans font-semibold text-[12px] text-[#44422b] whitespace-nowrap pl-2">NT$ 60</span>
+        </div>
+
+        <!-- Choice 3: 工作室自取 -->
+        <div class="demo-shipping-item bg-white border border-[#d9d4c8] hover:border-[#787e5e] hover:bg-[#f7f9f6] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" onclick="selectDemoShipping(this)">
+          <div class="flex items-center gap-[12px] min-w-0">
+            <div class="demo-radio size-[18px] shrink-0">
+              <img alt="" class="size-full selection-img" src="./assets/c04ba5ac0eea3c1ce919f0d38abb736a5fb0e1fc.svg">
+            </div>
+            <div class="size-[20px] shrink-0">
+              <img alt="" class="size-full" src="./assets/55bf4b262cdc15f59dd13eab16f464500be9863f.svg">
+            </div>
+            <div class="flex flex-col gap-[3px] min-w-0">
+              <p class="font-sans font-bold text-[13px] text-[#44422b]">工作室自取</p>
+              <p class="font-sans font-normal text-[11px] leading-[1.4] text-[#726d64]">台北市大安區 · 備貨完成後以 Email 通知</p>
+            </div>
+          </div>
+          <span class="font-sans font-semibold text-[12px] text-[#44422b] whitespace-nowrap pl-2">免費</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 4. 自訂義滾輪設計 (Figma 163:750) ==================== -->
+    <div class="flex flex-col gap-4 bg-white/60 p-6 rounded-lg border border-[#c2c4ac]/60">
+      <div class="flex items-center justify-between">
+        <h2 class="font-serif text-lg tracking-wide text-[#3d4a2e]">04 / 自訂義滾輪設計 Scrollbar (Figma 163:750)</h2>
+        <span class="text-xs text-[#787e5e] font-sans">無上下三角按鈕 ・ 軌道 #DADCDB ・ 滑塊 #C0C9C2 ・ 懸停 #787E5E</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <!-- Visual Component Display -->
+        <div class="flex flex-col gap-2">
+          <p class="text-[12px] font-sans text-[#726d64]">Figma 原始規範預覽：</p>
+          <div class="bg-white p-6 rounded border border-[#d9d4c8] flex items-center justify-center gap-8 h-40">
+            <div class="flex flex-col items-center gap-2">
+              <span class="text-[11px] text-[#726d64]">滾輪軌道與滑塊</span>
+              <div class="w-6 h-28 bg-white border border-[#dadcdb] rounded flex items-center justify-center p-1">
+                <div class="w-1.5 h-full bg-[#dadcdb] rounded-full relative flex items-center justify-center">
+                  <div class="w-1.5 h-12 bg-[#c0c9c2] rounded-full absolute top-4 hover:bg-[#787e5e] transition-colors cursor-pointer"></div>
+                </div>
+              </div>
+            </div>
+            <div class="text-[12px] text-[#44422b] space-y-1 font-sans">
+              <p><span class="text-[#726d64]">軌道顏色：</span>#DADCDB (Light Gray)</p>
+              <p><span class="text-[#726d64]">滑塊顏色：</span>#C0C9C2 (Sage Gray)</p>
+              <p><span class="text-[#726d64]">懸停顏色：</span>#787E5E (Nymph Olive)</p>
+              <p><span class="text-[#726d64]">端點造型：</span>圓角膠囊 (Capsule / Pill)</p>
+              <p><span class="text-[#726d64]">箭頭按鈕：</span>完全隱藏 (無上下三角)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Scroll Area Test -->
+        <div class="flex flex-col gap-2">
+          <p class="text-[12px] font-sans text-[#726d64]">互動滾動測試區（請滾動下方容器）：</p>
+          <div class="h-40 overflow-y-auto bg-white p-4 rounded border border-[#d9d4c8] text-sm text-[#44422b] space-y-3 pr-3">
+            <p class="font-medium text-[#435a44]">✦ 南芙女神 Nymph Atelier - 聖境香氛靈感</p>
+            <p class="text-xs text-[#726d64] leading-relaxed">在每一次呼吸與凝視中，尋回失落的內在平靜。源自大自然的植物芳香與礦石結晶，為日常注入神聖療癒能量。</p>
+            <p class="text-xs text-[#726d64] leading-relaxed">所有頁面（包含首頁、商品列表、商品詳情、購物車、結帳等）以及具有內部滾動條的容器（選單抽屜、訂單摘要明細、下拉選單）現均已統一套用此純淨自訂滾輪。</p>
+            <p class="text-xs text-[#726d64] leading-relaxed">已依據 Figma 163:750 設計規格，將滾動條的上下箭頭按鈕完整移除，並採用細緻圓角滑塊與淡雅灰色軌道。</p>
+            <p class="text-xs text-[#787e5e] font-serif italic text-right">— The Art of Sacred Rituals</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Specs Bar (Figma 161:1055 & 160:680) -->
+    <div class="flex items-center justify-between border-t border-[#c2c4ac] pt-4 text-[12px]">
+      <p class="text-[#726d64]">單選框 18 × 18　・　核取框 20 × 20　・　選單高度 48　・　標籤 14</p>
+      <p class="text-[#78725c]">各狀態獨立命名，可轉為元件</p>
+    </div>
+
+    <!-- Quick Navigation Links -->
+    <div class="flex items-center justify-center gap-6 pt-2 text-xs text-[#787e5e]">
+      <a href="index.html" class="hover:underline">首頁</a>
+      <span>・</span>
+      <a href="shop.html" class="hover:underline">商品列表 (排序下拉)</a>
+      <span>・</span>
+      <a href="contact.html" class="hover:underline">聯絡客服 (問題下拉與晨報方塊)</a>
+      <span>・</span>
+      <a href="checkout.html" class="hover:underline">結帳頁面 (單選配送與地址下拉)</a>
+      <span>・</span>
+      <a href="checkout-payment.html" class="hover:underline">付款確認 (單選付款方式)</a>
+    </div>
+
+  </div>
+
+  <script src="./assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set indeterminate state on demo element
+      const ind = document.getElementById('chk-indeterminate');
+      if (ind) ind.indeterminate = true;
+    });
+
+    function selectDemoShipping(targetEl) {
+      document.querySelectorAll('#demo-shipping-container .demo-shipping-item').forEach(el => {
+        const isSel = (el === targetEl);
+        const img = el.querySelector('.selection-img');
+        if (isSel) {
+          el.className = 'demo-shipping-item selected bg-[#e8eee5] border-2 border-[#787e5e] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all';
+          if (img) img.src = './assets/5ab92adc59497d742a729c0b3d98e23a8c1cf943.svg';
+        } else {
+          el.className = 'demo-shipping-item bg-white border border-[#d9d4c8] hover:border-[#787e5e] hover:bg-[#f7f9f6] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all';
+          if (img) img.src = './assets/c04ba5ac0eea3c1ce919f0d38abb736a5fb0e1fc.svg';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

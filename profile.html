@@ -18,6 +18,8 @@
 
   <!-- Site Header Component Styles -->
   <link rel="stylesheet" href="./assets/header.css">
+  <link rel="stylesheet" href="./assets/mobile.css">
+  <link rel="stylesheet" href="./assets/site.css">
   <script>
     tailwind.config = {
       theme: {
@@ -49,22 +51,37 @@
     }
   </script>
 </head>
-<body class="bg-[#ece9e3] text-nymph-darkGreen font-sans antialiased selection:bg-nymph-olive selection:text-white flex flex-col min-h-screen">
+<body class="m-site m-member m-profile bg-[#ece9e3] text-nymph-darkGreen font-sans antialiased selection:bg-nymph-olive selection:text-white flex flex-col min-h-screen">
 
   <!-- ==================== HEADER ==================== -->
   <header id="site-header" class="site-header">
-    <div class="max-w-[1440px] mx-auto h-20 px-5 sm:px-10 lg:px-20 flex items-center justify-between">
+
+      <!-- Inline Header Search Bar -->
+      <div id="header-search-bar" class="absolute inset-0 bg-nymph-forest z-50 flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none px-5 sm:px-10 lg:px-20 -translate-y-full shadow-md">
+        <form action="shop.html" method="GET" class="w-full max-w-2xl mx-auto flex items-center gap-4">
+          <input type="text" name="q" placeholder="尋找南芙靈感..." class="w-full bg-transparent border-b border-nymph-tan/50 text-nymph-cream placeholder-nymph-tan/70 focus:outline-none focus:border-nymph-tan py-2 text-lg sm:text-xl font-serif" autocomplete="off">
+          <button type="submit" class="text-nymph-tan hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </button>
+        </form>
+        <button id="close-header-search" class="absolute right-2 sm:right-5 lg:right-16 top-1/2 -translate-y-1/2 p-2 text-nymph-tan hover:text-white transition-colors" aria-label="關閉搜尋">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+    <div class="m-bar max-w-[1440px] mx-auto h-20 px-5 sm:px-10 lg:px-20 flex items-center justify-between">
       
       <!-- Mobile Menu Toggle Button -->
       <div class="flex items-center lg:hidden">
         <button id="mobile-menu-btn" type="button" aria-label="開啟選單" class="p-2 -ml-2 text-nymph-cream hover:text-white transition-colors focus:outline-none">
-          <img src="./assets/28deb0e1f605c9e01d46577a8fdc055d4058474d.svg" alt="選單" class="w-5 h-4 object-contain">
+          <picture><source media="(max-width: 767.98px)" srcset="./assets/mobile/menu.svg"><img src="./assets/28deb0e1f605c9e01d46577a8fdc055d4058474d.svg" alt="選單" class="w-5 h-4 object-contain"></picture>
         </button>
       </div>
 
       <!-- Brand Logo -->
-      <a href="index.html" class="flex items-center group">
-        <img src="./assets/logo.svg" alt="Nymph 南芙女神" class="h-10 sm:h-12 lg:h-14 w-auto object-contain transition-transform group-hover:scale-105 duration-300">
+      <a href="index.html" aria-label="Nymph 南芙女神 首頁" class="m-logo flex items-center group">
+        <img src="./assets/logo.svg" alt="Nymph 南芙女神" class="m-logo-img h-10 sm:h-12 lg:h-14 w-auto object-contain transition-transform group-hover:scale-105 duration-300">
+        <span class="m-brand"><img src="./assets/mobile/logo_member.svg" alt=""><span><span class="m-brand-name">nymph Atelier</span><span class="m-brand-sub">南芙女神</span></span></span>
       </a>
 
       <!-- Desktop Navigation -->
@@ -88,14 +105,16 @@
       </nav>
 
       <!-- Right Action Icons -->
-      <div class="flex items-center gap-4 sm:gap-6">
-        <a href="shop.html" aria-label="搜尋商品" class="text-nymph-tan hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10">
-          <img src="./assets/487bb933c6c4df0bf30234ea3368f3e0a4dd6fdb.svg" alt="Search" class="w-5 h-5 object-contain">
-        </a>
-        <button id="cart-header-btn" type="button" aria-label="購物車" class="cart-trigger-btn flex items-center gap-1.5 p-1.5 rounded-full hover:bg-white/10 transition-all text-nymph-tan group">
-          <img src="./assets/30fd977a21856d4fb8c8b03444e58061b58d381c.svg" alt="Cart" class="w-5 h-5 object-contain group-hover:scale-110 transition-transform">
-          <span class="cart-count-badge bg-nymph-cream text-nymph-darkOlive font-sans font-bold text-[10px] leading-tight px-1.5 py-0.5 rounded-full shadow-sm">2</span>
+      <div class="m-actions flex items-center gap-4 sm:gap-6">
+        <button type="button" aria-label="搜尋商品" class="search-trigger-btn text-nymph-tan hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10">
+          <picture><source media="(max-width: 767.98px)" srcset="./assets/mobile/search.svg"><img src="./assets/487bb933c6c4df0bf30234ea3368f3e0a4dd6fdb.svg" alt="Search" class="w-5 h-5 object-contain"></picture>
         </button>
+        <div class="relative flex items-center justify-center">
+          <button id="cart-header-btn" type="button" aria-label="購物車" class="cart-trigger-btn flex items-center justify-center p-1.5 rounded-full hover:bg-white/10 transition-all text-nymph-tan group">
+            <picture><source media="(max-width: 767.98px)" srcset="./assets/mobile/cart_home.svg"><img src="./assets/30fd977a21856d4fb8c8b03444e58061b58d381c.svg" alt="Cart" class="w-5 h-5 object-contain group-hover:scale-110 transition-transform"></picture>
+          </button>
+          <span class="cart-count-badge absolute top-0 right-0 bg-nymph-cream text-nymph-darkOlive font-sans font-bold text-[10px] leading-none flex items-center justify-center min-w-4 h-4 px-1 rounded-full shadow-sm pointer-events-none">2</span>
+        </div>
         <a href="profile.html" aria-label="會員中心" class="text-nymph-tan hover:text-white transition-colors p-1.5 rounded-full bg-white/10">
           <img src="./assets/c35a53d546de92c3f79922c9e47e50e7fbecbe60.svg" alt="User" class="w-5 h-5 object-contain">
         </a>
@@ -105,27 +124,29 @@
   </header>
 
   <!-- ==================== MAIN PROFILE CONTENT (Figma 90:183) ==================== -->
-  <main class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 pt-8 sm:pt-12 pb-20 flex-1 w-full">
+  <main class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 py-8 flex-1 w-full">
     
     <!-- Breadcrumb (Figma 90:213) -->
-    <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#787e5e] font-sans mb-8">
-      <a href="index.html" class="hover:underline">首頁</a>
-      <span>/</span>
-      <span class="text-[#787e5e]">會員中心</span>
-      <span>/</span>
-      <span class="text-[#435a44] font-medium">個人資料</span>
-    </nav>
+    <div class="m-topbar sticky top-0 z-40 bg-[#ece9e3] flex items-center justify-between pb-4 pt-4 -mt-4 mb-5 border-b border-[#d0cbb6]/60">
+      <nav class="flex items-center gap-2 text-xs sm:text-sm text-[#787e5e] font-sans">
+        <a href="index.html" class="hover:underline">首頁</a>
+        <span>/</span>
+        <span class="text-[#787e5e]">會員中心</span>
+        <span>/</span>
+        <span class="text-[#435a44] font-medium">個人資料</span>
+      </nav>
+    </div>
 
     <!-- Dashboard Columns (Figma 90:222) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+    <div class="m-layout grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
       
       <!-- ==================== LEFT: NAV SIDEBAR (Figma 90:223) ==================== -->
-      <aside class="lg:col-span-3">
-        <div class="bg-white/60 p-6 rounded-lg border border-[#d0cbb6]/60 shadow-sm flex flex-col items-center text-center">
+      <aside class="m-side lg:col-span-3 lg:sticky lg:top-[72px] lg:self-start">
+        <div class="bg-white/60 p-6 rounded border border-[#d0cbb6]/60 shadow-sm flex flex-col items-center text-center">
           
           <!-- Avatar (Figma 90:225) -->
           <div class="w-20 h-20 rounded-full overflow-hidden mb-4 shadow-sm border border-[#d0cbb6]">
-            <img src="./assets/avatar.png" alt="林南舒" class="w-full h-full object-cover">
+            <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/avatar_card.jpg"><img src="./assets/avatar.png" alt="林南舒" class="w-full h-full object-cover"></picture>
           </div>
           
           <h3 class="font-serif font-semibold text-xl text-[#1c1c1a] mb-1">
@@ -140,27 +161,18 @@
           <!-- Nav List (Figma 90:230) -->
           <div class="w-full space-y-2 text-left font-sans text-sm">
             <!-- Active: 個人資料 -->
-            <a href="profile.html" class="flex flex-col px-4 py-2.5 rounded bg-white shadow-sm border-l-4 border-[#435a44] text-[#435a44] font-medium">
+            <a href="profile.html" class="block px-4 py-2.5 rounded bg-white shadow-sm border-l-4 border-[#435a44] text-[#435a44] font-medium">
               <span class="text-sm">個人資料</span>
-              <span class="text-[11px] text-[#787e5e]">My Profile</span>
             </a>
             
             <!-- 我的訂單 -->
-            <a href="orders.html" class="flex flex-col px-4 py-2.5 rounded hover:bg-white/50 text-[#78725c] hover:text-[#435a44] transition-colors">
+            <a href="orders.html" class="block px-4 py-2.5 rounded hover:bg-white/50 text-[#78725c] hover:text-[#435a44] transition-colors">
               <span class="text-sm">我的訂單</span>
-              <span class="text-[11px] text-[#787e5e]/80">My Orders</span>
-            </a>
-
-            <!-- 我的課程 -->
-            <a href="shop.html?cat=courses" class="flex flex-col px-4 py-2.5 rounded hover:bg-white/50 text-[#78725c] hover:text-[#435a44] transition-colors">
-              <span class="text-sm">我的課程</span>
-              <span class="text-[11px] text-[#787e5e]/80">My Courses</span>
             </a>
 
             <!-- 聯絡客服 -->
-            <a href="contact.html" class="flex flex-col px-4 py-2.5 rounded hover:bg-white/50 text-[#78725c] hover:text-[#435a44] transition-colors">
+            <a href="contact.html" class="block px-4 py-2.5 rounded hover:bg-white/50 text-[#78725c] hover:text-[#435a44] transition-colors">
               <span class="text-sm">聯絡客服</span>
-              <span class="text-[11px] text-[#787e5e]/80">Contact Support</span>
             </a>
           </div>
 
@@ -168,25 +180,15 @@
       </aside>
 
       <!-- ==================== RIGHT: CONTENT PANE (Figma 90:248) ==================== -->
-      <section class="lg:col-span-9 space-y-6">
+      <section class="m-pane lg:col-span-9 space-y-6">
         
-        <!-- Header (Figma 90:249) -->
-        <div>
-          <h1 class="font-serif font-normal text-3xl sm:text-4xl text-[#1c1c1a] mb-2">
-            個人資料
-          </h1>
-          <p class="font-sans text-sm text-[#78725c]">
-            管理您的基本帳戶資訊與配送地址
-          </p>
-        </div>
-
         <!-- Form Card Container (Figma 90:252) -->
-        <div class="bg-white p-6 sm:p-10 rounded-lg border border-[#d0cbb6]/60 shadow-sm space-y-8">
+        <div class="m-card bg-white p-6 sm:p-10 rounded border border-[#d0cbb6]/60 shadow-sm space-y-8">
           
           <!-- Avatar Upload Header (Figma 90:253) -->
-          <div class="flex flex-col sm:flex-row items-center sm:items-center gap-6">
+          <div class="m-upload flex flex-col sm:flex-row items-center sm:items-center gap-6">
             <div class="w-24 h-24 rounded-full overflow-hidden shadow border border-[#d0cbb6] shrink-0">
-              <img id="profile-avatar-preview" src="./assets/avatar.png" alt="林南舒" class="w-full h-full object-cover">
+              <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/avatar_form.jpg"><img id="profile-avatar-preview" src="./assets/avatar.png" alt="林南舒" class="w-full h-full object-cover"></picture>
             </div>
             <div class="flex flex-col items-center sm:items-start gap-2">
               <input type="file" id="avatar-input" accept="image/png, image/jpeg" class="hidden" onchange="previewAvatar(this)">
@@ -194,7 +196,7 @@
                 上傳新頭像
               </button>
               <p class="font-sans text-xs text-[#787e5e]">
-                建議尺寸 200x200 像素，支援 JPG、PNG 格式。
+                建議尺寸 200x200<span class="hidden md:inline"> 像素</span>，支援 JPG、PNG<span class="hidden md:inline"> 格式</span>。
               </p>
             </div>
           </div>
@@ -208,11 +210,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <label for="name-zh" class="block font-sans text-sm font-medium text-[#1c1c1a] mb-2">中文姓名</label>
-                <input type="text" id="name-zh" value="林南舒" required class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] transition-colors">
+                <input type="text" id="name-zh" value="林南舒" required class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors">
               </div>
               <div>
                 <label for="name-en" class="block font-sans text-sm font-medium text-[#1c1c1a] mb-2">英文姓名</label>
-                <input type="text" id="name-en" value="Nanshu Lin" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] transition-colors">
+                <input type="text" id="name-en" value="Nanshu Lin" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors">
               </div>
             </div>
 
@@ -224,7 +226,7 @@
               </div>
               <div>
                 <label for="phone" class="block font-sans text-sm font-medium text-[#1c1c1a] mb-2">聯絡電話</label>
-                <input type="tel" id="phone" value="0912-345-678" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] transition-colors">
+                <input type="tel" id="phone" value="0912-345-678" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors">
               </div>
             </div>
 
@@ -232,18 +234,18 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <label for="birthday" class="block font-sans text-sm font-medium text-[#1c1c1a] mb-2">出生日期</label>
-                <input type="text" id="birthday" value="1995 / 10 / 12" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] transition-colors">
+                <input type="text" id="birthday" value="1995 / 10 / 12" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors">
               </div>
               <div>
                 <label for="gender" class="block font-sans text-sm font-medium text-[#1c1c1a] mb-2">性別</label>
-                <input type="text" id="gender" value="女性" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] transition-colors">
+                <input type="text" id="gender" value="女性" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors">
               </div>
             </div>
 
             <!-- Row 4: 預設收件地址 (Full Width) -->
             <div>
               <label for="address" class="block font-sans text-sm font-medium text-[#1c1c1a] mb-2">預設收件地址</label>
-              <input type="text" id="address" value="台北市大安區新生南路三段 99 號 4 樓" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] transition-colors">
+              <input type="text" id="address" value="台北市大安區新生南路三段 99 號 4 樓" class="w-full border border-[#d0cbb6] rounded px-4 py-2.5 text-sm text-[#1c1c1a] bg-white focus:outline-none focus:border-[#435a44] focus:ring-1 focus:ring-[#435a44] transition-colors">
             </div>
 
             <!-- Action Buttons (Figma 90:291) -->
@@ -266,7 +268,49 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="mt-auto bg-[#435a44] border-t border-[#787e5e] text-[#ece9e3] pt-16 sm:pt-20 pb-10">
+  <!-- ==================== MOBILE FOOTER (Figma 189:670) ==================== -->
+  <footer class="m-footer m-footer--member md:hidden">
+    <div>
+      <h2>訂閱南芙晨報</h2>
+      <p class="m-footer-lead">每月獲取一封關於月相、植物香氣、水晶能量及內在平靜的溫柔提醒。首購可享 9 折。</p>
+      <form onsubmit="event.preventDefault(); this.reset(); showToast('感謝訂閱！首購 9 折優惠券已發送至您的信箱');">
+        <input type="email" required aria-label="電子信箱" placeholder="輸入您的電子信箱 Email">
+        <button type="submit">訂閱</button>
+      </form>
+    </div>
+    <div class="m-footer-links">
+      <div>
+        <h3>購買須知</h3>
+        <ul>
+          <li><a href="contact.html#faq">付款與配送</a></li>
+          <li><a href="contact.html">退換貨政策</a></li>
+          <li><a href="contact.html#faq">常見問題 FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>顧客條款</h3>
+        <ul>
+          <li><a href="#">服務條款</a></li>
+          <li><a href="#">隱私權政策</a></li>
+          <li><a href="#">免責聲明</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>追蹤南芙</h3>
+        <div class="m-footer-social m-footer-social--sprite">
+          <img src="./assets/mobile/foot_social_member.svg" alt="" loading="lazy">
+          <a href="#" aria-label="Instagram"></a><a href="#" aria-label="Facebook"></a><a href="#" aria-label="LINE"></a>
+        </div>
+        <p class="m-footer-line">LINE 官方帳號: @nymph.tw</p>
+      </div>
+    </div>
+    <div class="m-footer-base">
+      <p>© 2026 南芙女神 nymph Atelier. All Rights Reserved.</p>
+      <em>Serenity in everyday rituals.</em>
+    </div>
+  </footer>
+
+  <footer class="hidden md:block mt-auto bg-[#435a44] border-t border-[#787e5e] text-[#ece9e3] pt-16 sm:pt-20 pb-10">
     <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-20">
       <div class="flex flex-col lg:flex-row justify-between gap-12 pb-14 border-b border-[#787e5e]/40">
         
@@ -329,79 +373,131 @@
   </footer>
 
   <!-- ==================== MOBILE DRAWER MENU ==================== -->
-  <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out"></div>
-  
-  <aside id="mobile-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-[82vw] max-w-[320px] bg-nymph-cream shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between overflow-y-auto">
-    <!-- Drawer Top -->
-    <div class="p-6">
-      <!-- Drawer Header -->
-      <div class="flex items-start justify-between pb-6 border-b border-nymph-sand/60">
-        <div>
-          <div class="flex items-center">
-            <img src="./assets/logo.svg" alt="Nymph 南芙女神" class="h-10 w-auto object-contain">
-          </div>
-          <p class="font-serif text-xs text-nymph-olive mt-1 italic">與靈魂對話的日常聖境</p>
-        </div>
-        <button id="close-drawer-btn" type="button" aria-label="關閉選單" class="p-1.5 text-nymph-darkGreen/70 hover:text-nymph-darkGreen rounded-full hover:bg-nymph-sand/30 transition-colors">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
+  <div id="drawer-backdrop" class="fixed inset-0 z-50 opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out">
+    <button id="close-drawer-btn" type="button" aria-label="關閉選單" class="m-drawer-close">
+      <img src="./assets/mobile/drawer_close.svg" alt="" width="20" height="20">
+    </button>
+  </div>
 
-      <!-- Ornament -->
-      <div class="flex items-center justify-center gap-3 my-6">
-        <div class="flex-1 h-px bg-nymph-olive/30"></div>
-        <span class="text-nymph-olive font-serif text-xs">✦</span>
-        <div class="flex-1 h-px bg-nymph-olive/30"></div>
-      </div>
-
-      <!-- Main Navigation -->
-      <nav class="space-y-4">
-        <a href="index.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>首頁</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="about.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>關於我們</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="shop.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>所有商品</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="shop.html?sale=true" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>折扣優惠</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="shop.html?cat=gift" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>禮盒系列</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="profile.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-olive font-serif text-lg font-bold tracking-wide transition-colors">
-          <span>會員中心</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="orders.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>我的訂單</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="contact.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>聯絡客服</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-      </nav>
+  <aside id="mobile-drawer" aria-label="網站選單" class="m-drawer fixed top-0 left-0 bottom-0 z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto font-sans">
+    <div>
+      <a href="index.html" class="m-mark" aria-label="Nymph 南芙女神 首頁">
+        <img src="./assets/mobile/drawer_logo_a.svg" alt=""><img src="./assets/mobile/drawer_logo_b.svg" alt="">
+        <span class="m-wordmark">NYMPH</span>
+      </a>
+      <p class="m-drawer-sub">Serenity in everyday rituals・南芙女神</p>
     </div>
 
-    <!-- Drawer Footer -->
-    <div class="p-6 border-t border-nymph-sand/60">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-nymph-olive/20 flex items-center justify-center text-nymph-darkGreen font-serif font-bold">
-          N
+    <div class="m-drawer-rule" aria-hidden="true">✦</div>
+
+    <nav class="m-drawer-nav">
+      <div>
+        <button type="button" class="m-drawer-toggle" aria-expanded="false">
+          <span>所有商品</span>
+          <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+        </button>
+        <div class="m-drawer-list" hidden>
+          <a href="shop.html">全部商品</a>
+          <a href="shop.html?sale=true">折扣優惠</a>
+          <a href="shop.html?cat=gift">禮盒系列</a>
+          <hr>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>精油與香氛</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=fragrance">全部</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E8%A4%87%E6%96%B9%E7%B2%BE%E6%B2%B9">複方精油</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E5%96%AE%E6%96%B9%E7%B2%BE%E6%B2%B9">單方精油</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E6%93%B4%E9%A6%99%E7%9F%B3">擴香石</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E9%A6%99%E6%B0%9B%E8%A0%9F%E7%87%AD">香氛蠟燭</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>水晶礦石</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=crystals">全部</a>
+              <a href="shop.html?cat=crystals&amp;sub=%E5%8E%9F%E7%9F%B3%E7%B3%BB%E5%88%97">原石系列</a>
+              <a href="shop.html?cat=crystals&amp;sub=%E6%89%8B%E9%8D%8A%E9%A3%BE%E5%93%81">手鍊飾品</a>
+              <a href="shop.html?cat=crystals&amp;sub=%E6%B7%A8%E5%8C%96%E5%A5%97%E7%B5%84">淨化套組</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>身體護理</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=body">全部</a>
+              <a href="shop.html?cat=body&amp;sub=%E7%B2%BE%E8%8F%AF%E6%B6%B2">精華液</a>
+              <a href="shop.html?cat=body&amp;sub=%E8%BA%AB%E9%AB%94%E4%B9%B3">身體乳</a>
+              <a href="shop.html?cat=body&amp;sub=%E6%B2%90%E6%B5%B4%E7%94%A8%E5%93%81">沐浴用品</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>靈性工具</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=divination">全部</a>
+              <a href="shop.html?cat=divination&amp;sub=%E5%A1%94%E7%BE%85%E7%89%8C">塔羅牌</a>
+              <a href="shop.html?cat=divination&amp;sub=%E5%8D%A0%E5%8D%9C%E6%B0%B4%E6%99%B6%E7%90%83">占卜水晶球</a>
+              <a href="shop.html?cat=divination&amp;sub=%E9%9D%88%E6%93%BA">靈擺</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>禮盒組合</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=gift">全部</a>
+              <a href="shop.html?cat=gift&amp;sub=%E7%AF%80%E6%85%B6%E9%99%90%E5%AE%9A">節慶限定禮盒</a>
+              <a href="shop.html?cat=gift&amp;sub=%E5%88%9D%E5%BF%83%E9%AB%94%E9%A9%97">初心體驗組</a>
+            </div>
+          </div>
         </div>
-        <div>
-          <p class="font-serif font-semibold text-nymph-darkGreen text-sm">南芙女神 會員專區</p>
-          <a href="profile.html" class="text-xs text-nymph-olive hover:underline">登入 / 註冊帳號</a>
+      </div>
+      <a href="about.html">關於我們</a>
+      <a href="profile.html">會員中心</a>
+    </nav>
+
+    <div class="m-drawer-foot">
+      <div>
+        <h3>關於南芙</h3>
+        <a href="about.html">南芙女神 Atelier</a>
+      </div>
+      <div>
+        <h3>產品系列</h3>
+        <ul>
+          <li><a href="shop.html?cat=candles">天然大豆蠟燭</a></li>
+          <li><a href="shop.html?cat=crystals">水晶礦石精品</a></li>
+          <li><a href="shop.html?cat=fragrance">精油香氛系列</a></li>
+          <li><a href="shop.html?cat=gift">身心靈禮盒</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>會員服務</h3>
+        <p><a href="profile.html">會員專區</a>、<a href="orders.html">訂單查詢</a>與<a href="contact.html">服務說明</a></p>
+      </div>
+      <div>
+        <h3>聯絡資訊</h3>
+        <ul>
+          <li>LINE 官方帳號：@nymph.tw</li>
+          <li><a href="mailto:service@nymph.com">客服信箱：service@nymph.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="m-drawer-follow">Follow Rituals</p>
+        <div class="m-drawer-social">
+          <a href="#" aria-label="Instagram"><img src="./assets/mobile/drawer_ig.svg" alt=""></a>
+          <a href="#" aria-label="Facebook"><img src="./assets/mobile/drawer_fb.svg" alt=""></a>
+          <a href="#" aria-label="LINE"><img src="./assets/mobile/drawer_line.svg" alt=""></a>
         </div>
       </div>
     </div>
@@ -412,7 +508,7 @@
   <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-nymph-cream shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between pointer-events-none">
     <div class="p-6 border-b border-nymph-sand/50 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <span class="font-serif text-xl font-bold text-nymph-darkGreen">您的日常聖境購物車</span>
+        <span class="font-serif text-xl font-bold text-nymph-darkGreen">您的購物車</span>
         <span class="cart-count-badge bg-nymph-forest text-nymph-cream text-xs px-2 py-0.5 rounded-full font-sans">2</span>
       </div>
       <button id="cart-drawer-close" class="p-1.5 text-nymph-darkGreen hover:bg-nymph-sand/30 rounded-full transition-colors">
@@ -437,9 +533,9 @@
         <span class="font-sans text-sm text-nymph-olive">小計 Subtotal</span>
         <span id="cart-drawer-subtotal" class="font-serif text-xl font-bold text-nymph-darkGreen">NT$ 0</span>
       </div>
-      <button type="button" onclick="showToast('正在導向安全結帳頁面...');" class="w-full bg-nymph-darkGreen hover:bg-nymph-forest text-nymph-cream py-3.5 rounded-[1px] font-sans font-semibold text-xs tracking-wider uppercase transition-colors">
-        前往結帳 CHECKOUT
-      </button>
+      <a href="cart.html" class="flex items-center justify-center w-full bg-nymph-darkGreen hover:bg-nymph-forest text-nymph-cream py-3.5 rounded-[1px] font-sans font-semibold text-xs tracking-wider uppercase transition-colors">
+          檢視購物車
+        </a>
     </div>
   </aside>
 
@@ -448,7 +544,9 @@
       if (input.files && input.files[0]) {
         const reader = new FileReader();
         reader.onload = function(e) {
-          document.getElementById('profile-avatar-preview').src = e.target.result;
+          const preview = document.getElementById('profile-avatar-preview');
+          preview.parentElement.querySelectorAll('source').forEach(source => source.remove());
+          preview.src = e.target.result;
           if (window.nymphApp) window.nymphApp.showToast('頭像已預覽，點擊儲存修改以生效');
         }
         reader.readAsDataURL(input.files[0]);
@@ -467,3 +565,8 @@
 
 </body>
 </html>
+
+
+
+
+

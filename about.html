@@ -18,6 +18,25 @@
 
   <!-- Site Header Component Styles -->
   <link rel="stylesheet" href="./assets/header.css">
+  <link rel="stylesheet" href="./assets/mobile.css">
+  <link rel="stylesheet" href="./assets/site.css">
+  
+  <style>
+    /* Prevent SplitText mask from cutting off english text descenders (g, y, p, j, q) */
+    .line-mask {
+      overflow-clip-margin: 30px; /* Expands the overflow:clip boundary significantly for large script fonts */
+      padding-bottom: 0.3em;
+      margin-bottom: -0.3em;
+      padding-top: 0.1em;
+      margin-top: -0.1em;
+    }
+    
+    /* Ensure the inner lines themselves don't tightly clip if they have any hidden bounds */
+    .line {
+      line-height: 1.2;
+    }
+  </style>
+
   <script>
     tailwind.config = {
       theme: {
@@ -49,22 +68,36 @@
     }
   </script>
 </head>
-<body class="bg-[#ece9e3] text-nymph-darkGreen font-sans antialiased selection:bg-nymph-olive selection:text-white flex flex-col min-h-screen">
+<body class="m-site m-about bg-[#ece9e3] text-nymph-darkGreen font-sans antialiased selection:bg-nymph-olive selection:text-white flex flex-col min-h-screen">
 
   <!-- ==================== HEADER (Desktop & Mobile) ==================== -->
   <header id="site-header" class="site-header">
-    <div class="max-w-[1440px] mx-auto h-20 px-5 sm:px-10 lg:px-20 flex items-center justify-between">
+
+      <!-- Inline Header Search Bar -->
+      <div id="header-search-bar" class="absolute inset-0 bg-nymph-forest z-50 flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none px-5 sm:px-10 lg:px-20 -translate-y-full shadow-md">
+        <form action="shop.html" method="GET" class="w-full max-w-2xl mx-auto flex items-center gap-4">
+          <input type="text" name="q" placeholder="尋找南芙靈感..." class="w-full bg-transparent border-b border-nymph-tan/50 text-nymph-cream placeholder-nymph-tan/70 focus:outline-none focus:border-nymph-tan py-2 text-lg sm:text-xl font-serif" autocomplete="off">
+          <button type="submit" class="text-nymph-tan hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </button>
+        </form>
+        <button id="close-header-search" class="absolute right-2 sm:right-5 lg:right-16 top-1/2 -translate-y-1/2 p-2 text-nymph-tan hover:text-white transition-colors" aria-label="關閉搜尋">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+    <div class="m-bar max-w-[1440px] mx-auto h-20 px-5 sm:px-10 lg:px-20 flex items-center justify-between">
       
       <!-- Mobile Menu Toggle Button -->
       <div class="flex items-center lg:hidden">
         <button id="mobile-menu-btn" type="button" aria-label="開啟選單" class="p-2 -ml-2 text-nymph-cream hover:text-white transition-colors focus:outline-none">
-          <img src="./assets/28deb0e1f605c9e01d46577a8fdc055d4058474d.svg" alt="選單" class="w-5 h-4 object-contain">
+          <picture><source media="(max-width: 767.98px)" srcset="./assets/mobile/menu.svg"><img src="./assets/28deb0e1f605c9e01d46577a8fdc055d4058474d.svg" alt="選單" class="w-5 h-4 object-contain"></picture>
         </button>
       </div>
 
       <!-- Brand Logo -->
-      <a href="index.html" class="flex items-center group">
-        <img src="./assets/logo.svg" alt="Nymph 南芙女神" class="h-10 sm:h-12 lg:h-14 w-auto object-contain transition-transform group-hover:scale-105 duration-300">
+      <a href="index.html" aria-label="Nymph 南芙女神 首頁" class="m-logo flex items-center group">
+        <img src="./assets/logo.svg" alt="Nymph 南芙女神" class="m-logo-img h-10 sm:h-12 lg:h-14 w-auto object-contain transition-transform group-hover:scale-105 duration-300">
       </a>
 
       <!-- Desktop Navigation -->
@@ -88,14 +121,16 @@
       </nav>
 
       <!-- Right Action Icons -->
-      <div class="flex items-center gap-4 sm:gap-6">
-        <a href="shop.html" aria-label="搜尋商品" class="text-nymph-tan hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10">
-          <img src="./assets/487bb933c6c4df0bf30234ea3368f3e0a4dd6fdb.svg" alt="Search" class="w-5 h-5 object-contain">
-        </a>
-        <button id="cart-header-btn" type="button" aria-label="購物車" class="cart-trigger-btn flex items-center gap-1.5 p-1.5 rounded-full hover:bg-white/10 transition-all text-nymph-tan group">
-          <img src="./assets/30fd977a21856d4fb8c8b03444e58061b58d381c.svg" alt="Cart" class="w-5 h-5 object-contain group-hover:scale-110 transition-transform">
-          <span class="cart-count-badge bg-nymph-cream text-nymph-darkOlive font-sans font-bold text-[10px] leading-tight px-1.5 py-0.5 rounded-full shadow-sm">2</span>
+      <div class="m-actions flex items-center gap-4 sm:gap-6">
+        <button type="button" aria-label="搜尋商品" class="search-trigger-btn text-nymph-tan hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10">
+          <picture><source media="(max-width: 767.98px)" srcset="./assets/mobile/search.svg"><img src="./assets/487bb933c6c4df0bf30234ea3368f3e0a4dd6fdb.svg" alt="Search" class="w-5 h-5 object-contain"></picture>
         </button>
+        <div class="relative flex items-center justify-center">
+          <button id="cart-header-btn" type="button" aria-label="購物車" class="cart-trigger-btn flex items-center justify-center p-1.5 rounded-full hover:bg-white/10 transition-all text-nymph-tan group">
+            <picture><source media="(max-width: 767.98px)" srcset="./assets/mobile/cart.svg"><img src="./assets/30fd977a21856d4fb8c8b03444e58061b58d381c.svg" alt="Cart" class="w-5 h-5 object-contain group-hover:scale-110 transition-transform"></picture>
+          </button>
+          <span class="cart-count-badge absolute top-0 right-0 bg-nymph-cream text-nymph-darkOlive font-sans font-bold text-[10px] leading-none flex items-center justify-center min-w-4 h-4 px-1 rounded-full shadow-sm pointer-events-none">2</span>
+        </div>
         <a href="profile.html" aria-label="會員中心" class="text-nymph-tan hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10">
           <img src="./assets/c35a53d546de92c3f79922c9e47e50e7fbecbe60.svg" alt="User" class="w-5 h-5 object-contain">
         </a>
@@ -105,261 +140,278 @@
   </header>
 
   <!-- ==================== 1. ABOUT HERO (Figma 83:177) ==================== -->
-  <section class="relative w-full h-[380px] sm:h-[480px] lg:h-[579px] flex items-center justify-center overflow-hidden">
+  <section class="m-a-hero relative w-full h-[380px] sm:h-[480px] lg:h-[579px] flex items-center justify-center overflow-hidden">
     <div class="absolute inset-0 pointer-events-none">
       <img src="./assets/f4eac19e4a922329fe5b3ebe7811b1ca505a6742.png" alt="About Hero" class="w-full h-full object-cover">
       <div class="absolute inset-0 bg-[#1c1c1a]/25"></div>
     </div>
-    <div class="relative z-10 flex flex-col items-center justify-center text-center px-4">
+    <div class="m-about-hero md:hidden">
+      <img src="./assets/mobile/about_hero_mark.svg" alt="" class="about-hero-logo">
+      <img src="./assets/mobile/about_hero_word.svg" alt="Nymph" class="about-hero-logo">
+    </div>
+    <div class="m-old relative z-10 flex flex-col items-center justify-center text-center px-4">
       <div class="flex flex-col items-center">
         <!-- Glowing Nymph Emblem -->
         <div class="w-[60px] sm:w-[76px] h-auto mb-6">
-          <img src="./assets/e1a9ba9bba27310a2c2be7f93b67d8f80d4f2a67.svg" alt="Emblem" class="w-full h-auto object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+          <img src="./assets/e1a9ba9bba27310a2c2be7f93b67d8f80d4f2a67.svg" alt="Emblem" class="about-hero-logo w-full h-auto object-contain brightness-0 invert drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
         </div>
         <!-- Wordmark NYMPH -->
         <div class="w-[130px] sm:w-[164px] h-auto mb-2">
-          <img src="./assets/e55976c0d7cbe3fc0646ae276111f8c423e0684a.svg" alt="NYMPH" class="w-full h-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+          <img src="./assets/e55976c0d7cbe3fc0646ae276111f8c423e0684a.svg" alt="NYMPH" class="about-hero-logo w-full h-auto object-contain brightness-0 invert drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
         </div>
         <!-- Chinese Wordmark 南芙女神 -->
         <div class="w-[130px] sm:w-[164px] h-auto">
-          <img src="./assets/0c5c3a9478573436e84dcaaf785ca915bf3412ea.svg" alt="南芙女神" class="w-full h-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
+          <img src="./assets/0c5c3a9478573436e84dcaaf785ca915bf3412ea.svg" alt="南芙女神" class="about-hero-logo w-full h-auto object-contain brightness-0 invert drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 2. WORDMARK & BOTANICAL CORNERS (Figma 83:271) ==================== -->
-  <section class="relative w-full bg-[#ece9e3] py-16 sm:py-24 lg:py-28 overflow-hidden">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 relative min-h-[500px] lg:h-[650px] flex flex-col items-center justify-center text-center">
+  <!-- ==================== 2. ABOUT BG 1 (Four Corners) ==================== -->
+  <section class="m-a-history w-full bg-[#ece9e3] flex items-center justify-center overflow-hidden min-h-[600px] lg:h-[785px]">
+    <!-- Mobile stage (Figma 108:240) -->
+    <div class="m-stage m-stage--history md:hidden">
+      <img src="./assets/about_wordmark_tl.png" alt="" class="m-hist-corner" style="left:21px;top:24.7px">
+      <img src="./assets/about_wordmark_tr.png" alt="" class="m-hist-corner" style="left:284.5px;top:24.7px">
+      <img src="./assets/about_wordmark_bl.png" alt="" class="m-hist-corner" style="left:24px;top:320px">
+      <img src="./assets/about_wordmark_br.png" alt="" class="m-hist-corner" style="left:281px;top:320px">
+      <img src="./assets/mobile/about_nymph.svg" alt="Nymph" style="left:87px;top:150px">
+      <img src="./assets/mobile/about_emblem.svg" alt="" style="left:183px;top:247px">
+      <div class="m-hist-since"><span>SINCE</span><span>2026</span></div>
+      <div class="m-hist-text">
+        <p>Lorem ipsum dolor sit amet consectetur.</p>
+        <p>Magic for living, apple, banana</p>
+      </div>
+    </div>
+    <div class="m-old w-full max-w-[1440px] h-full relative flex items-center justify-center">
       
+      <!-- Desktop Corner Images (Figma accurate positioning and size) -->
       <!-- Top-Left Circle (Bouquet) -->
-      <div class="hidden md:block absolute left-8 lg:left-16 top-0 w-36 lg:w-44 h-36 lg:h-44">
-        <div class="relative w-full h-full rounded-full border border-[#435a44] p-1.5 flex items-center justify-center">
-          <div class="w-full h-full rounded-full border-[3px] border-[#435a44] p-2 flex items-center justify-center overflow-hidden bg-white/40">
-            <img src="./assets/about_wordmark_tl.png" alt="Botanical Bouquet" class="w-4/5 h-4/5 object-contain">
-          </div>
+      <div class="hidden lg:block absolute left-[71px] top-[65px] w-[181px] h-[204px]">
+      <img src="./assets/about_wordmark_tl.png" alt="Botanical Bouquet" class="w-full h-full object-contain">
+    </div>
+
+    <!-- Top-Right Circle (Tarot) -->
+    <div class="hidden lg:block absolute right-[71px] top-[65px] w-[181px] h-[204px]">
+      <img src="./assets/about_wordmark_tr.png" alt="Tarot Mystic" class="w-full h-full object-contain">
+    </div>
+
+    <!-- Bottom-Left Circle (Crystals) -->
+    <div class="hidden lg:block absolute left-[71px] bottom-[118px] w-[181px] h-[204px]">
+      <img src="./assets/about_wordmark_bl.png" alt="Crystal Cluster" class="w-full h-full object-contain">
+    </div>
+
+    <!-- Bottom-Right Circle (Perfume) -->
+    <div class="hidden lg:block absolute right-[71px] bottom-[118px] w-[181px] h-[204px]">
+      <img src="./assets/about_wordmark_br.png" alt="Perfume Elixir" class="w-full h-full object-contain">
+    </div>
+
+    <!-- Center Wordmark Block -->
+    <div class="relative z-10 flex flex-col items-center justify-center max-w-2xl px-4 py-8 text-center">
+      <!-- Brand Name Nymph -->
+      <h2 class="font-display text-6xl sm:text-7xl lg:text-[96px] text-[#435a44] tracking-tight leading-none mb-6">
+        Nymph
+      </h2>
+      
+      <!-- SINCE - EMBLEM - 2026 -->
+      <div class="flex items-center justify-center gap-6 sm:gap-10 font-display text-2xl sm:text-3xl text-[#787e5e] mb-10">
+        <span>SINCE</span>
+        <div class="w-12 h-16 sm:w-16 sm:h-20 flex items-center justify-center">
+          <img src="./assets/d31e98292031e0395ce95d1c5af41fd5e1a3abd8.svg" alt="Emblem" class="w-8 h-12 object-contain">
         </div>
+        <span>2026</span>
       </div>
 
-      <!-- Top-Right Circle (Tarot) -->
-      <div class="hidden md:block absolute right-8 lg:right-16 top-0 w-36 lg:w-44 h-36 lg:h-44">
-        <div class="relative w-full h-full rounded-full border border-[#435a44] p-1.5 flex items-center justify-center">
-          <div class="w-full h-full rounded-full border-[3px] border-[#435a44] p-2 flex items-center justify-center overflow-hidden bg-white/40">
-            <img src="./assets/about_wordmark_tr.png" alt="Tarot Mystic" class="w-4/5 h-4/5 object-contain">
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom-Left Circle (Crystals) -->
-      <div class="hidden md:block absolute left-8 lg:left-16 bottom-0 w-36 lg:w-44 h-36 lg:h-44">
-        <div class="relative w-full h-full rounded-full border border-[#435a44] p-1.5 flex items-center justify-center">
-          <div class="w-full h-full rounded-full border-[3px] border-[#435a44] p-2 flex items-center justify-center overflow-hidden bg-white/40">
-            <img src="./assets/about_wordmark_bl.png" alt="Crystal Cluster" class="w-4/5 h-4/5 object-contain">
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom-Right Circle (Perfume) -->
-      <div class="hidden md:block absolute right-8 lg:right-16 bottom-0 w-36 lg:w-44 h-36 lg:h-44">
-        <div class="relative w-full h-full rounded-full border border-[#435a44] p-1.5 flex items-center justify-center">
-          <div class="w-full h-full rounded-full border-[3px] border-[#435a44] p-2 flex items-center justify-center overflow-hidden bg-white/40">
-            <img src="./assets/about_wordmark_br.png" alt="Perfume Elixir" class="w-4/5 h-4/5 object-contain">
-          </div>
-        </div>
-      </div>
-
-      <!-- Center Wordmark Block -->
-      <div class="relative z-10 flex flex-col items-center justify-center max-w-2xl px-4 py-8">
-        <!-- Brand Name Nymph -->
-        <h2 class="font-display text-6xl sm:text-7xl lg:text-[96px] text-[#435a44] tracking-tight leading-none mb-6">
-          Nymph
-        </h2>
-        
-        <!-- SINCE - EMBLEM - 2026 -->
-        <div class="flex items-center justify-center gap-6 sm:gap-10 font-display text-2xl sm:text-3xl text-[#787e5e] mb-10">
-          <span>SINCE</span>
-          <div class="w-12 h-16 sm:w-16 sm:h-20 flex items-center justify-center">
-            <img src="./assets/d31e98292031e0395ce95d1c5af41fd5e1a3abd8.svg" alt="Emblem" class="w-8 h-12 object-contain">
-          </div>
-          <span>2026</span>
-        </div>
-
-        <!-- Cursive Heading & Subtitle -->
-        <p class="font-script text-3xl sm:text-5xl lg:text-[64px] text-[#787e5e] underline underline-offset-8 decoration-1 mb-4 leading-tight">
-          Lorem ipsum dolor sit amet consectetur.
-        </p>
-        <p class="font-display text-xl sm:text-2xl lg:text-3xl text-[#787e5e]">
-          Magic for living, apple, banana
-        </p>
-      </div>
+      <!-- Cursive Heading & Subtitle -->
+      <p class="font-script text-4xl sm:text-5xl lg:text-[64px] text-[#787e5e] underline underline-offset-8 decoration-1 mb-12 leading-tight drop-shadow-sm">
+        Lorem ipsum dolor sit amet consectetur.
+      </p>
+      <p class="font-display text-xl sm:text-2xl lg:text-[36px] text-[#787e5e] drop-shadow-sm">
+        Magic for living, apple, banana
+      </p>
+    </div>
 
     </div>
   </section>
 
   <!-- ==================== 3. BRAND STORY (Figma 83:183) ==================== -->
-  <section class="w-full bg-[#d0cbb6] py-16 sm:py-24 relative overflow-hidden">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 space-y-16 lg:space-y-24">
-      
+  <section id="brand-story" class="m-a-story w-full bg-[#d0cbb6] py-20 lg:py-24 relative overflow-hidden">
+    <img src="./assets/mobile/about_leaf_bg.png" alt="" loading="lazy" class="m-a-leaf md:hidden" style="right:-50px;top:20px">
+    <img src="./assets/mobile/about_leaf_bg.png" alt="" loading="lazy" class="m-a-leaf md:hidden" style="left:-60px;top:600px">
+    <!-- Watermarks -->
+    <img src="./assets/about_story_watermark.png" alt="" class="hidden lg:block absolute left-[-122px] top-[43px] w-[487px] h-[987px] object-cover opacity-60 pointer-events-none z-0">
+    <img src="./assets/about_story_watermark.png" alt="" class="hidden lg:block absolute right-[-122px] top-[68px] w-[487px] h-[987px] object-cover opacity-60 pointer-events-none z-0">
+
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 space-y-20 lg:space-y-32 relative z-10">
       <!-- Story Row 1: Genesis -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+      <div class="flex flex-col lg:flex-row gap-10 lg:gap-20 items-center">
         <!-- Left Text -->
-        <div class="lg:col-span-7 flex flex-col items-start gap-6">
-          <div class="flex items-center gap-4">
-            <div class="w-10 h-10 flex items-center justify-center">
-              <img src="./assets/d31e98292031e0395ce95d1c5af41fd5e1a3abd8.svg" alt="Leaf" class="w-8 h-8 object-contain">
+        <div class="flex-1 flex flex-col items-start gap-6">
+          <div class="m-story-title flex items-center gap-4">
+            <div class="w-10 h-14 flex items-center justify-center">
+              <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/about_leaf.svg"><img src="./assets/favicon.svg" alt="Leaf" class="w-full h-full object-contain"></picture>
             </div>
-            <h3 class="font-serif font-semibold text-2xl sm:text-3xl lg:text-[36px] text-[#787e5e]">
+            <h3 class="font-serif font-semibold text-3xl lg:text-[36px] text-[#787e5e]">
               南芙女神的誕生
             </h3>
           </div>
-          <p class="font-sans text-sm sm:text-[15px] text-[#78725c] leading-[1.8] tracking-wide">
-            「南芙」象徵源自土地的蘊育（南）與純淨出塵的心靈（芙）。我們相信，在快節奏的現代生活中，每個人都需要一處靜謐的聖域，讓疲憊的感官回歸純粹。
-            創辦人在喜馬拉雅山腳下的冥想中獲得啟發，決定創立一個融合自然芳香、晶礦能量與心靈感知的美學品牌。南芙女神 nymph 不僅提供感官的奢華體驗，更是尋求生命平衡的溫柔媒介。
+          <p class="font-sans text-[15px] text-[#78725c] leading-[1.8] tracking-wide">
+            「南芙」象徵源自土地的蘊育（南）與純淨出塵的心靈（芙）。我們相信，在快節奏的現代生活中，每個人都需要一處靜謐的聖域，讓疲憊的感官回歸純粹。 創辦人在喜馬拉雅山腳下的冥想中獲得啟發，決定創立一個融合自然芳香、晶礦能量與心靈感知的美學品牌。南芙女神 nymph 不僅提供感官的奢華體驗，更是尋求生命平衡的溫柔媒介。
           </p>
         </div>
-        <!-- Right Image (Artisan pouring oil) -->
-        <div class="lg:col-span-5 flex justify-center lg:justify-end">
-          <div class="w-full max-w-[520px] h-[280px] sm:h-[360px] lg:h-[400px] rounded-lg overflow-hidden shadow-lg border border-black/5 bg-[#ece9e3]">
-            <img src="./assets/about_artisan_1.png" alt="南芙工藝手作" class="w-full h-full object-cover">
-          </div>
+        <!-- Right Image -->
+        <div class="flex-1 w-full flex justify-center lg:justify-end">
+          <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/about_story_1.jpg"><img loading="lazy" src="./assets/about_story_1.png" alt="南芙工藝手作" class="w-full max-w-[520px] h-[300px] lg:h-[400px] object-cover"></picture>
         </div>
       </div>
 
       <!-- Story Row 2: Sustainability -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-        <!-- Left Image (Artisan hands mixing herbs) -->
-        <div class="order-2 lg:order-1 lg:col-span-5 flex justify-center lg:justify-start">
-          <div class="w-full max-w-[520px] h-[280px] sm:h-[360px] lg:h-[400px] rounded-lg overflow-hidden shadow-lg border border-black/5 bg-[#ece9e3]">
-            <img src="./assets/about_artisan_2.png" alt="手作美學與永續堅持" class="w-full h-full object-cover">
-          </div>
+      <div class="flex flex-col lg:flex-row gap-10 lg:gap-20 items-center">
+        <!-- Left Image -->
+        <div class="order-2 lg:order-1 flex-1 w-full flex justify-center lg:justify-start">
+          <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/about_story_2.jpg"><img loading="lazy" src="./assets/about_story_2.png" alt="手作美學與永續堅持" class="w-full max-w-[520px] h-[300px] lg:h-[400px] object-cover"></picture>
         </div>
         <!-- Right Text -->
-        <div class="order-1 lg:order-2 lg:col-span-7 flex flex-col items-start gap-6">
-          <h3 class="font-serif font-semibold text-2xl sm:text-3xl lg:text-[36px] text-[#787e5e]">
+        <div class="order-1 lg:order-2 flex-1 flex flex-col items-start gap-6">
+          <div class="m-story-title md:contents">
+            <img src="./assets/mobile/about_leaf.svg" alt="" class="md:hidden">
+            <h3 class="font-serif font-semibold text-3xl lg:text-[36px] text-[#787e5e]">
             我們的手作美學與永續堅持
           </h3>
-          <p class="font-sans text-sm sm:text-[15px] text-[#726d64] leading-[1.8] tracking-wide">
-            我們所有的產品皆遵循永續環境的承諾。從純大豆蠟、有機蜂蠟，到公平貿易採購的珍稀草本植物與淨化鼠尾草，絕不添加人工合成防腐劑與人造香精。
-            每一顆蠟燭、每一款香氛，皆由工匠小量手工灌製、調配。水晶與礦石則逐一挑選、以山泉水與日光完成洗禮、消磁淨化。這不只是產品，更是一份虔誠的祝福。
+          </div>
+          <p class="font-sans text-[15px] text-[#726d64] leading-[1.8] tracking-wide">
+            我們所有的產品皆遵循永續環境的承諾。從純大豆蠟、有機蜂蠟，到公平貿易採購的珍稀草本植物與淨化鼠尾草，絕不添加人工合成防腐劑與人造香精。 每一顆蠟燭、每一款香氛，皆由工匠小量手工灌製、調配。水晶與礦石則逐一挑選、以山泉水與日光完成洗禮、消磁淨化。這不只是產品，更是一份虔誠的祝福。
           </p>
         </div>
       </div>
-
     </div>
   </section>
 
-  <!-- ==================== 4. ORBITAL DIAGRAM (Figma 86:386) ==================== -->
-  <section class="relative w-full bg-[#ece9e3] py-20 lg:py-28 overflow-hidden">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 relative">
+  <!-- ==================== 4. ABOUT BG 2 ==================== -->
+  <section class="m-a-mystic w-full bg-[#ece9e3] relative overflow-hidden py-10 lg:py-0">
+    <!-- Mobile stage (Figma 108:321) -->
+    <div class="m-stage m-stage--mystic md:hidden" aria-hidden="true">
+      <img src="./assets/mobile/orb_tarot.png" alt="" style="left:295px;top:263px;width:67.5px;height:72.3px">
+      <div class="m-orb-box" style="left:259px;top:234px;width:111.4px;height:98px"><img src="./assets/mobile/orb_e4.svg" alt="" style="width:96px;height:76.8px;transform:rotate(-15deg)"></div>
+      <img src="./assets/mobile/orb_crystal.png" alt="" style="left:226px;top:35.85px;width:80px;height:76.6px">
+      <img src="./assets/mobile/orb_e2.svg" alt="" style="left:213px;top:32px;width:77.42px;height:93px">
+      <div class="m-orb-box" style="left:54.5px;top:70.6px;width:288.9px;height:283.7px"><img src="./assets/mobile/orb_vec.svg" alt="" style="width:218.6px;height:227.9px;transform:rotate(111.12deg)"></div>
+      <img src="./assets/mobile/orb_perfume.png" alt="" style="left:58px;top:286px;width:85px;height:82px">
+      <div class="m-orb-box" style="left:153px;top:262px;width:96.3px;height:147px"><img src="./assets/mobile/orb_g8.svg" alt="" style="width:147px;height:96.27px;transform:rotate(-90deg)"></div>
+      <img src="./assets/mobile/orb_flower.png" alt="" style="left:19px;top:109px;width:74.2px;height:71px">
+      <div class="m-orb-box" style="left:19px;top:105px;width:108.5px;height:108.5px"><img src="./assets/mobile/orb_e5.svg" alt="" style="width:62.08px;height:93px;transform:rotate(-135deg)"></div>
+      <div class="m-orb-photo"><img src="./assets/mobile/about_story_2.jpg" alt="" loading="lazy"></div>
+      <img src="./assets/mobile/orb_star.svg" alt="" style="left:194px;top:398px;width:15px;height:17px">
+    </div>
+    <ul class="m-mystic-list md:hidden">
+      <li>
+        <h3>月相之能 Moon Phases</h3>
+        <p>每一批天然手作產品皆於特定的月相周期進行，將滿月和新月的潮汐張力凝結成淨化與顯化的能量。</p>
+      </li>
+      <li>
+        <h3>植物密語 Herbs &amp; Botanicals</h3>
+        <p>手工調配大豆蠟與有機蜂蠟，浸潤天然草本精油，保留大地最原始、富有療癒力的呼吸脈搏。</p>
+      </li>
+      <li>
+        <h3>水晶洗禮 Crystals消磁</h3>
+        <p>天然礦石與水晶在山泉水洗淨後，置於日光與月光下消磁。注入純粹信念，為生活儀式帶來柔和的頻率共振。</p>
+      </li>
+      <li>
+        <h3>水晶洗禮 Crystals消磁</h3>
+        <p>天然礦石與水晶在山泉水洗淨後，置於日光與月光下消磁。注入純粹信念，為生活儀式帶來柔和的頻率共振。</p>
+      </li>
+    </ul>
+    <div class="m-old w-full max-w-[1440px] mx-auto relative lg:h-[729px] flex items-center justify-center">
+      <img src="./assets/about_bg_2.png" alt="About Section 2 Orbital" class="w-[90%] lg:w-[1354px] lg:absolute lg:top-[43px] lg:left-[25px] h-auto object-contain z-0">
       
-      <!-- Central Orbital Circle Graphic -->
-      <div class="relative w-full max-w-[900px] mx-auto min-h-[460px] sm:min-h-[560px] flex items-center justify-center my-6">
-        
-        <!-- Outer Orbital Rings (SVG) -->
-        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div class="w-[300px] sm:w-[420px] lg:w-[480px] h-[300px] sm:h-[420px] lg:h-[480px] rounded-full border border-[#787e5e]/40"></div>
-          <div class="absolute w-[440px] sm:w-[600px] lg:w-[680px] h-[440px] sm:h-[600px] lg:h-[680px] rounded-full border border-dashed border-[#787e5e]/25"></div>
-          <!-- Sparkles -->
-          <span class="absolute top-10 left-1/4 text-[#787e5e] text-lg">✦</span>
-          <span class="absolute bottom-10 right-1/4 text-[#787e5e] text-lg">✦</span>
-          <span class="absolute top-1/2 left-4 text-[#787e5e] text-sm">✦</span>
-          <span class="absolute top-1/2 right-4 text-[#787e5e] text-sm">✦</span>
-        </div>
-
-        <!-- Center Artisan Hands Photo Circle -->
-        <div class="relative z-10 w-48 sm:w-64 lg:w-80 h-48 sm:h-64 lg:h-80 rounded-full overflow-hidden border-4 border-white shadow-2xl bg-white">
-          <img src="./assets/about_artisan_2.png" alt="Handcrafted Rituals" class="w-full h-full object-cover">
-        </div>
-
-        <!-- Surrounding Nodes -->
-        <!-- Top Node: Crystals -->
-        <div class="hidden sm:flex absolute -top-4 left-1/2 -translate-x-1/2 flex-col items-center">
-          <div class="w-20 h-20 rounded-full border border-[#787e5e] bg-[#ece9e3] p-1.5 shadow-md flex items-center justify-center">
-            <img src="./assets/about_wordmark_bl.png" alt="Crystal" class="w-12 h-12 object-contain">
-          </div>
-        </div>
-        <!-- Right Node: Tarot -->
-        <div class="hidden sm:flex absolute top-1/2 -right-4 -translate-y-1/2 flex-col items-center">
-          <div class="w-20 h-20 rounded-full border border-[#787e5e] bg-[#ece9e3] p-1.5 shadow-md flex items-center justify-center">
-            <img src="./assets/about_wordmark_tr.png" alt="Tarot" class="w-12 h-12 object-contain">
-          </div>
-        </div>
-        <!-- Left Node: Perfume -->
-        <div class="hidden sm:flex absolute top-1/2 -left-4 -translate-y-1/2 flex-col items-center">
-          <div class="w-20 h-20 rounded-full border border-[#787e5e] bg-[#ece9e3] p-1.5 shadow-md flex items-center justify-center">
-            <img src="./assets/about_wordmark_br.png" alt="Perfume" class="w-12 h-12 object-contain">
-          </div>
-        </div>
-        <!-- Bottom Node: Bouquet -->
-        <div class="hidden sm:flex absolute -bottom-4 left-1/2 -translate-x-1/2 flex-col items-center">
-          <div class="w-20 h-20 rounded-full border border-[#787e5e] bg-[#ece9e3] p-1.5 shadow-md flex items-center justify-center">
-            <img src="./assets/about_wordmark_tl.png" alt="Bouquet" class="w-12 h-12 object-contain">
-          </div>
-        </div>
-
+      <!-- Frame 20 Image Overlay -->
+      <img src="./assets/frame_20.png" alt="Frame 20 Overlay" class="hidden lg:block absolute left-[553px] top-[234px] w-[342px] h-[342px] object-cover rounded-full z-10 drop-shadow-lg">
+      
+      <!-- Text Blocks overlaid for Desktop -->
+      <div class="hidden lg:block absolute left-[134px] top-[152px]">
+        <h4 class="font-serif font-bold text-[24px] text-[#726d64]">Lorem ipsum</h4>
+        <p class="font-serif font-medium text-[16px] text-[#726d64] w-[385px] mt-2 leading-relaxed">Lorem ipsum dolor sit amet consectetur. Et laoreet eleifend odio ut. Non enim ut vitae non bibendum arcu arcu vitae. Auctor eget tincidunt scelerisque elementum. Fames duis eu tellus vulputate amet sed ac at etiam.</p>
       </div>
-
-      <!-- 4 Text Blocks (Figma 104:37 - 104:45) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-20 max-w-5xl mx-auto mt-12">
-        <div class="flex flex-col items-start gap-2">
-          <h4 class="font-serif font-bold text-2xl text-[#44422b]">Lorem ipsum</h4>
-          <p class="font-serif font-medium text-base text-[#44422b] leading-relaxed">
-            Lorem ipsum dolor sit amet consectetur. Et laoreet eleifend odio ut. Non enim ut vitae non bibendum arcu arcu vitae. Auctor eget tincidunt scelerisque elementum. Fames duis eu tellus vulputate amet sed ac at etiam.
-          </p>
-        </div>
-        <div class="flex flex-col items-start gap-2">
-          <h4 class="font-serif font-bold text-2xl text-[#44422b]">Lorem ipsum</h4>
-          <p class="font-serif font-medium text-base text-[#44422b] leading-relaxed">
-            Lorem ipsum dolor sit amet consectetur. Et laoreet eleifend odio ut. Non enim ut vitae non bibendum arcu arcu vitae. Auctor eget tincidunt scelerisque elementum. Fames duis eu tellus vulputate amet sed ac at etiam.
-          </p>
-        </div>
-        <div class="flex flex-col items-start gap-2">
-          <h4 class="font-serif font-bold text-2xl text-[#44422b]">Lorem ipsum</h4>
-          <p class="font-serif font-medium text-base text-[#44422b] leading-relaxed">
-            Lorem ipsum dolor sit amet consectetur. Et laoreet eleifend odio ut. Non enim ut vitae non bibendum arcu arcu vitae. Auctor eget tincidunt scelerisque elementum. Fames duis eu tellus vulputate amet sed ac at etiam.
-          </p>
-        </div>
-        <div class="flex flex-col items-start gap-2">
-          <h4 class="font-serif font-bold text-2xl text-[#44422b]">Lorem ipsum</h4>
-          <p class="font-serif font-medium text-base text-[#44422b] leading-relaxed">
-            Lorem ipsum dolor sit amet consectetur. Et laoreet eleifend odio ut. Non enim ut vitae non bibendum arcu arcu vitae. Auctor eget tincidunt scelerisque elementum. Fames duis eu tellus vulputate amet sed ac at etiam.
-          </p>
-        </div>
+      <div class="hidden lg:block absolute left-[896px] top-[152px]">
+        <h4 class="font-serif font-bold text-[24px] text-[#726d64]">Lorem ipsum</h4>
+        <p class="font-serif font-medium text-[16px] text-[#726d64] w-[406px] mt-2 leading-relaxed">Lorem ipsum dolor sit amet consectetur. Et laoreet eleifend odio ut. Non enim ut vitae non bibendum arcu arcu vitae. Auctor eget tincidunt scelerisque elementum. Fames duis eu tellus vulputate amet sed ac at etiam.</p>
       </div>
-
+      <div class="hidden lg:block absolute left-[134px] top-[492px]">
+        <h4 class="font-serif font-bold text-[24px] text-[#726d64]">Lorem ipsum</h4>
+        <p class="font-serif font-medium text-[16px] text-[#726d64] w-[374px] mt-2 leading-relaxed">Lorem ipsum dolor sit amet consectetur. Et laoreet eleifend odio ut. Non enim ut vitae non bibendum arcu arcu vitae. Auctor eget tincidunt scelerisque elementum. Fames duis eu tellus vulputate amet sed ac at etiam.</p>
+      </div>
+      <div class="hidden lg:block absolute left-[897px] top-[492px]">
+        <h4 class="font-serif font-bold text-[24px] text-[#726d64]">Lorem ipsum</h4>
+        <p class="font-serif font-medium text-[16px] text-[#726d64] w-[406px] mt-2 leading-relaxed">Lorem ipsum dolor sit amet consectetur. Et laoreet eleifend odio ut. Non enim ut vitae non bibendum arcu arcu vitae. Auctor eget tincidunt scelerisque elementum. Fames duis eu tellus vulputate amet sed ac at etiam.</p>
+      </div>
     </div>
   </section>
 
-  <!-- ==================== 5. THE GARDEN MAGIC PINBOARD (Figma 108:54) ==================== -->
-  <section class="relative w-full h-[540px] sm:h-[680px] lg:h-[785px] flex items-center justify-center overflow-hidden">
-    <!-- Fairy Woodland Cottage Background -->
-    <div class="absolute inset-0 pointer-events-none">
-      <img src="./assets/about_cottage.png" alt="Woodland Cottage" class="w-full h-full object-cover">
-      <div class="absolute inset-0 bg-black/15"></div>
+  <!-- ==================== 5. ABOUT BG 3 & 4 ==================== -->
+  <section class="m-a-garden w-full relative bg-[#ece9e3] overflow-hidden flex items-center justify-center min-h-[600px] lg:h-[785px]">
+    <div class="absolute inset-0 w-full h-full">
+      <img src="./assets/about_bg_3.jpg" alt="About Section 3" class="w-full h-full object-cover">
     </div>
     
-    <!-- Pinned Parchment Note Card -->
-    <div class="relative z-10 w-full max-w-[680px] mx-4 p-8 sm:p-14 bg-[#fffdf8]/90 backdrop-blur-sm rounded-lg shadow-2xl border border-[#d0cbb6] rotate-[1.5deg] transition-transform hover:rotate-0 duration-300">
-      <!-- Pin / Wax Seal Clip -->
-      <div class="absolute -top-4 right-16 w-8 h-14 bg-stone-300/80 rounded-sm border border-stone-400/80 shadow-md"></div>
-      
-      <div class="flex flex-col items-center justify-center text-center">
-        <!-- Title -->
-        <h2 class="font-display capitalize text-5xl sm:text-7xl lg:text-[88px] text-[#435a44] leading-[0.95] mb-6">
-          The Garden<br>Magic
-        </h2>
-        
-        <!-- Bottom divider and Nymph mark -->
-        <div class="flex items-center justify-center gap-3">
-          <span class="w-12 h-px bg-[#435a44]/60"></span>
-          <span class="font-display text-lg sm:text-xl text-[#435a44] tracking-widest uppercase">Nymph</span>
-        </div>
+    <div class="m-stage m-stage--garden md:hidden">
+      <div class="m-orb-box" style="left:23px;top:220px;width:337px;height:225px"><img src="./assets/mobile/about_note.png" alt="" style="width:330px;height:214.9px;transform:rotate(1.81deg)"></div>
+      <div class="m-orb-box" style="left:186px;top:253px;width:73.5px;height:83.3px"><img src="./assets/mobile/about_sprig.png" alt="" style="width:51px;height:69px;transform:rotate(-22.54deg)"></div>
+      <h2 class="m-garden-title">The Garden Magic</h2>
+    </div>
+    <div class="m-old relative z-10 w-full max-w-[1440px] h-full flex items-center justify-center">
+      <div class="absolute lg:top-[149px] lg:left-[355px] flex items-center justify-center transform rotate-[1.81deg] w-[90%] lg:w-[716px]">
+        <img src="./assets/about_bg_4.png" alt="About Section 4" class="w-full h-auto object-contain drop-shadow-xl">
       </div>
+      <p class="absolute font-display capitalize text-[#435a44] text-4xl sm:text-6xl lg:text-[75px] leading-[0.85] lg:top-[275px] lg:left-[551px] text-center lg:text-left z-20 w-[90%] lg:w-[327px] pointer-events-none drop-shadow-md">
+        The Garden Magic
+      </p>
     </div>
   </section>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="mt-auto bg-[#435a44] border-t border-[#787e5e] text-[#ece9e3] pt-16 sm:pt-20 pb-10">
+  <!-- ==================== MOBILE FOOTER (Figma 189:670) ==================== -->
+  <footer class="m-footer m-footer--full md:hidden">
+    <div>
+      <h2>訂閱南芙晨報</h2>
+      <p class="m-footer-lead">每月獲取一封關於月相、植物香氣、水晶能量及內在平靜的溫柔提醒。首購可享 9 折。</p>
+      <form onsubmit="event.preventDefault(); this.reset(); showToast('感謝訂閱！首購 9 折優惠券已發送至您的信箱');">
+        <input type="email" required aria-label="電子信箱" placeholder="輸入您的電子信箱 Email">
+        <button type="submit">訂閱</button>
+      </form>
+    </div>
+    <div class="m-footer-links">
+      <div>
+        <h3>購買須知</h3>
+        <ul>
+          <li><a href="contact.html#faq">付款與配送</a></li>
+          <li><a href="contact.html">退換貨政策</a></li>
+          <li><a href="contact.html#faq">常見問題 FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>顧客條款</h3>
+        <ul>
+          <li><a href="#">服務條款</a></li>
+          <li><a href="#">隱私權政策</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>追蹤南芙</h3>
+        <div class="m-footer-social">
+          <a href="#" aria-label="Instagram"><img src="./assets/mobile/foot_ig.svg" alt="" loading="lazy"></a>
+          <a href="#" aria-label="Facebook"><img src="./assets/mobile/foot_fb.svg" alt="" loading="lazy"></a>
+          <a href="#" aria-label="LINE"><img src="./assets/mobile/foot_line.svg" alt="" loading="lazy"></a>
+        </div>
+        <p class="m-footer-line">LINE 官方帳號: @nymph.tw 客服信箱: service@nymph.com</p>
+      </div>
+    </div>
+    <div class="m-footer-base">
+      <p>© 2026 南芙女神 nymph Atelier. All Rights Reserved.</p>
+      <em>Serenity in everyday rituals.</em>
+    </div>
+  </footer>
+
+  <footer class="hidden md:block mt-auto bg-[#435a44] border-t border-[#787e5e] text-[#ece9e3] pt-16 sm:pt-20 pb-10">
     <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-20">
       <div class="flex flex-col lg:flex-row justify-between gap-12 pb-14 border-b border-[#787e5e]/40">
         
@@ -426,79 +478,131 @@
   </footer>
 
   <!-- ==================== MOBILE DRAWER MENU ==================== -->
-  <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out"></div>
-  
-  <aside id="mobile-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-[82vw] max-w-[320px] bg-nymph-cream shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between overflow-y-auto">
-    <!-- Drawer Top -->
-    <div class="p-6">
-      <!-- Drawer Header -->
-      <div class="flex items-start justify-between pb-6 border-b border-nymph-sand/60">
-        <div>
-          <div class="flex items-center">
-            <img src="./assets/logo.svg" alt="Nymph 南芙女神" class="h-10 w-auto object-contain">
-          </div>
-          <p class="font-serif text-xs text-nymph-olive mt-1 italic">與靈魂對話的日常聖境</p>
-        </div>
-        <button id="close-drawer-btn" type="button" aria-label="關閉選單" class="p-1.5 text-nymph-darkGreen/70 hover:text-nymph-darkGreen rounded-full hover:bg-nymph-sand/30 transition-colors">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
+  <div id="drawer-backdrop" class="fixed inset-0 z-50 opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out">
+    <button id="close-drawer-btn" type="button" aria-label="關閉選單" class="m-drawer-close">
+      <img src="./assets/mobile/drawer_close.svg" alt="" width="20" height="20">
+    </button>
+  </div>
 
-      <!-- Ornament -->
-      <div class="flex items-center justify-center gap-3 my-6">
-        <div class="flex-1 h-px bg-nymph-olive/30"></div>
-        <span class="text-nymph-olive font-serif text-xs">✦</span>
-        <div class="flex-1 h-px bg-nymph-olive/30"></div>
-      </div>
-
-      <!-- Main Navigation -->
-      <nav class="space-y-4">
-        <a href="index.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>首頁</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="about.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-olive font-serif text-lg font-bold tracking-wide transition-colors">
-          <span>關於我們</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="shop.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>所有商品</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="shop.html?sale=true" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>折扣優惠</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="shop.html?cat=gift" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>禮盒系列</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="profile.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>會員中心</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="orders.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>我的訂單</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="contact.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>聯絡客服</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-      </nav>
+  <aside id="mobile-drawer" aria-label="網站選單" class="m-drawer fixed top-0 left-0 bottom-0 z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto font-sans">
+    <div>
+      <a href="index.html" class="m-mark" aria-label="Nymph 南芙女神 首頁">
+        <img src="./assets/mobile/drawer_logo_a.svg" alt=""><img src="./assets/mobile/drawer_logo_b.svg" alt="">
+        <span class="m-wordmark">NYMPH</span>
+      </a>
+      <p class="m-drawer-sub">Serenity in everyday rituals・南芙女神</p>
     </div>
 
-    <!-- Drawer Footer -->
-    <div class="p-6 border-t border-nymph-sand/60">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-nymph-olive/20 flex items-center justify-center text-nymph-darkGreen font-serif font-bold">
-          N
+    <div class="m-drawer-rule" aria-hidden="true">✦</div>
+
+    <nav class="m-drawer-nav">
+      <div>
+        <button type="button" class="m-drawer-toggle" aria-expanded="false">
+          <span>所有商品</span>
+          <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+        </button>
+        <div class="m-drawer-list" hidden>
+          <a href="shop.html">全部商品</a>
+          <a href="shop.html?sale=true">折扣優惠</a>
+          <a href="shop.html?cat=gift">禮盒系列</a>
+          <hr>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>精油與香氛</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=fragrance">全部</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E8%A4%87%E6%96%B9%E7%B2%BE%E6%B2%B9">複方精油</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E5%96%AE%E6%96%B9%E7%B2%BE%E6%B2%B9">單方精油</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E6%93%B4%E9%A6%99%E7%9F%B3">擴香石</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E9%A6%99%E6%B0%9B%E8%A0%9F%E7%87%AD">香氛蠟燭</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>水晶礦石</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=crystals">全部</a>
+              <a href="shop.html?cat=crystals&amp;sub=%E5%8E%9F%E7%9F%B3%E7%B3%BB%E5%88%97">原石系列</a>
+              <a href="shop.html?cat=crystals&amp;sub=%E6%89%8B%E9%8D%8A%E9%A3%BE%E5%93%81">手鍊飾品</a>
+              <a href="shop.html?cat=crystals&amp;sub=%E6%B7%A8%E5%8C%96%E5%A5%97%E7%B5%84">淨化套組</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>身體護理</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=body">全部</a>
+              <a href="shop.html?cat=body&amp;sub=%E7%B2%BE%E8%8F%AF%E6%B6%B2">精華液</a>
+              <a href="shop.html?cat=body&amp;sub=%E8%BA%AB%E9%AB%94%E4%B9%B3">身體乳</a>
+              <a href="shop.html?cat=body&amp;sub=%E6%B2%90%E6%B5%B4%E7%94%A8%E5%93%81">沐浴用品</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>靈性工具</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=divination">全部</a>
+              <a href="shop.html?cat=divination&amp;sub=%E5%A1%94%E7%BE%85%E7%89%8C">塔羅牌</a>
+              <a href="shop.html?cat=divination&amp;sub=%E5%8D%A0%E5%8D%9C%E6%B0%B4%E6%99%B6%E7%90%83">占卜水晶球</a>
+              <a href="shop.html?cat=divination&amp;sub=%E9%9D%88%E6%93%BA">靈擺</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>禮盒組合</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=gift">全部</a>
+              <a href="shop.html?cat=gift&amp;sub=%E7%AF%80%E6%85%B6%E9%99%90%E5%AE%9A">節慶限定禮盒</a>
+              <a href="shop.html?cat=gift&amp;sub=%E5%88%9D%E5%BF%83%E9%AB%94%E9%A9%97">初心體驗組</a>
+            </div>
+          </div>
         </div>
-        <div>
-          <p class="font-serif font-semibold text-nymph-darkGreen text-sm">南芙女神 會員專區</p>
-          <a href="profile.html" class="text-xs text-nymph-olive hover:underline">登入 / 註冊帳號</a>
+      </div>
+      <a href="about.html">關於我們</a>
+      <a href="profile.html">會員中心</a>
+    </nav>
+
+    <div class="m-drawer-foot">
+      <div>
+        <h3>關於南芙</h3>
+        <a href="about.html">南芙女神 Atelier</a>
+      </div>
+      <div>
+        <h3>產品系列</h3>
+        <ul>
+          <li><a href="shop.html?cat=candles">天然大豆蠟燭</a></li>
+          <li><a href="shop.html?cat=crystals">水晶礦石精品</a></li>
+          <li><a href="shop.html?cat=fragrance">精油香氛系列</a></li>
+          <li><a href="shop.html?cat=gift">身心靈禮盒</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>會員服務</h3>
+        <p><a href="profile.html">會員專區</a>、<a href="orders.html">訂單查詢</a>與<a href="contact.html">服務說明</a></p>
+      </div>
+      <div>
+        <h3>聯絡資訊</h3>
+        <ul>
+          <li>LINE 官方帳號：@nymph.tw</li>
+          <li><a href="mailto:service@nymph.com">客服信箱：service@nymph.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="m-drawer-follow">Follow Rituals</p>
+        <div class="m-drawer-social">
+          <a href="#" aria-label="Instagram"><img src="./assets/mobile/drawer_ig.svg" alt=""></a>
+          <a href="#" aria-label="Facebook"><img src="./assets/mobile/drawer_fb.svg" alt=""></a>
+          <a href="#" aria-label="LINE"><img src="./assets/mobile/drawer_line.svg" alt=""></a>
         </div>
       </div>
     </div>
@@ -509,7 +613,7 @@
   <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-nymph-cream shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between pointer-events-none">
     <div class="p-6 border-b border-nymph-sand/50 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <span class="font-serif text-xl font-bold text-nymph-darkGreen">您的日常聖境購物車</span>
+        <span class="font-serif text-xl font-bold text-nymph-darkGreen">您的購物車</span>
         <span class="cart-count-badge bg-nymph-forest text-nymph-cream text-xs px-2 py-0.5 rounded-full font-sans">2</span>
       </div>
       <button id="cart-drawer-close" class="p-1.5 text-nymph-darkGreen hover:bg-nymph-sand/30 rounded-full transition-colors">
@@ -534,14 +638,168 @@
         <span class="font-sans text-sm text-nymph-olive">小計 Subtotal</span>
         <span id="cart-drawer-subtotal" class="font-serif text-xl font-bold text-nymph-darkGreen">NT$ 0</span>
       </div>
-      <button type="button" onclick="showToast('正在導向安全結帳頁面...');" class="w-full bg-nymph-darkGreen hover:bg-nymph-forest text-nymph-cream py-3.5 rounded-[1px] font-sans font-semibold text-xs tracking-wider uppercase transition-colors">
-        前往結帳 CHECKOUT
-      </button>
+      <a href="cart.html" class="flex items-center justify-center w-full bg-nymph-darkGreen hover:bg-nymph-forest text-nymph-cream py-3.5 rounded-[1px] font-sans font-semibold text-xs tracking-wider uppercase transition-colors">
+          檢視購物車
+        </a>
     </div>
   </aside>
 
   <!-- Shared Cart Drawer & App Logic -->
   <script src="./assets/app.js"></script>
 
+  <!-- GSAP & ScrollTrigger (Standard Free Version) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap/dist/CustomEase.min.js"></script>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Initialize GSAP plugins
+      gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
+      
+      // ------- Osmo Ease ------- //
+      CustomEase.create("osmo-ease","0.625, 0.05, 0, 1");
+
+      const sections = document.querySelectorAll("section");
+
+      document.fonts.ready.then(function () {
+        
+        // 0. Hero Logo Entrance Animation
+        const heroLogos = document.querySelectorAll(".about-hero-logo");
+        if (heroLogos.length) {
+          gsap.fromTo(heroLogos,
+            { opacity: 0, y: 30, scale: 0.95 },
+            { opacity: 1, y: 0, scale: 1, duration: 2, stagger: 0.15, ease: "power2.out", delay: 0.2 }
+          );
+        }
+        
+        // 1. Text Reveal Animation
+        const textNodes = document.querySelectorAll("section h1, section h2, section h3, section h4, section p");
+
+        const isMobile = window.matchMedia('(max-width: 767.98px)').matches;
+
+        textNodes.forEach((node) => {
+          // 手機版內文不逐行拆字：避免中文長句被當成單一字詞而提早斷行
+          if (isMobile && node.tagName === 'P') {
+            gsap.from(node, {
+              y: 16, opacity: 0, duration: 0.8, ease: "power2.out",
+              scrollTrigger: { trigger: node, start: "top 90%" }
+            });
+            return;
+          }
+
+          // Use the new GSAP 3.15.0 SplitText API with mask: "lines"
+          const split = SplitText.create(node, {
+            type: "lines",
+            mask: "lines",
+            linesClass: "line"
+          });
+
+          // GSAP 3.15.0 mask creates overflow: clip wrappers automatically.
+          // We just need to animate the lines from yPercent: 110.
+          gsap.fromTo(split.lines, 
+            { yPercent: 110 },
+            {
+              yPercent: 0,
+              duration: 1.2,
+              stagger: 0.1,
+              ease: "osmo-ease",
+              scrollTrigger: {
+                trigger: node,
+                start: "top 90%"
+              },
+              onComplete: () => {
+                // Completely remove the mask clipping after animation finishes 
+                // so no descenders (like in script fonts) are ever cut off.
+                split.lines.forEach(line => {
+                  if (line.parentElement) {
+                    line.parentElement.style.overflow = 'visible';
+                  }
+                });
+              }
+            }
+          );
+        });
+
+        // 2. Original Entry Animations for Images
+        
+        // Four Corners Parallax
+        if (sections[1]) {
+          const corners = sections[1].querySelectorAll("div.hidden.lg\\:block.absolute");
+          if (corners.length) {
+            gsap.from(corners, {
+              scale: 0.8, opacity: 0, duration: 1.2, stagger: 0.15, ease: "back.out(1.5)",
+              scrollTrigger: { trigger: sections[1], start: "top 65%" }
+            });
+          }
+        }
+
+        // Brand Story
+        if (sections[2]) {
+          const rows = sections[2].querySelectorAll(".flex.flex-col.lg\\:flex-row");
+          rows.forEach((row) => {
+            const imgNode = row.querySelector("img.object-cover:not([src*='watermark'])");
+            if (imgNode) {
+              gsap.from(imgNode, {
+                y: 50, opacity: 0, duration: 1.2, ease: "power3.out",
+                scrollTrigger: { trigger: row, start: "top 75%" }
+              });
+            }
+          });
+          const watermarks = sections[2].querySelectorAll("img[src*='watermark']");
+          if (watermarks.length) {
+            gsap.to(watermarks, {
+              yPercent: 15, ease: "none",
+              scrollTrigger: { trigger: sections[2], start: "top bottom", end: "bottom top", scrub: true }
+            });
+          }
+        }
+
+        // Orbital
+        if (sections[3]) {
+          const orbital = sections[3].querySelector("img[alt='About Section 2 Orbital']");
+          const frame20 = sections[3].querySelector("img[alt='Frame 20 Overlay']");
+          if (orbital) {
+            gsap.from(orbital, {
+              rotation: 5, scale: 0.95, opacity: 0, duration: 2, ease: "power2.out",
+              scrollTrigger: { trigger: sections[3], start: "top 65%" }
+            });
+          }
+          if (frame20) {
+            gsap.from(frame20, {
+              scale: 0.5, opacity: 0, duration: 1.2, delay: 0.5, ease: "back.out(2)",
+              scrollTrigger: { trigger: sections[3], start: "top 65%" }
+            });
+          }
+        }
+
+        // Garden Magic
+        if (sections[4]) {
+          const bgImg = sections[4].querySelector("img[alt='About Section 3']");
+          const overlayImg = sections[4].querySelector("img[alt='About Section 4']");
+          if (bgImg) {
+            gsap.fromTo(bgImg, 
+              { scale: 1.1, yPercent: -5 },
+              { scale: 1.1, yPercent: 5, ease: "none", scrollTrigger: { trigger: sections[4], start: "top bottom", end: "bottom top", scrub: true } }
+            );
+          }
+          if (overlayImg) {
+            gsap.from(overlayImg, {
+              y: 80, rotation: -2, opacity: 0, duration: 1.5, ease: "power3.out",
+              scrollTrigger: { trigger: sections[4], start: "top 70%" }
+            });
+          }
+        }
+
+      });
+    });
+  </script>
+
 </body>
 </html>
+
+
+
+
+

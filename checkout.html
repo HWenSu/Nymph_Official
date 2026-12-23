@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>結帳 | 配送資料 | Nymph 南芙 Atelier</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Geist:wght@300;400;500;600;700&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP & ScrollTrigger Animation Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Site Header Component Styles -->
+  <link rel="stylesheet" href="./assets/header.css">
+  <link rel="stylesheet" href="./assets/mobile.css">
+  <link rel="stylesheet" href="./assets/site.css">
+  
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nymph: {
+              cream: '#ECE9E3',
+              tan: '#D0CBB6',
+              sand: '#D2C2A7',
+              forest: '#435A44',
+              darkOlive: '#44422B',
+              sage: '#C2C4AC',
+              olive: '#787E5E',
+              warmBrown: '#78725C',
+              darkGreen: '#3D4A2E',
+              lightGray: '#DADCDB',
+              cardBg: '#FFFDF8',
+              cardSand: '#EAE7E0',
+            }
+          },
+          fontFamily: {
+            serif: ['"EB Garamond"', 'serif'],
+            display: ['"Philosopher"', 'serif'],
+            script: ['"Allura"', 'cursive'],
+            sans: ['"Geist"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="m-site m-cart bg-[#ece9e3] text-nymph-darkGreen font-sans antialiased selection:bg-nymph-olive selection:text-white flex flex-col min-h-screen">
+
+  <!-- ==================== HEADER (Desktop & Mobile) ==================== -->
+  <header id="site-header" class="site-header">
+
+      <!-- Inline Header Search Bar -->
+      <div id="header-search-bar" class="absolute inset-0 bg-nymph-forest z-50 flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none px-5 sm:px-10 lg:px-20 -translate-y-full shadow-md">
+        <form action="shop.html" method="GET" class="w-full max-w-2xl mx-auto flex items-center gap-4">
+          <input type="text" name="q" placeholder="尋找南芙靈感..." class="w-full bg-transparent border-b border-nymph-tan/50 text-nymph-cream placeholder-nymph-tan/70 focus:outline-none focus:border-nymph-tan py-2 text-lg sm:text-xl font-serif" autocomplete="off">
+          <button type="submit" class="text-nymph-tan hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </button>
+        </form>
+        <button id="close-header-search" class="absolute right-2 sm:right-5 lg:right-16 top-1/2 -translate-y-1/2 p-2 text-nymph-tan hover:text-white transition-colors" aria-label="關閉搜尋">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+    <div class="m-bar max-w-[1440px] mx-auto h-20 px-5 sm:px-10 lg:px-20 flex items-center justify-between">
+      
+      <!-- Mobile Menu Toggle Button -->
+      <div class="flex items-center lg:hidden">
+        <button id="mobile-menu-btn" type="button" aria-label="開啟選單" class="p-2 -ml-2 text-nymph-cream hover:text-white transition-colors focus:outline-none">
+          <picture><source media="(max-width: 767.98px)" srcset="./assets/mobile/menu.svg"><img src="./assets/28deb0e1f605c9e01d46577a8fdc055d4058474d.svg" alt="選單" class="w-5 h-4 object-contain"></picture>
+        </button>
+      </div>
+
+      <!-- Brand Logo -->
+      <a href="index.html" aria-label="Nymph 南芙女神 首頁" class="m-logo flex items-center group">
+        <img src="./assets/logo.svg" alt="Nymph 南芙女神" class="m-logo-img h-10 sm:h-12 lg:h-14 w-auto object-contain transition-transform group-hover:scale-105 duration-300">
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-10">
+        <a href="about.html" class="group py-2 flex flex-col items-center">
+          <span class="font-sans font-normal text-[15px] text-nymph-sage hover:text-nymph-tan transition-colors tracking-wide">關於我們</span>
+          <span class="w-0 h-[2px] bg-nymph-olive group-hover:w-full transition-all duration-300 rounded-full mt-0.5"></span>
+        </a>
+        <a href="shop.html" class="group py-2 flex flex-col items-center">
+          <span class="font-sans font-normal text-[15px] text-nymph-sage hover:text-nymph-tan transition-colors tracking-wide">所有商品</span>
+          <span class="w-0 h-[2px] bg-nymph-olive group-hover:w-full transition-all duration-300 rounded-full mt-0.5"></span>
+        </a>
+        <a href="shop.html?sale=true" class="group py-2 flex flex-col items-center">
+          <span class="font-sans font-normal text-[15px] text-nymph-sage hover:text-nymph-tan transition-colors tracking-wide">折扣優惠</span>
+          <span class="w-0 h-[2px] bg-nymph-olive group-hover:w-full transition-all duration-300 rounded-full mt-0.5"></span>
+        </a>
+        <a href="shop.html?cat=gift" class="group py-2 flex flex-col items-center">
+          <span class="font-sans font-normal text-[15px] text-nymph-sage hover:text-nymph-tan transition-colors tracking-wide">禮盒系列</span>
+          <span class="w-0 h-[2px] bg-nymph-olive group-hover:w-full transition-all duration-300 rounded-full mt-0.5"></span>
+        </a>
+      </nav>
+
+      <!-- Right Action Icons -->
+      <div class="m-actions flex items-center gap-4 sm:gap-6">
+        <button type="button" aria-label="搜尋商品" class="search-trigger-btn text-nymph-tan hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10">
+          <picture><source media="(max-width: 767.98px)" srcset="./assets/mobile/search.svg"><img src="./assets/487bb933c6c4df0bf30234ea3368f3e0a4dd6fdb.svg" alt="Search" class="w-5 h-5 object-contain"></picture>
+        </button>
+        <div class="relative flex items-center justify-center">
+          <button id="cart-header-btn" type="button" aria-label="購物車" class="cart-trigger-btn flex items-center justify-center p-1.5 rounded-full hover:bg-white/10 transition-all text-nymph-tan group">
+            <picture><source media="(max-width: 767.98px)" srcset="./assets/mobile/cart.svg"><img src="./assets/30fd977a21856d4fb8c8b03444e58061b58d381c.svg" alt="Cart" class="w-5 h-5 object-contain group-hover:scale-110 transition-transform"></picture>
+          </button>
+          <span class="cart-count-badge absolute top-0 right-0 bg-nymph-cream text-nymph-darkOlive font-sans font-bold text-[10px] leading-none flex items-center justify-center min-w-4 h-4 px-1 rounded-full shadow-sm pointer-events-none">2</span>
+        </div>
+        <a href="profile.html" aria-label="會員中心" class="text-nymph-tan hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10">
+          <img src="./assets/c35a53d546de92c3f79922c9e47e50e7fbecbe60.svg" alt="User" class="w-5 h-5 object-contain">
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  
+  <main class="flex-grow pt-8 pb-20">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
+      
+      <!-- Breadcrumb -->
+      <nav class="mb-8 sm:mb-10">
+        <ol class="flex items-center space-x-2 text-xs sm:text-sm font-sans text-nymph-olive">
+          <li><a href="index.html" class="hover:text-nymph-darkGreen transition-colors">首頁</a></li>
+          <li><span class="mx-1">/</span></li>
+          <li><a href="cart.html" class="hover:text-nymph-darkGreen transition-colors">購物車</a></li>
+          <li><span class="mx-1">/</span></li>
+          <li class="text-nymph-darkGreen" aria-current="page">結帳</li>
+        </ol>
+      </nav>
+
+      <div class="flex flex-col lg:flex-row gap-10 lg:gap-16">
+        
+        <!-- Forms (Left) -->
+        <div class="flex-1 min-w-0">
+          
+          <!-- Checkout Progress -->
+          <div class="mb-8 sm:mb-12 w-full">
+            <div class="flex items-center justify-between w-full">
+              <!-- Step 1 (Completed) -->
+              <div class="flex items-center shrink-0">
+                <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-nymph-forest text-nymph-cream flex items-center justify-center text-xs sm:text-sm font-sans font-bold shadow-sm">
+                  <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <span class="ml-2 sm:ml-3 font-sans text-xs sm:text-sm md:text-base text-nymph-darkGreen font-medium tracking-wide whitespace-nowrap">購物車</span>
+              </div>
+              <div class="flex-1 h-px bg-nymph-forest/60 mx-3 sm:mx-6 md:mx-8"></div>
+              <!-- Step 2 (Active) -->
+              <div class="flex items-center shrink-0">
+                <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-nymph-forest text-nymph-cream flex items-center justify-center text-xs sm:text-sm font-sans font-bold shadow-sm">
+                  2
+                </div>
+                <span class="ml-2 sm:ml-3 font-sans text-xs sm:text-sm md:text-base text-nymph-darkGreen font-semibold tracking-wide whitespace-nowrap">配送資料</span>
+              </div>
+              <div class="flex-1 h-px bg-nymph-olive/40 mx-3 sm:mx-6 md:mx-8"></div>
+              <!-- Step 3 -->
+              <div class="flex items-center shrink-0">
+                <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-nymph-olive/70 text-nymph-olive flex items-center justify-center text-xs sm:text-sm font-sans font-bold">
+                  3
+                </div>
+                <span class="ml-2 sm:ml-3 font-sans text-xs sm:text-sm md:text-base text-nymph-olive tracking-wide whitespace-nowrap">付款與確認</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-12">
+          
+          <!-- Contact Details -->
+          <section>
+            <div class="flex items-end justify-between border-b border-nymph-sage/60 pb-4 mb-6">
+              <h2 class="font-serif text-xl sm:text-2xl text-nymph-darkGreen">聯絡資料</h2>
+              <span class="font-sans text-sm text-nymph-olive">已經有帳號？ <a href="login.html" class="text-nymph-darkGreen underline hover:text-nymph-forest">登入</a></span>
+            </div>
+            
+            <div class="space-y-4">
+              <div>
+                <label for="email" class="block font-sans text-sm text-nymph-darkGreen mb-2">電子郵件</label>
+                <input type="email" id="email" class="w-full bg-[#FCFAF8] border border-nymph-olive/50 focus:border-nymph-forest focus:ring-1 focus:ring-nymph-forest rounded px-4 py-3 font-sans text-nymph-darkGreen outline-none transition-colors" placeholder="請輸入電子郵件">
+              </div>
+              <div class="flex items-center gap-[12px] min-h-[32px] pt-1">
+                <input type="checkbox" id="newsletter" class="nymph-checkbox" checked>
+                <label for="newsletter" class="font-sans text-[14px] text-[#44422b] cursor-pointer select-none leading-[22px]">
+                  接收南芙最新消息、專屬優惠與新品資訊
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Shipping Methods (Figma 160:680) -->
+          <section>
+            <div class="border-b border-nymph-sage/60 pb-4 mb-6">
+              <h2 class="font-serif text-xl sm:text-2xl text-[#44422b]">配送方式</h2>
+            </div>
+            
+            <div class="flex flex-col gap-[14px]" id="shipping-options-container">
+              <!-- Option 1: 宅配到府 (Default Selected) -->
+              <div class="shipping-option selected bg-[#e8eee5] border-2 border-[#787e5e] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" onclick="selectShippingOption('home', 0, this)">
+                <input type="radio" name="shipping_method" value="0" checked class="sr-only">
+                <div class="flex items-center gap-[12px] min-w-0">
+                  <div class="radio-indicator size-[18px] shrink-0">
+                    <img alt="" class="size-full selection-icon" src="./assets/5ab92adc59497d742a729c0b3d98e23a8c1cf943.svg">
+                  </div>
+                  <div class="size-[20px] shrink-0">
+                    <img alt="" class="size-full" src="./assets/9e2a3146c9dae68af952e39f51daf9b137b25008.svg">
+                  </div>
+                  <div class="flex flex-col gap-[3px] min-w-0">
+                    <p class="font-sans font-bold text-[13px] text-[#44422b]">宅配到府</p>
+                    <p class="font-sans font-normal text-[11px] leading-[1.4] text-[#726d64]">黑貓宅急便 · 預計 2–3 個工作天送達</p>
+                  </div>
+                </div>
+                <span class="font-sans font-semibold text-[12px] text-[#44422b] whitespace-nowrap pl-2">免費</span>
+              </div>
+
+              <!-- Option 2: 7-ELEVEN 超商取貨 -->
+              <div class="shipping-option bg-white border border-[#d9d4c8] hover:border-[#787e5e] hover:bg-[#f7f9f6] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" onclick="selectShippingOption('store', 60, this)">
+                <input type="radio" name="shipping_method" value="60" class="sr-only">
+                <div class="flex items-center gap-[12px] min-w-0">
+                  <div class="radio-indicator size-[18px] shrink-0">
+                    <img alt="" class="size-full selection-icon" src="./assets/c04ba5ac0eea3c1ce919f0d38abb736a5fb0e1fc.svg">
+                  </div>
+                  <div class="size-[20px] shrink-0">
+                    <img alt="" class="size-full" src="./assets/771841ccd0e006ffddff49f9ad9570b00ecc60c2.svg">
+                  </div>
+                  <div class="flex flex-col gap-[3px] min-w-0">
+                    <p class="font-sans font-bold text-[13px] text-[#44422b]">7-ELEVEN 超商取貨</p>
+                    <p class="font-sans font-normal text-[11px] leading-[1.4] text-[#726d64]">選擇門市後約 3–5 個工作天到店</p>
+                  </div>
+                </div>
+                <span class="font-sans font-semibold text-[12px] text-[#44422b] whitespace-nowrap pl-2">NT$ 60</span>
+              </div>
+
+              <!-- Option 3: 工作室自取 -->
+              <div class="shipping-option bg-white border border-[#d9d4c8] hover:border-[#787e5e] hover:bg-[#f7f9f6] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" onclick="selectShippingOption('studio', 0, this)">
+                <input type="radio" name="shipping_method" value="0" class="sr-only">
+                <div class="flex items-center gap-[12px] min-w-0">
+                  <div class="radio-indicator size-[18px] shrink-0">
+                    <img alt="" class="size-full selection-icon" src="./assets/c04ba5ac0eea3c1ce919f0d38abb736a5fb0e1fc.svg">
+                  </div>
+                  <div class="size-[20px] shrink-0">
+                    <img alt="" class="size-full" src="./assets/55bf4b262cdc15f59dd13eab16f464500be9863f.svg">
+                  </div>
+                  <div class="flex flex-col gap-[3px] min-w-0">
+                    <p class="font-sans font-bold text-[13px] text-[#44422b]">工作室自取</p>
+                    <p class="font-sans font-normal text-[11px] leading-[1.4] text-[#726d64]">台北市大安區 · 備貨完成後以 Email 通知</p>
+                  </div>
+                </div>
+                <span class="font-sans font-semibold text-[12px] text-[#44422b] whitespace-nowrap pl-2">免費</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Recipient Details -->
+          <section>
+            <div class="border-b border-nymph-sage/60 pb-4 mb-6">
+              <h2 class="font-serif text-xl sm:text-2xl text-nymph-darkGreen">收件人資料</h2>
+            </div>
+            
+            <div class="space-y-4">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="lastName" class="block font-sans text-sm text-nymph-darkGreen mb-2">姓氏</label>
+                  <input type="text" id="lastName" class="w-full bg-[#FCFAF8] border border-nymph-olive/50 focus:border-nymph-forest focus:ring-1 focus:ring-nymph-forest rounded px-4 py-3 font-sans text-nymph-darkGreen outline-none transition-colors" placeholder="姓氏">
+                </div>
+                <div>
+                  <label for="firstName" class="block font-sans text-sm text-nymph-darkGreen mb-2">名字</label>
+                  <input type="text" id="firstName" class="w-full bg-[#FCFAF8] border border-nymph-olive/50 focus:border-nymph-forest focus:ring-1 focus:ring-nymph-forest rounded px-4 py-3 font-sans text-nymph-darkGreen outline-none transition-colors" placeholder="名字">
+                </div>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="city" class="block font-sans font-semibold text-[14px] text-[#44422b] mb-2">縣市</label>
+                  <select id="city" class="nymph-select">
+                    <option value="">請選擇</option>
+                    <option value="TPE" selected>台北市</option>
+                    <option value="NWT">新北市</option>
+                    <option value="TXG">台中市</option>
+                    <option value="TNN">台南市</option>
+                    <option value="KHH">高雄市</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="district" class="block font-sans font-semibold text-[14px] text-[#44422b] mb-2">地區</label>
+                  <select id="district" class="nymph-select">
+                    <option value="">請選擇</option>
+                    <option value="DAAN" selected>大安區</option>
+                    <option value="XINYI">信義區</option>
+                    <option value="ZHONGZHENG">中正區</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="address" class="block font-sans text-sm text-nymph-darkGreen mb-2">詳細地址</label>
+                <input type="text" id="address" class="w-full bg-[#FCFAF8] border border-nymph-olive/50 focus:border-nymph-forest focus:ring-1 focus:ring-nymph-forest rounded px-4 py-3 font-sans text-nymph-darkGreen outline-none transition-colors" placeholder="請輸入路名、巷弄、門牌號碼">
+              </div>
+
+              <div>
+                <label for="phone" class="block font-sans text-sm text-nymph-darkGreen mb-2">聯絡電話</label>
+                <input type="tel" id="phone" class="w-full bg-[#FCFAF8] border border-nymph-olive/50 focus:border-nymph-forest focus:ring-1 focus:ring-nymph-forest rounded px-4 py-3 font-sans text-nymph-darkGreen outline-none transition-colors" placeholder="09XX-XXX-XXX">
+              </div>
+
+              <div class="flex items-center gap-[12px] min-h-[32px] pt-1">
+                <input type="checkbox" id="saveInfo" class="nymph-checkbox" checked>
+                <label for="saveInfo" class="font-sans text-[14px] text-[#44422b] cursor-pointer select-none leading-[22px]">
+                  儲存此資料以供下次結帳使用
+                </label>
+              </div>
+            </div>
+          </section>
+          </div>
+        </div>
+        
+        <!-- Order Summary (Right) -->
+        <div class="w-full lg:w-[400px] shrink-0">
+          <div class="bg-[#FCFAF8] p-6 sm:p-8 border border-nymph-sage/30 sticky top-28">
+            <div class="flex items-center justify-between border-b border-nymph-sage/60 pb-4 mb-6">
+              <h2 class="font-serif text-xl sm:text-2xl text-nymph-darkGreen">訂單內容</h2>
+              <span id="checkout-count" class="font-sans text-sm text-nymph-olive">0 件</span>
+            </div>
+
+            <div id="checkout-items" class="max-h-[300px] overflow-y-auto mb-6 pr-2 space-y-4">
+              <!-- Rendered via JS -->
+            </div>
+            
+            <h2 class="font-serif text-xl sm:text-2xl text-nymph-darkGreen mb-4 pb-4 border-b border-nymph-sage/60">訂單摘要</h2>
+            
+            <div class="space-y-4 font-sans text-sm sm:text-base text-nymph-darkGreen mb-6">
+              <div class="flex justify-between">
+                <span>小計</span>
+                <span id="checkout-subtotal">NT$ 0</span>
+              </div>
+              <div class="flex justify-between">
+                <span>運費</span>
+                <span id="checkout-shipping">免費</span>
+              </div>
+            </div>
+            
+            <div class="border-t border-nymph-sage/60 pt-4 mb-8">
+              <div class="flex justify-between items-end">
+                <span class="font-sans font-medium text-nymph-darkGreen">總計</span>
+                <span id="checkout-total" class="font-serif text-2xl font-bold text-nymph-darkGreen">NT$ 0</span>
+              </div>
+              <p class="font-sans text-xs text-nymph-olive mt-2 text-right">包含所有相關稅費</p>
+            </div>
+            
+            <a href="checkout-payment.html" class="flex items-center justify-center gap-2 w-full py-3.5 bg-nymph-forest text-nymph-cream text-center font-sans tracking-wider text-sm hover:bg-nymph-darkGreen transition-colors mb-4 uppercase">
+              前往付款與確認
+              <span class="n-ico n-ico--arrow" aria-hidden="true"></span>
+            </a>
+            <a href="cart.html" class="flex items-center justify-center gap-2 w-full py-3.5 border border-nymph-olive text-nymph-olive text-center font-sans tracking-wider text-sm hover:bg-nymph-olive hover:text-white transition-colors uppercase">
+              <span class="n-ico n-ico--arrow n-ico--left" aria-hidden="true"></span>
+              返回購物車
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <!-- ==================== MOBILE FOOTER (Figma 189:670) ==================== -->
+  <footer class="m-footer m-footer--shop md:hidden">
+    <div>
+      <h2>訂閱南芙晨報</h2>
+      <p class="m-footer-lead">每月獲取一封關於月相、植物香氣、水晶能量及內在平靜的溫柔提醒。首購可享 9 折。</p>
+      <form onsubmit="event.preventDefault(); this.reset(); showToast('感謝訂閱！首購 9 折優惠券已發送至您的信箱');">
+        <input type="email" required aria-label="電子信箱" placeholder="輸入您的電子信箱 Email">
+        <button type="submit">訂閱</button>
+      </form>
+    </div>
+    <div class="m-footer-links">
+      <div>
+        <h3>購買須知</h3>
+        <ul>
+          <li><a href="contact.html#faq">付款與配送</a></li>
+          <li><a href="contact.html">退換貨政策</a></li>
+          <li><a href="contact.html#faq">常見問題 FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>顧客條款</h3>
+        <ul>
+          <li><a href="#">服務條款</a></li>
+          <li><a href="#">隱私權政策</a></li>
+          <li><a href="#">免責聲明</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>追蹤南芙</h3>
+        <div class="m-footer-social m-footer-social--sprite">
+          <img src="./assets/mobile/foot_social_shop.svg" alt="" loading="lazy">
+          <a href="#" aria-label="Instagram"></a><a href="#" aria-label="Facebook"></a><a href="#" aria-label="LINE"></a>
+        </div>
+        <p class="m-footer-line">LINE 官方帳號: @nymph.tw</p>
+      </div>
+    </div>
+    <div class="m-footer-base">
+      <p>© 2026 南芙女神 nymph Atelier. All Rights Reserved.</p>
+      <em>Serenity in everyday rituals.</em>
+    </div>
+  </footer>
+
+  <footer class="hidden md:block mt-auto bg-[#435a44] border-t border-[#787e5e] text-[#ece9e3] pt-16 sm:pt-20 pb-10">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-20">
+      <div class="flex flex-col lg:flex-row justify-between gap-12 pb-14 border-b border-[#787e5e]/40">
+        
+        <!-- Newsletter Column -->
+        <div class="max-w-md flex flex-col gap-6">
+          <h4 class="font-serif text-3xl text-[#ece9e3]">訂閱南芙晨報</h4>
+          <p class="font-sans text-sm text-[#c2c4ac] leading-relaxed">
+            每月獲取一封關於月相、植物香氣、水晶能量及內在平靜的溫柔提醒。首購可享 9 折。
+          </p>
+          <form onsubmit="event.preventDefault(); window.nymphApp && window.nymphApp.showToast('感謝訂閱！優惠代碼已寄至您的信箱');" class="flex items-stretch border border-[#ece9e3] overflow-hidden">
+            <input type="email" required placeholder="輸入您的電子信箱 Email" class="w-full px-4 py-3 text-sm bg-transparent text-[#ece9e3] placeholder-[#c2c4ac] focus:outline-none">
+            <button type="submit" class="bg-[#ece9e3] text-[#787e5e] font-sans font-medium text-xs sm:text-sm tracking-wider px-5 py-3 hover:bg-white transition-colors shrink-0">訂閱</button>
+          </form>
+        </div>
+
+        <!-- Footer Links Columns -->
+        <div class="flex flex-wrap sm:flex-nowrap gap-12 sm:gap-20">
+          <!-- Col 1 -->
+          <div class="flex flex-col gap-4 text-sm whitespace-nowrap">
+            <h5 class="font-sans font-semibold text-[#ece9e3] text-[15px]">購買須知</h5>
+            <a href="shop.html" class="text-[#c2c4ac] hover:text-[#ece9e3] transition-colors">付款與配送</a>
+            <a href="orders.html" class="text-[#c2c4ac] hover:text-[#ece9e3] transition-colors">退換貨政策</a>
+            <a href="contact.html" class="text-[#c2c4ac] hover:text-[#ece9e3] transition-colors">常見問題 FAQ</a>
+            <a href="shop.html" class="text-[#c2c4ac] hover:text-[#ece9e3] transition-colors">水晶消磁說明</a>
+          </div>
+
+          <!-- Col 2 -->
+          <div class="flex flex-col gap-4 text-sm whitespace-nowrap">
+            <h5 class="font-sans font-semibold text-[#ece9e3] text-[15px]">顧客條款</h5>
+            <a href="about.html" class="text-[#c2c4ac] hover:text-[#ece9e3] transition-colors">服務條款</a>
+            <a href="about.html" class="text-[#c2c4ac] hover:text-[#ece9e3] transition-colors">隱私權政策</a>
+            <a href="about.html" class="text-[#c2c4ac] hover:text-[#ece9e3] transition-colors">免責聲明</a>
+          </div>
+
+          <!-- Col 3 -->
+          <div class="flex flex-col gap-4 text-sm max-w-[200px]">
+            <h5 class="font-sans font-semibold text-[#ece9e3] text-[15px]">追蹤南芙</h5>
+            <div class="flex items-center gap-4">
+              <a href="#" aria-label="Instagram" class="hover:opacity-80 transition-opacity">
+                <img src="./assets/f6365d56bbfac37ba367491c48179335c9fab636.svg" alt="Instagram" class="w-5 h-5 object-contain">
+              </a>
+              <a href="#" aria-label="Facebook" class="hover:opacity-80 transition-opacity">
+                <img src="./assets/82ea03b64ac019a120aa5028c497d157421cb04e.svg" alt="Facebook" class="w-5 h-5 object-contain">
+              </a>
+              <a href="#" aria-label="Line" class="hover:opacity-80 transition-opacity">
+                <img src="./assets/70da4ac6e19af07a684b9365809feccaf11a4549.svg" alt="Line" class="w-5 h-5 object-contain">
+              </a>
+            </div>
+            <p class="text-xs text-[#c2c4ac] leading-relaxed mt-2">
+              LINE 官方帳號: @nymph.tw<br>客服信箱: service@nymph.com
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#c2c4ac]">
+        <p>© 2026 南芙女神 nymph Atelier. All Rights Reserved.</p>
+        <p class="font-script text-lg text-nymph-tan">Serenity in everyday rituals.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE DRAWER MENU ==================== -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-50 opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out">
+    <button id="close-drawer-btn" type="button" aria-label="關閉選單" class="m-drawer-close">
+      <img src="./assets/mobile/drawer_close.svg" alt="" width="20" height="20">
+    </button>
+  </div>
+
+  <aside id="mobile-drawer" aria-label="網站選單" class="m-drawer fixed top-0 left-0 bottom-0 z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto font-sans">
+    <div>
+      <a href="index.html" class="m-mark" aria-label="Nymph 南芙女神 首頁">
+        <img src="./assets/mobile/drawer_logo_a.svg" alt=""><img src="./assets/mobile/drawer_logo_b.svg" alt="">
+        <span class="m-wordmark">NYMPH</span>
+      </a>
+      <p class="m-drawer-sub">Serenity in everyday rituals・南芙女神</p>
+    </div>
+
+    <div class="m-drawer-rule" aria-hidden="true">✦</div>
+
+    <nav class="m-drawer-nav">
+      <div>
+        <button type="button" class="m-drawer-toggle" aria-expanded="false">
+          <span>所有商品</span>
+          <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+        </button>
+        <div class="m-drawer-list" hidden>
+          <a href="shop.html">全部商品</a>
+          <a href="shop.html?sale=true">折扣優惠</a>
+          <a href="shop.html?cat=gift">禮盒系列</a>
+          <hr>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>精油與香氛</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=fragrance">全部</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E8%A4%87%E6%96%B9%E7%B2%BE%E6%B2%B9">複方精油</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E5%96%AE%E6%96%B9%E7%B2%BE%E6%B2%B9">單方精油</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E6%93%B4%E9%A6%99%E7%9F%B3">擴香石</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E9%A6%99%E6%B0%9B%E8%A0%9F%E7%87%AD">香氛蠟燭</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>水晶礦石</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=crystals">全部</a>
+              <a href="shop.html?cat=crystals&amp;sub=%E5%8E%9F%E7%9F%B3%E7%B3%BB%E5%88%97">原石系列</a>
+              <a href="shop.html?cat=crystals&amp;sub=%E6%89%8B%E9%8D%8A%E9%A3%BE%E5%93%81">手鍊飾品</a>
+              <a href="shop.html?cat=crystals&amp;sub=%E6%B7%A8%E5%8C%96%E5%A5%97%E7%B5%84">淨化套組</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>身體護理</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=body">全部</a>
+              <a href="shop.html?cat=body&amp;sub=%E7%B2%BE%E8%8F%AF%E6%B6%B2">精華液</a>
+              <a href="shop.html?cat=body&amp;sub=%E8%BA%AB%E9%AB%94%E4%B9%B3">身體乳</a>
+              <a href="shop.html?cat=body&amp;sub=%E6%B2%90%E6%B5%B4%E7%94%A8%E5%93%81">沐浴用品</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>靈性工具</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=divination">全部</a>
+              <a href="shop.html?cat=divination&amp;sub=%E5%A1%94%E7%BE%85%E7%89%8C">塔羅牌</a>
+              <a href="shop.html?cat=divination&amp;sub=%E5%8D%A0%E5%8D%9C%E6%B0%B4%E6%99%B6%E7%90%83">占卜水晶球</a>
+              <a href="shop.html?cat=divination&amp;sub=%E9%9D%88%E6%93%BA">靈擺</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>禮盒組合</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=gift">全部</a>
+              <a href="shop.html?cat=gift&amp;sub=%E7%AF%80%E6%85%B6%E9%99%90%E5%AE%9A">節慶限定禮盒</a>
+              <a href="shop.html?cat=gift&amp;sub=%E5%88%9D%E5%BF%83%E9%AB%94%E9%A9%97">初心體驗組</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="about.html">關於我們</a>
+      <a href="profile.html">會員中心</a>
+    </nav>
+
+    <div class="m-drawer-foot">
+      <div>
+        <h3>關於南芙</h3>
+        <a href="about.html">南芙女神 Atelier</a>
+      </div>
+      <div>
+        <h3>產品系列</h3>
+        <ul>
+          <li><a href="shop.html?cat=candles">天然大豆蠟燭</a></li>
+          <li><a href="shop.html?cat=crystals">水晶礦石精品</a></li>
+          <li><a href="shop.html?cat=fragrance">精油香氛系列</a></li>
+          <li><a href="shop.html?cat=gift">身心靈禮盒</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>會員服務</h3>
+        <p><a href="profile.html">會員專區</a>、<a href="orders.html">訂單查詢</a>與<a href="contact.html">服務說明</a></p>
+      </div>
+      <div>
+        <h3>聯絡資訊</h3>
+        <ul>
+          <li>LINE 官方帳號：@nymph.tw</li>
+          <li><a href="mailto:service@nymph.com">客服信箱：service@nymph.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="m-drawer-follow">Follow Rituals</p>
+        <div class="m-drawer-social">
+          <a href="#" aria-label="Instagram"><img src="./assets/mobile/drawer_ig.svg" alt=""></a>
+          <a href="#" aria-label="Facebook"><img src="./assets/mobile/drawer_fb.svg" alt=""></a>
+          <a href="#" aria-label="LINE"><img src="./assets/mobile/drawer_line.svg" alt=""></a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MINI CART DRAWER ==================== -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-nymph-cream shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between pointer-events-none">
+    <div class="p-6 border-b border-nymph-sand/50 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="font-serif text-xl font-bold text-nymph-darkGreen">您的購物車</span>
+        <span class="cart-count-badge bg-nymph-forest text-nymph-cream text-xs px-2 py-0.5 rounded-full font-sans">2</span>
+      </div>
+      <button id="cart-drawer-close" class="p-1.5 text-nymph-darkGreen hover:bg-nymph-sand/30 rounded-full transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+    </div>
+    
+    <!-- Free Shipping Progress -->
+    <div class="bg-nymph-cardSand px-6 py-3 border-b border-nymph-sand/40">
+      <p id="cart-shipping-text" class="text-xs font-sans text-nymph-darkGreen mb-1.5">滿 NT$ 2,000 即享免運優惠</p>
+      <div class="w-full bg-white h-1.5 rounded-full overflow-hidden">
+        <div id="cart-shipping-bar" class="bg-nymph-olive h-full transition-all duration-300" style="width: 50%;"></div>
+      </div>
+    </div>
+
+    <!-- Items List -->
+    <div id="cart-drawer-items" class="flex-1 overflow-y-auto px-6 py-2"></div>
+
+    <!-- Checkout Footer -->
+    <div class="p-6 bg-nymph-cardSand/60 border-t border-nymph-sand/60">
+      <div class="flex items-center justify-between mb-4">
+        <span class="font-sans text-sm text-nymph-olive">小計 Subtotal</span>
+        <span id="cart-drawer-subtotal" class="font-serif text-xl font-bold text-nymph-darkGreen">NT$ 0</span>
+      </div>
+      <a href="cart.html" class="flex items-center justify-center w-full bg-nymph-darkGreen hover:bg-nymph-forest text-nymph-cream py-3.5 rounded-[1px] font-sans font-semibold text-xs tracking-wider uppercase transition-colors">
+          檢視購物車
+        </a>
+    </div>
+  </aside>
+
+  <!-- Shared Cart Drawer & App Logic -->
+  <script src="./assets/app.js"></script>
+
+
+
+  
+  <script>
+    let currentShippingFee = 0;
+
+    document.addEventListener('DOMContentLoaded', renderCheckoutSidebar);
+
+    function selectShippingOption(type, fee, targetEl) {
+      currentShippingFee = fee;
+      const options = document.querySelectorAll('#shipping-options-container .shipping-option');
+      options.forEach(opt => {
+        const isSelected = (opt === targetEl);
+        const radio = opt.querySelector('input[type="radio"]');
+        const icon = opt.querySelector('.selection-icon');
+        
+        if (isSelected) {
+          opt.classList.add('selected', 'bg-[#e8eee5]', 'border-2', 'border-[#787e5e]');
+          opt.classList.remove('bg-white', 'border-[#d9d4c8]');
+          if (radio) radio.checked = true;
+          if (icon) icon.src = './assets/5ab92adc59497d742a729c0b3d98e23a8c1cf943.svg';
+        } else {
+          opt.classList.remove('selected', 'bg-[#e8eee5]', 'border-2', 'border-[#787e5e]');
+          opt.classList.add('bg-white', 'border-[#d9d4c8]');
+          if (radio) radio.checked = false;
+          if (icon) icon.src = './assets/c04ba5ac0eea3c1ce919f0d38abb736a5fb0e1fc.svg';
+        }
+      });
+      
+      renderCheckoutSidebar();
+    }
+
+    function renderCheckoutSidebar() {
+      const container = document.getElementById('checkout-items');
+      const countEl = document.getElementById('checkout-count');
+      const subtotalEl = document.getElementById('checkout-subtotal');
+      const shippingEl = document.getElementById('checkout-shipping');
+      const totalEl = document.getElementById('checkout-total');
+      
+      if (!container || typeof window.getCart === 'undefined') return;
+      
+      const cart = window.getCart();
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const shipping = currentShippingFee;
+      const total = subtotal + shipping;
+      
+      if (countEl) countEl.textContent = `${count} 件`;
+      if (subtotalEl) subtotalEl.textContent = `NT$ ${subtotal.toLocaleString()}`;
+      if (shippingEl) shippingEl.textContent = shipping === 0 ? "免費" : `NT$ ${shipping.toLocaleString()}`;
+      if (totalEl) totalEl.textContent = `NT$ ${total.toLocaleString()}`;
+      
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="text-sm text-nymph-olive py-4">您的購物車目前是空的</p>';
+        return;
+      }
+      
+      let html = '';
+      cart.forEach(item => {
+        html += `
+          <div class="flex gap-4 items-center">
+            <div class="w-16 h-16 bg-[#F5F2ED] relative overflow-hidden flex-shrink-0">
+              <img src="${item.image || './assets/placeholder.jpg'}" alt="${item.name}" class="w-full h-full object-cover">
+              <div class="absolute top-0 right-0 bg-nymph-forest text-nymph-cream text-[10px] w-5 h-5 flex items-center justify-center rounded-full z-10">${item.qty}</div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif text-sm text-nymph-darkGreen truncate">${item.name}</h4>
+              ${item.variant ? `<p class="font-sans text-xs text-nymph-olive truncate">${item.variant}</p>` : ''}
+            </div>
+            <div class="font-sans text-sm font-medium text-nymph-darkGreen whitespace-nowrap">
+              NT$ ${(item.price * item.qty).toLocaleString()}
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+

@@ -23,6 +23,8 @@
 
   <!-- Site Header Component Styles -->
   <link rel="stylesheet" href="./assets/header.css">
+  <link rel="stylesheet" href="./assets/mobile.css">
+  <link rel="stylesheet" href="./assets/site.css">
   <script>
     tailwind.config = {
       theme: {
@@ -59,30 +61,6 @@
   </script>
 
   <style>
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #ECE9E3;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #C2C4AC;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #787E5E;
-    }
-
-    /* Hide scrollbar for carousel on mobile while keeping scroll functionality */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
 
     /* Product Cards Entrance Animation optimization */
     section article {
@@ -121,22 +99,37 @@
     }
   </style>
 </head>
-<body class="bg-nymph-cream text-nymph-darkGreen font-sans antialiased selection:bg-nymph-olive selection:text-white overflow-x-hidden">
+<body class="m-site m-home bg-nymph-cream text-nymph-darkGreen font-sans antialiased selection:bg-nymph-olive selection:text-white overflow-x-hidden">
 
   <!-- ==================== HEADER ==================== -->
   <header id="site-header" class="site-header">
-    <div class="max-w-[1440px] mx-auto h-20 px-5 sm:px-10 lg:px-20 flex items-center justify-between">
+
+      <!-- Inline Header Search Bar -->
+      <div id="header-search-bar" class="absolute inset-0 bg-nymph-forest z-50 flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none px-5 sm:px-10 lg:px-20 -translate-y-full shadow-md">
+        <form action="shop.html" method="GET" class="w-full max-w-2xl mx-auto flex items-center gap-4">
+          <input type="text" name="q" placeholder="尋找南芙靈感..." class="w-full bg-transparent border-b border-nymph-tan/50 text-nymph-cream placeholder-nymph-tan/70 focus:outline-none focus:border-nymph-tan py-2 text-lg sm:text-xl font-serif" autocomplete="off">
+          <button type="submit" class="text-nymph-tan hover:text-white transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </button>
+        </form>
+        <button id="close-header-search" class="absolute right-2 sm:right-5 lg:right-16 top-1/2 -translate-y-1/2 p-2 text-nymph-tan hover:text-white transition-colors" aria-label="關閉搜尋">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+    <div class="m-bar max-w-[1440px] mx-auto h-20 px-5 sm:px-10 lg:px-20 flex items-center justify-between">
       
       <!-- Mobile Left: Menu Toggle -->
       <div class="flex items-center lg:hidden">
         <button id="mobile-menu-btn" type="button" aria-label="開啟選單" class="p-2 -ml-2 text-nymph-cream hover:text-white transition-colors focus:outline-none">
-          <img src="./assets/28deb0e1f605c9e01d46577a8fdc055d4058474d.svg" alt="選單" class="w-5 h-4 object-contain">
+          <picture><source media="(max-width: 767.98px)" srcset="./assets/mobile/menu.svg"><img src="./assets/28deb0e1f605c9e01d46577a8fdc055d4058474d.svg" alt="選單" class="w-5 h-4 object-contain"></picture>
         </button>
       </div>
 
       <!-- Brand Logo (Desktop Left / Mobile Center) -->
-      <a href="index.html" class="flex items-center group">
-        <img src="./assets/logo.svg" alt="Nymph 南芙女神" class="h-10 sm:h-12 lg:h-14 w-auto object-contain transition-transform group-hover:scale-105 duration-300">
+      <a href="index.html" aria-label="Nymph 南芙女神 首頁" class="m-logo flex items-center group">
+        <img src="./assets/logo.svg" alt="Nymph 南芙女神" class="m-logo-img h-10 sm:h-12 lg:h-14 w-auto object-contain transition-transform group-hover:scale-105 duration-300">
+        <span class="m-brand"><img src="./assets/mobile/logo_home_a.svg" alt=""><img src="./assets/mobile/logo_home_b.svg" alt=""><span class="m-wordmark">NYMPH</span></span>
       </a>
 
       <!-- Desktop Center: Navigation Links -->
@@ -160,19 +153,19 @@
       </nav>
 
       <!-- Right: Action Icons (Search, Cart, User) -->
-      <div class="flex items-center gap-4 sm:gap-6">
+      <div class="m-actions flex items-center gap-4 sm:gap-6">
         <!-- Search Button -->
-        <a href="shop.html" aria-label="搜尋商品" class="text-nymph-tan hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10">
-          <img src="./assets/487bb933c6c4df0bf30234ea3368f3e0a4dd6fdb.svg" alt="Search" class="w-5 h-5 object-contain">
-        </a>
+        <button type="button" aria-label="搜尋商品" class="search-trigger-btn text-nymph-tan hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10">
+          <picture><source media="(max-width: 767.98px)" srcset="./assets/mobile/search.svg"><img src="./assets/487bb933c6c4df0bf30234ea3368f3e0a4dd6fdb.svg" alt="Search" class="w-5 h-5 object-contain"></picture>
+        </button>
 
         <!-- Cart Button -->
-        <button id="cart-header-btn" type="button" aria-label="購物車" class="cart-trigger-btn flex items-center gap-1.5 p-1.5 rounded-full hover:bg-white/10 transition-all text-nymph-tan group">
-          <img src="./assets/30fd977a21856d4fb8c8b03444e58061b58d381c.svg" alt="Cart" class="w-5 h-5 object-contain group-hover:scale-110 transition-transform">
-          <span class="cart-count-badge bg-nymph-cream text-nymph-darkOlive font-sans font-bold text-[10px] leading-tight px-1.5 py-0.5 rounded-full shadow-sm">
-            2
-          </span>
-        </button>
+        <div class="relative flex items-center justify-center">
+          <button id="cart-header-btn" type="button" aria-label="購物車" class="cart-trigger-btn flex items-center justify-center p-1.5 rounded-full hover:bg-white/10 transition-all text-nymph-tan group">
+            <picture><source media="(max-width: 767.98px)" srcset="./assets/mobile/cart_home.svg"><img src="./assets/30fd977a21856d4fb8c8b03444e58061b58d381c.svg" alt="Cart" class="w-5 h-5 object-contain group-hover:scale-110 transition-transform"></picture>
+          </button>
+          <span class="cart-count-badge absolute top-0 right-0 bg-nymph-cream text-nymph-darkOlive font-sans font-bold text-[10px] leading-none flex items-center justify-center min-w-4 h-4 px-1 rounded-full shadow-sm pointer-events-none">2</span>
+        </div>
 
         <!-- User Profile Button -->
         <a href="profile.html" aria-label="會員中心" class="text-nymph-tan hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10">
@@ -184,159 +177,205 @@
   </header>
 
   <!-- ==================== MOBILE DRAWER MENU ==================== -->
-  <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out"></div>
-  
-  <aside id="mobile-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-[82vw] max-w-[320px] bg-nymph-cream shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between overflow-y-auto">
-    <!-- Drawer Top -->
-    <div class="p-6">
-      <!-- Drawer Header -->
-      <div class="flex items-start justify-between pb-6 border-b border-nymph-sand/60">
-        <div>
-          <div class="flex items-center">
-            <img src="./assets/logo.svg" alt="Nymph 南芙女神" class="h-10 w-auto object-contain">
-          </div>
-          <p class="font-serif text-xs text-nymph-olive mt-1 italic">與靈魂對話的日常聖境</p>
-        </div>
-        <button id="close-drawer-btn" type="button" aria-label="關閉選單" class="p-1.5 text-nymph-darkGreen/70 hover:text-nymph-darkGreen rounded-full hover:bg-nymph-sand/30 transition-colors">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
+  <div id="drawer-backdrop" class="fixed inset-0 z-50 opacity-0 pointer-events-none transition-opacity duration-300 ease-in-out">
+    <button id="close-drawer-btn" type="button" aria-label="關閉選單" class="m-drawer-close">
+      <img src="./assets/mobile/drawer_close.svg" alt="" width="20" height="20">
+    </button>
+  </div>
 
-      <!-- Ornament -->
-      <div class="flex items-center justify-center gap-3 my-6">
-        <div class="flex-1 h-px bg-nymph-olive/30"></div>
-        <span class="text-nymph-olive font-serif text-xs">✦</span>
-        <div class="flex-1 h-px bg-nymph-olive/30"></div>
-      </div>
-
-      <!-- Main Navigation -->
-      <nav class="space-y-4">
-        <a href="index.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>首頁</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="about.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>關於我們</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="shop.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>所有商品</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="shop.html?sale=true" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>折扣優惠</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="shop.html?cat=gift" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>禮盒系列</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="profile.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>會員中心</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="orders.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>我的訂單</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-        <a href="contact.html" class="drawer-nav-link flex items-center justify-between py-2 text-nymph-darkGreen font-serif text-lg tracking-wide hover:text-nymph-olive transition-colors">
-          <span>聯絡客服</span>
-          <svg class="w-4 h-4 text-nymph-olive" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </a>
-      </nav>
-
-      <!-- Category Quick List -->
-      <div class="mt-8 pt-6 border-t border-nymph-sand/60">
-        <h4 class="font-sans font-semibold text-xs text-nymph-olive uppercase tracking-widest mb-3">產品類別</h4>
-        <ul class="space-y-2.5 text-sm text-nymph-darkGreen/85 font-sans">
-          <li><a href="shop.html?cat=candles" class="drawer-nav-link hover:text-nymph-forest transition-colors">天然大豆蠟燭</a></li>
-          <li><a href="shop.html?cat=crystals" class="drawer-nav-link hover:text-nymph-forest transition-colors">水晶礦石精品</a></li>
-          <li><a href="shop.html?cat=fragrance" class="drawer-nav-link hover:text-nymph-forest transition-colors">精油香氛系列</a></li>
-          <li><a href="shop.html?cat=sets" class="drawer-nav-link hover:text-nymph-forest transition-colors">身心靈儀式禮盒</a></li>
-        </ul>
-      </div>
+  <aside id="mobile-drawer" aria-label="網站選單" class="m-drawer fixed top-0 left-0 bottom-0 z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto font-sans">
+    <div>
+      <a href="index.html" class="m-mark" aria-label="Nymph 南芙女神 首頁">
+        <img src="./assets/mobile/drawer_logo_a.svg" alt=""><img src="./assets/mobile/drawer_logo_b.svg" alt="">
+        <span class="m-wordmark">NYMPH</span>
+      </a>
+      <p class="m-drawer-sub">Serenity in everyday rituals・南芙女神</p>
     </div>
 
-    <!-- Drawer Footer -->
-    <div class="p-6 bg-nymph-cardSand/60 border-t border-nymph-sand/50">
-      <div class="flex items-center gap-4 mb-4">
-        <a href="#" class="p-2 bg-white rounded-full text-nymph-forest shadow-sm hover:scale-110 transition-transform">
-          <img src="./assets/f6365d56bbfac37ba367491c48179335c9fab636.svg" alt="Instagram" class="w-4 h-4">
-        </a>
-        <a href="#" class="p-2 bg-white rounded-full text-nymph-forest shadow-sm hover:scale-110 transition-transform">
-          <img src="./assets/82ea03b64ac019a120aa5028c497d157421cb04e.svg" alt="Facebook" class="w-4 h-4">
-        </a>
-        <a href="#" class="p-2 bg-white rounded-full text-nymph-forest shadow-sm hover:scale-110 transition-transform">
-          <img src="./assets/70da4ac6e19af07a684b9365809feccaf11a4549.svg" alt="Line" class="w-4 h-4">
-        </a>
+    <div class="m-drawer-rule" aria-hidden="true">✦</div>
+
+    <nav class="m-drawer-nav">
+      <div>
+        <button type="button" class="m-drawer-toggle" aria-expanded="false">
+          <span>所有商品</span>
+          <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+        </button>
+        <div class="m-drawer-list" hidden>
+          <a href="shop.html">全部商品</a>
+          <a href="shop.html?sale=true">折扣優惠</a>
+          <a href="shop.html?cat=gift">禮盒系列</a>
+          <hr>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>精油與香氛</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=fragrance">全部</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E8%A4%87%E6%96%B9%E7%B2%BE%E6%B2%B9">複方精油</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E5%96%AE%E6%96%B9%E7%B2%BE%E6%B2%B9">單方精油</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E6%93%B4%E9%A6%99%E7%9F%B3">擴香石</a>
+              <a href="shop.html?cat=fragrance&amp;sub=%E9%A6%99%E6%B0%9B%E8%A0%9F%E7%87%AD">香氛蠟燭</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>水晶礦石</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=crystals">全部</a>
+              <a href="shop.html?cat=crystals&amp;sub=%E5%8E%9F%E7%9F%B3%E7%B3%BB%E5%88%97">原石系列</a>
+              <a href="shop.html?cat=crystals&amp;sub=%E6%89%8B%E9%8D%8A%E9%A3%BE%E5%93%81">手鍊飾品</a>
+              <a href="shop.html?cat=crystals&amp;sub=%E6%B7%A8%E5%8C%96%E5%A5%97%E7%B5%84">淨化套組</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>身體護理</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=body">全部</a>
+              <a href="shop.html?cat=body&amp;sub=%E7%B2%BE%E8%8F%AF%E6%B6%B2">精華液</a>
+              <a href="shop.html?cat=body&amp;sub=%E8%BA%AB%E9%AB%94%E4%B9%B3">身體乳</a>
+              <a href="shop.html?cat=body&amp;sub=%E6%B2%90%E6%B5%B4%E7%94%A8%E5%93%81">沐浴用品</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>靈性工具</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=divination">全部</a>
+              <a href="shop.html?cat=divination&amp;sub=%E5%A1%94%E7%BE%85%E7%89%8C">塔羅牌</a>
+              <a href="shop.html?cat=divination&amp;sub=%E5%8D%A0%E5%8D%9C%E6%B0%B4%E6%99%B6%E7%90%83">占卜水晶球</a>
+              <a href="shop.html?cat=divination&amp;sub=%E9%9D%88%E6%93%BA">靈擺</a>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="m-drawer-toggle" aria-expanded="false">
+              <span>禮盒組合</span>
+              <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+            </button>
+            <div class="m-drawer-sublist" hidden>
+              <a href="shop.html?cat=gift">全部</a>
+              <a href="shop.html?cat=gift&amp;sub=%E7%AF%80%E6%85%B6%E9%99%90%E5%AE%9A">節慶限定禮盒</a>
+              <a href="shop.html?cat=gift&amp;sub=%E5%88%9D%E5%BF%83%E9%AB%94%E9%A9%97">初心體驗組</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <p class="text-xs text-nymph-olive font-sans">LINE 官方帳號: @nymph.tw</p>
-      <p class="text-[11px] text-nymph-olive/70 font-sans mt-1">© 2026 南芙女神 nymph Atelier.</p>
+      <a href="about.html">關於我們</a>
+      <a href="profile.html">會員中心</a>
+    </nav>
+
+    <div class="m-drawer-foot">
+      <div>
+        <h3>關於南芙</h3>
+        <a href="about.html">南芙女神 Atelier</a>
+      </div>
+      <div>
+        <h3>產品系列</h3>
+        <ul>
+          <li><a href="shop.html?cat=candles">天然大豆蠟燭</a></li>
+          <li><a href="shop.html?cat=crystals">水晶礦石精品</a></li>
+          <li><a href="shop.html?cat=fragrance">精油香氛系列</a></li>
+          <li><a href="shop.html?cat=gift">身心靈禮盒</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>會員服務</h3>
+        <p><a href="profile.html">會員專區</a>、<a href="orders.html">訂單查詢</a>與<a href="contact.html">服務說明</a></p>
+      </div>
+      <div>
+        <h3>聯絡資訊</h3>
+        <ul>
+          <li>LINE 官方帳號：@nymph.tw</li>
+          <li><a href="mailto:service@nymph.com">客服信箱：service@nymph.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="m-drawer-follow">Follow Rituals</p>
+        <div class="m-drawer-social">
+          <a href="#" aria-label="Instagram"><img src="./assets/mobile/drawer_ig.svg" alt=""></a>
+          <a href="#" aria-label="Facebook"><img src="./assets/mobile/drawer_fb.svg" alt=""></a>
+          <a href="#" aria-label="LINE"><img src="./assets/mobile/drawer_line.svg" alt=""></a>
+        </div>
+      </div>
     </div>
   </aside>
 
   <!-- ==================== HERO SECTION ==================== -->
-  <section class="panel relative min-h-[calc(100dvh-80px)] flex items-center justify-center overflow-hidden">
+  <section id="hero" class="panel relative min-h-[100dvh] flex items-center justify-center overflow-hidden bg-nymph-cream">
     <!-- Background Hero Image -->
     <div class="absolute inset-0">
-      <img src="./assets/f6bb2bb6410bf98f1091e2263c62216477fd8a00.png" alt="Sacred Rituals Background" class="w-full h-full object-cover object-center scale-105 animate-[pulse_10s_ease-in-out_infinite]">
+      <img src="./assets/f6bb2bb6410bf98f1091e2263c62216477fd8a00.png" alt="Sacred Rituals Background" class="w-full h-full object-cover object-center scale-105">
       <div class="absolute inset-0 bg-black/35 md:bg-black/25"></div>
-      <!-- Subtle Gradient Overlay -->
-      <div class="absolute inset-0 bg-gradient-to-t from-nymph-forest/80 via-transparent to-black/30"></div>
+    </div>
+    
+    <!-- Dark overlay that fades in on scroll -->
+    <div id="hero-dark-overlay" class="absolute inset-x-0 bottom-0 h-[60%] bg-gradient-to-t from-nymph-forest via-nymph-forest/70 to-transparent opacity-50 lg:opacity-0 pointer-events-none z-0"></div>
+
+    <!-- The giant logo that pops up initially -->
+    <div id="hero-logo-container" class="hidden lg:flex absolute inset-0 items-center justify-center pointer-events-none z-10">
+      <img src="./assets/favicon.svg" alt="Nymph" class="w-[20%] max-w-[120px] sm:max-w-[160px] lg:max-w-[200px] opacity-0" style="filter: brightness(0) invert(1) drop-shadow(0 4px 20px rgba(0,0,0,0.5)); transform: scale(0.5);">
     </div>
 
-    <!-- Hero Content -->
-    <div id="hero-content" class="relative z-10 max-w-3xl mx-auto px-6 py-16 text-center flex flex-col items-center">
-      <p class="font-sans font-semibold text-nymph-tan text-xs sm:text-sm tracking-[0.25em] uppercase mb-4 sm:mb-6 drop-shadow-sm">
+    <!-- Hero Content (Text & Button) -->
+    <div id="hero-content" class="relative z-20 max-w-3xl mx-auto px-6 py-16 text-center flex flex-col items-center">
+      <p class="hero-text opacity-0 translate-y-12 font-sans font-semibold text-nymph-tan text-xs sm:text-sm tracking-[0.25em] uppercase mb-4 sm:mb-6 drop-shadow-sm">
         THE ART OF SACRED RITUALS
       </p>
       
-      <h1 class="split font-serif font-normal text-white text-3xl sm:text-5xl lg:text-[64px] leading-tight sm:leading-[1.15] mb-5 sm:mb-6 drop-shadow-md">
+      <h1 class="hero-text opacity-0 translate-y-12 font-serif font-normal text-white text-3xl sm:text-5xl lg:text-[64px] leading-tight sm:leading-[1.15] mb-5 sm:mb-6 drop-shadow-md">
         與靈魂對話的香氣
       </h1>
       
-      <p class="split font-sans font-normal text-white/90 text-sm sm:text-base leading-relaxed sm:leading-[1.8] max-w-xl mx-auto mb-8 sm:mb-10 drop-shadow-sm">
+      <p class="hero-text opacity-0 translate-y-12 font-sans font-normal text-white/90 text-sm sm:text-base leading-relaxed sm:leading-[1.8] max-w-xl mx-auto mb-8 sm:mb-10 drop-shadow-sm">
         在每一次呼吸與凝視中，尋回失落的內在平靜。<br class="hidden sm:inline">源自大自然的植物芳香與礦石結晶，為日常注入神聖療癒能量。
       </p>
 
-      <a href="shop.html" class="inline-flex items-center gap-3 bg-nymph-olive hover:bg-nymph-olive/90 active:scale-95 text-white font-sans font-semibold text-xs sm:text-sm tracking-wider uppercase px-7 sm:px-9 py-3.5 sm:py-4 rounded-[2px] shadow-lg hover:shadow-xl transition-all duration-300 group">
+      <a href="shop.html" class="hero-text opacity-0 translate-y-12 inline-flex items-center gap-3 bg-nymph-olive hover:bg-nymph-olive/90 active:scale-95 text-white font-sans font-semibold text-xs sm:text-sm tracking-wider uppercase px-7 sm:px-9 py-3.5 sm:py-4 rounded-[2px] shadow-lg hover:shadow-xl transition-all duration-300 group">
         <span>立即選購</span>
-        <img src="./assets/9a55fcfb687ce60d0a1c3d0af575b785212f7f81.svg" alt="" class="w-4 h-4 object-contain group-hover:translate-x-1 transition-transform">
+        <span class="n-ico n-ico--arrow" aria-hidden="true"></span>
       </a>
     </div>
   </section>
 
-  <!-- ==================== COLLECTION / CATEGORIES (Matches Figma 70:35) ==================== -->
-  <section id="collection" class="panel relative z-20 bg-[#435a44] text-nymph-cream overflow-visible flex flex-col justify-start pt-20 sm:pt-24 lg:pt-24" style="min-height: 100vh; min-height: 100dvh;">
+  <!-- Spacer for Hero scrub animation before Collection slides over -->
+  <div id="hero-spacer" class="hidden lg:block w-full h-[220vh] pointer-events-none"></div>
+
+  <!-- ==================== COLLECTION / CATEGORIES (Matches Figma 70:35 on Desktop, 95:25 on Mobile) ==================== -->
+  <section id="collection" class="relative z-20 bg-[#435a44] text-nymph-cream overflow-visible flex flex-col justify-start pt-[48px] pb-[32px] lg:pb-0 lg:pt-[24px] min-h-0 lg:min-h-[100dvh]">
     
-    <!-- Top-Left Botanical Line Art Illustration (Figma 126:358) - Layered on very top -->
-    <div id="botanical-left" class="absolute h-[155px] lg:h-[170px] left-1/2 -translate-x-[560px] top-[-35px] lg:top-[-45px] w-auto pointer-events-none select-none z-[140] opacity-95 hidden sm:block">
-      <img src="./assets/2cc6c8a673e88ac964ca04c14b1ea3be9850afea.png" alt="" class="w-full h-full object-contain drop-shadow-md">
+    <!-- Top-Left Botanical Line Art Illustration (+20% Mobile Figma 120:377, 126:358 on Desktop) - Layered on very top -->
+    <div id="botanical-left" class="absolute w-[110px] h-[85px] left-[12px] top-[-18px] opacity-80 sm:left-1/2 sm:-translate-x-[420px] lg:-translate-x-[560px] sm:top-[-35px] lg:top-[-45px] sm:w-auto sm:h-[155px] lg:h-[170px] sm:opacity-95 pointer-events-none select-none z-[140] block">
+      <img src="./assets/2cc6c8a673e88ac964ca04c14b1ea3be9850afea.png" alt="" class="w-full h-full object-cover sm:object-contain drop-shadow-md">
     </div>
 
-    <!-- Top-Right Botanical Line Art Illustration (Figma 126:359) - Layered on very top -->
-    <div id="botanical-right" class="absolute flex h-[220px] lg:h-[240px] items-center justify-center left-1/2 translate-x-[260px] top-[-70px] lg:top-[-80px] w-auto pointer-events-none select-none z-[140] opacity-95 hidden sm:block">
-      <div class="rotate-[160.19deg] w-[189px] h-[232px]">
-        <img src="./assets/b660fd47becf99c4f51f8ecf5a75e9a7516f01ce.png" alt="" class="w-full h-full object-contain drop-shadow-md">
+    <!-- Top-Right Botanical Line Art Illustration (+20% Mobile Figma 120:378, 126:359 on Desktop) - Layered on very top -->
+    <div id="botanical-right" class="absolute flex items-center justify-center w-[96px] h-[106px] right-[20px] top-[-18px] opacity-80 sm:right-auto sm:left-1/2 sm:translate-x-[200px] lg:translate-x-[260px] sm:top-[-70px] lg:top-[-80px] sm:w-auto sm:h-[220px] lg:h-[240px] sm:opacity-95 pointer-events-none select-none z-[140]">
+      <div class="rotate-[160.19deg] w-[71px] h-[86px] sm:w-[189px] sm:h-[232px]">
+        <img src="./assets/b660fd47becf99c4f51f8ecf5a75e9a7516f01ce.png" alt="" class="w-full h-full object-cover sm:object-contain drop-shadow-md">
       </div>
     </div>
 
-    <!-- Section Header (Figma 70:36) -->
-    <div id="collection-header" class="relative z-10 max-w-[1280px] mx-auto flex flex-col items-center justify-center text-center mb-1.5 sm:mb-2 lg:mb-3 px-4 shrink-0">
-      <h2 class="split font-display font-bold text-2xl sm:text-3xl lg:text-[34px] tracking-[0.05em] uppercase text-[#ece9e3] leading-tight">
+    <!-- Section Header (Figma 95:26 on Mobile, 70:36 on Desktop) -->
+    <div id="collection-header" class="relative z-10 max-w-[1280px] mx-auto flex flex-col items-center justify-center text-center px-4 sm:px-6 mb-1.5 sm:mb-2 lg:mb-3 shrink-0">
+      <h2 class="split font-display font-bold text-[28px] sm:text-3xl lg:text-[34px] tracking-[0.05em] uppercase text-[#ece9e3] leading-tight">
         Collection
       </h2>
-      <p class="split font-script text-base sm:text-lg lg:text-xl text-[#ece9e3] tracking-wide mt-0.5 mb-1.5">
+      <p class="split font-script text-[18px] sm:text-lg lg:text-xl text-[#ece9e3] tracking-wide mt-0.5 mb-1.5">
         Explore Our Healing Mediums
       </p>
-      <div class="flex items-center justify-center gap-3 w-full max-w-xs mx-auto">
-        <div class="w-[120px] sm:w-[140px] h-px bg-[#787e5e] opacity-35"></div>
-        <div class="w-[18px] h-[18px] rounded-full bg-[#787e5e] flex items-center justify-center shrink-0">
+      <div class="flex items-center justify-center gap-3 w-full max-w-[350px] sm:max-w-xs mx-auto pt-2 pb-4 sm:py-0">
+        <div class="flex-1 sm:w-[140px] h-px bg-[#787e5e] opacity-35"></div>
+        <div class="size-[18px] rounded-[10px] sm:rounded-full bg-[#787e5e] flex items-center justify-center shrink-0">
           <span class="font-serif font-bold text-[#ece9e3] text-[10px] leading-none">✦</span>
         </div>
-        <div class="w-[120px] sm:w-[140px] h-px bg-[#787e5e] opacity-35"></div>
+        <div class="flex-1 sm:w-[140px] h-px bg-[#787e5e] opacity-35"></div>
       </div>
     </div>
 
@@ -344,7 +383,7 @@
     <div id="category-stage" class="relative w-full h-[370px] sm:h-[425px] lg:h-[500px] mt-[30px] overflow-hidden select-none cursor-nav-arrows touch-pan-y shrink-0">
 
       <!-- Outer Sacred Geometry Ring for Center Card (Fixed in Screen Center, Figma 72:793) -->
-      <div id="sacred-center-ring" class="absolute border border-[#d2c2a7] rounded-full left-1/2 -translate-x-1/2 pointer-events-none z-[110] flex items-center justify-end
+      <div id="sacred-center-ring" class="hidden lg:flex absolute border border-[#d2c2a7] rounded-full left-1/2 -translate-x-1/2 pointer-events-none z-[110] items-center justify-end
                   w-[185px] h-[293px] sm:w-[214px] sm:h-[338px] lg:w-[258px] lg:h-[424px]
                   top-[10px] sm:top-[12px] lg:top-[14px]">
         <!-- Tiny diamond sparkle on ring (Figma 72:759) -->
@@ -357,11 +396,11 @@
       </div>
 
       <!-- Floating Carousel Prev / Next Arrow Buttons -->
-      <button id="cat-carousel-prev" type="button" aria-label="上一項" class="absolute left-2 sm:left-6 top-[156px] sm:top-[181px] lg:top-[226px] -translate-y-1/2 z-[120] w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-nymph-cream/90 hover:bg-white text-nymph-forest shadow-lg border border-nymph-tan flex items-center justify-center transition-all active:scale-90">
-        <img src="./assets/be4b8693b1157f907f3b009a016c94d133455ad1.svg" alt="" class="w-3.5 h-3.5 sm:w-4 sm:h-4">
+      <button id="cat-carousel-prev" type="button" aria-label="上一項" class="n-round absolute left-2 sm:left-6 top-[156px] sm:top-[181px] lg:top-[226px] -translate-y-1/2 z-[120] w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-nymph-cream/90 hover:bg-white text-nymph-forest shadow-lg border border-nymph-tan flex items-center justify-center transition-all active:scale-90">
+        <span class="n-ico n-ico--chev n-ico--left" aria-hidden="true"></span>
       </button>
-      <button id="cat-carousel-next" type="button" aria-label="下一項" class="absolute right-2 sm:right-6 top-[156px] sm:top-[181px] lg:top-[226px] -translate-y-1/2 z-[120] w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-nymph-cream/90 hover:bg-white text-nymph-forest shadow-lg border border-nymph-tan flex items-center justify-center transition-all active:scale-90">
-        <img src="./assets/d284e90e40223e473271243d442d9272367b37f1.svg" alt="" class="w-3.5 h-3.5 sm:w-4 sm:h-4">
+      <button id="cat-carousel-next" type="button" aria-label="下一項" class="n-round absolute right-2 sm:right-6 top-[156px] sm:top-[181px] lg:top-[226px] -translate-y-1/2 z-[120] w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 rounded-full bg-nymph-cream/90 hover:bg-white text-nymph-forest shadow-lg border border-nymph-tan flex items-center justify-center transition-all active:scale-90">
+        <span class="n-ico n-ico--chev" aria-hidden="true"></span>
       </button>
 
       <!-- Carousel Track with 15 Cards (3 Cloned Sets of 5 Items) -->
@@ -639,18 +678,23 @@
       </div>
     </div>
 
-    <!-- Page Scroll Zone: remaining space below the cards; wheel here scrolls the page vertically (not captured by carousel) -->
-    <div class="collection-scroll-zone cursor-scroll-down relative w-full flex-1 min-h-[72px] bg-[#435a44] flex flex-col items-center justify-center py-4 z-20" aria-label="向下滾動區域">
+    <!-- Page Scroll Zone: remaining space below the cards on Desktop only -->
+    <div class="hidden lg:flex collection-scroll-zone cursor-scroll-down relative w-full flex-1 min-h-[72px] bg-[#435a44] flex-col items-center justify-center pt-0 pb-4 z-20" aria-label="向下滾動區域">
       <!-- Subtle Visual Scroll Prompt -->
       <div class="flex flex-col items-center justify-center gap-1.5 opacity-60 hover:opacity-90 transition-opacity select-none pointer-events-none">
         <span class="font-sans text-[10px] sm:text-[11px] tracking-[0.25em] uppercase text-[#ece9e3] font-medium">Scroll</span>
-        <svg class="w-3.5 h-3.5 text-[#ece9e3] animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 9l-7 7-7-7"></path>
-        </svg>
+        <span class="animate-bounce text-[#ece9e3]"><span class="n-ico n-ico--arrow n-ico--down block" aria-hidden="true"></span></span>
       </div>
     </div>
 
-    <!-- Subtle Leaf Watermarks (Figma 82:153 & 82:159) - Anchored to the bottom of the Collection section -->
+    <!-- Mobile Subtle Botanical Watermark (Figma 120:381) - Anchored to bottom -->
+    <div class="lg:hidden absolute flex h-[374px] items-center justify-center left-1/2 -translate-x-1/2 bottom-0 w-[303px] opacity-10 pointer-events-none select-none z-0">
+      <div class="-scale-y-100 flex-none rotate-180 w-full h-full">
+        <img src="./assets/3656dee5cb10347156c0ba6de2bd21bae20a16ce.png" alt="" class="w-full h-full object-cover">
+      </div>
+    </div>
+
+    <!-- Subtle Leaf Watermarks (Figma 82:153 & 82:159) - Anchored to the bottom of Desktop Collection section -->
     <div class="absolute h-[460px] left-[5%] bottom-0 w-[380px] lg:w-[420px] opacity-10 pointer-events-none select-none z-[130] hidden lg:block">
       <img src="./assets/3656dee5cb10347156c0ba6de2bd21bae20a16ce.png" alt="" class="w-full h-full object-cover">
     </div>
@@ -663,7 +707,7 @@
   </section>
 
   <!-- ==================== PROMO BANNER ==================== -->
-  <section class="panel relative min-h-[100dvh] flex items-center justify-between overflow-hidden">
+  <section class="m-promo panel relative min-h-[100dvh] flex items-center justify-between overflow-hidden">
     <!-- Background Image -->
     <div class="absolute inset-0">
       <img src="./assets/141a8d7e2135354960cae8fd0857ba584408eec5.png" alt="秋日靈感" class="w-full h-full object-cover object-center">
@@ -693,9 +737,9 @@
   </section>
 
   <!-- ==================== PANEL 4: 本月主打 + 熱銷商品 (stacked panel) ==================== -->
-  <div class="panel relative bg-nymph-cream">
+  <div class="relative bg-nymph-cream z-30">
   <!-- ==================== DIVIDER BAND ==================== -->
-  <div class="bg-nymph-forest py-6 sm:py-8 lg:py-10 border-b border-nymph-olive/30">
+  <div class="m-divider bg-nymph-forest py-6 sm:py-8 lg:py-10 border-b border-nymph-olive/30">
     <div class="max-w-[1440px] mx-auto px-6 sm:px-12 lg:px-20 flex items-center justify-center gap-4 sm:gap-6">
       <div class="flex-1 h-px bg-nymph-cream/35"></div>
       <p class="font-sans font-semibold text-nymph-cream/80 text-xs sm:text-base lg:text-lg tracking-[0.25em] uppercase whitespace-nowrap">
@@ -707,6 +751,9 @@
 
   <!-- ==================== FEATURED PRODUCTS 1: 本月主打 ==================== -->
   <section id="shop" class="relative py-16 lg:py-24 bg-nymph-cream overflow-hidden">
+    <!-- Mobile botanicals (Figma 95:4) -->
+    <div class="m-deco m-deco-1 md:hidden"><img src="./assets/06accd88b6845a07c73ac65881fce9e334c0e384.png" alt="" loading="lazy"></div>
+    <div class="m-deco-clip md:hidden"><div class="m-deco m-deco-2"><img src="./assets/a804330d3e3bc053716b97ce822e1225270b5f9b.png" alt="" loading="lazy"></div></div>
     <!-- Botanical Watermark Overlay Background -->
     <div class="absolute right-0 top-10 w-96 lg:w-[500px] pointer-events-none opacity-20 select-none">
       <img src="./assets/77a60641fd82cd68f11b404f3f56cc1a3cb89e16.png" alt="" class="w-full h-auto object-contain">
@@ -718,12 +765,12 @@
     <div class="relative max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
       
       <!-- Section Header with Curated Badge -->
-      <div class="mb-10 lg:mb-14">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-nymph-sage/60 relative">
+      <div class="m-head mb-10 lg:mb-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 relative">
           
           <div class="flex items-center gap-5 sm:gap-7">
             <!-- Stamp Badge -->
-            <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full border border-nymph-olive flex items-center justify-center p-1 bg-white/40 shadow-sm">
+            <div class="m-stamp w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full border border-nymph-olive flex items-center justify-center p-1 bg-white/40 shadow-sm">
               <div class="w-full h-full rounded-full border border-nymph-olive flex flex-col items-center justify-center text-center">
                 <span class="font-sans font-semibold text-[7px] text-nymph-olive uppercase tracking-widest">CURATED</span>
                 <span class="font-serif font-semibold text-xs sm:text-[13px] text-nymph-darkGreen leading-tight">No. 01</span>
@@ -733,7 +780,7 @@
 
             <!-- Title Texts -->
             <div>
-              <div class="flex items-center gap-2 mb-1">
+              <div class="m-kicker flex items-center gap-2 mb-1">
                 <span class="w-4 sm:w-6 h-px bg-nymph-olive"></span>
                 <span class="font-sans font-semibold text-[10px] text-nymph-olive uppercase tracking-widest">SELECTED PIECES</span>
                 <span class="w-4 sm:w-6 h-px bg-nymph-olive"></span>
@@ -751,14 +798,14 @@
           <div class="hidden md:flex items-center">
             <a href="shop.html" class="border border-nymph-olive text-nymph-olive hover:bg-nymph-olive hover:text-white px-5 py-2.5 rounded-[1px] font-sans font-semibold text-xs tracking-wider uppercase flex items-center gap-2 transition-all duration-300 group">
               <span>探索主打商品</span>
-              <img src="./assets/002432c0148428a0a73f87b5a9d8ec3cb750f540.svg" alt="" class="w-3.5 h-3.5 object-contain group-hover:translate-x-1 transition-transform">
+              <span class="n-ico n-ico--arrow" aria-hidden="true"></span>
             </a>
           </div>
 
         </div>
 
         <!-- Botanical Decorative Rule with center tilted diamond -->
-        <div class="flex items-center gap-3 mt-4">
+        <div class="m-rule flex items-center gap-3 mt-4">
           <div class="flex-1 h-px bg-nymph-sage/60"></div>
           <div class="w-2 h-2 rotate-45 bg-nymph-olive"></div>
           <div class="flex-1 h-px bg-nymph-sage/60"></div>
@@ -766,7 +813,7 @@
       </div>
 
       <!-- Products Grid (4 items) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+      <div class="m-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
         
         <!-- Product 1 -->
         <article data-aos="zoom-in" data-aos-delay="0" class="bg-nymph-cardBg border border-nymph-sage/70 rounded-[0.25rem] overflow-hidden flex flex-col group shadow-card hover:shadow-card-hover transition-all duration-300">
@@ -781,7 +828,7 @@
             <!-- Add to Cart Action -->
             <button type="button" onclick="addToCart('晨曦森林複方精油', 1280, './assets/292de2cfde3ec55f7fb538f7c7ecd65cb585b8d8.png')" class="absolute bottom-0 inset-x-0 bg-nymph-darkGreen/90 hover:bg-nymph-darkGreen text-nymph-cream py-3 px-4 flex items-center justify-between font-sans font-semibold text-[11px] tracking-wider uppercase transition-colors">
               <span>ADD TO CART 立即選購</span>
-              <img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4">
+              <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/card_cart.svg"><img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4"></picture>
             </button>
           </div>
           <div class="p-5 flex flex-col flex-1 justify-between bg-nymph-cardBg">
@@ -810,7 +857,7 @@
             <!-- Add to Cart Action -->
             <button type="button" onclick="addToCart('無花果與雪松香氛蠟燭', 980, './assets/7a7fd36f265d8cf2a3b2566480d5e66c206d4035.png')" class="absolute bottom-0 inset-x-0 bg-nymph-darkGreen/90 hover:bg-nymph-darkGreen text-nymph-cream py-3 px-4 flex items-center justify-between font-sans font-semibold text-[11px] tracking-wider uppercase transition-colors">
               <span>ADD TO CART 立即選購</span>
-              <img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4">
+              <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/card_cart.svg"><img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4"></picture>
             </button>
           </div>
           <div class="p-5 flex flex-col flex-1 justify-between bg-nymph-cardBg">
@@ -843,7 +890,7 @@
             <!-- Add to Cart Action -->
             <button type="button" onclick="addToCart('白水晶原石療癒盒', 1450, './assets/7fe2f86c753ef34311adfa51aa072f5555b76408.png')" class="absolute bottom-0 inset-x-0 bg-nymph-darkGreen/90 hover:bg-nymph-darkGreen text-nymph-cream py-3 px-4 flex items-center justify-between font-sans font-semibold text-[11px] tracking-wider uppercase transition-colors">
               <span>ADD TO CART 立即選購</span>
-              <img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4">
+              <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/card_cart.svg"><img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4"></picture>
             </button>
           </div>
           <div class="p-5 flex flex-col flex-1 justify-between bg-nymph-cardBg">
@@ -872,7 +919,7 @@
             <!-- Add to Cart Action -->
             <button type="button" onclick="addToCart('命定脈輪能量晶礦手鍊', 1880, './assets/40c37c109a17de7fd8b6bcd5aed84c90c458428e.png')" class="absolute bottom-0 inset-x-0 bg-nymph-darkGreen/90 hover:bg-nymph-darkGreen text-nymph-cream py-3 px-4 flex items-center justify-between font-sans font-semibold text-[11px] tracking-wider uppercase transition-colors">
               <span>ADD TO CART 立即選購</span>
-              <img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4">
+              <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/card_cart.svg"><img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4"></picture>
             </button>
           </div>
           <div class="p-5 flex flex-col flex-1 justify-between bg-nymph-cardBg">
@@ -895,11 +942,8 @@
       </div>
 
       <!-- Mobile Explore Button at Bottom -->
-      <div class="mt-8 text-center md:hidden">
-        <a href="shop.html" class="w-full border border-nymph-forest text-nymph-forest hover:bg-nymph-forest hover:text-white py-3.5 px-6 rounded-[2px] font-sans font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition-all">
-          <span>探索主打商品</span>
-          <img src="./assets/49f2693d571325028f4d372b1888a800f4bdfe98.svg" alt="" class="w-3.5 h-3.5">
-        </a>
+      <div class="m-more md:hidden">
+        <a href="shop.html"><span>探索主打商品</span><span class="n-ico n-ico--arrow" aria-hidden="true"></span></a>
       </div>
 
     </div>
@@ -907,6 +951,8 @@
 
   <!-- ==================== FEATURED PRODUCTS 2: 熱銷商品 ==================== -->
   <section id="featured" class="relative py-16 lg:py-24 bg-nymph-cream overflow-hidden border-t border-nymph-sage/40">
+    <!-- Mobile botanical (Figma 95:4) -->
+    <div class="m-deco m-deco-3 md:hidden"><img src="./assets/af92adf94efd210735a3a4038226a3f4b1c29f93.png" alt="" loading="lazy"></div>
     <!-- Decorative botanical foliage in background -->
     <div class="absolute left-0 top-1/4 w-80 pointer-events-none opacity-25 select-none -translate-x-12">
       <img src="./assets/af92adf94efd210735a3a4038226a3f4b1c29f93.png" alt="" class="w-full h-auto object-contain">
@@ -918,12 +964,12 @@
     <div class="relative max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-20">
       
       <!-- Section Header -->
-      <div class="mb-10 lg:mb-14">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-nymph-sage/60 relative">
+      <div class="m-head mb-10 lg:mb-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 relative">
           
           <div class="flex items-center gap-5 sm:gap-7">
             <!-- Stamp Badge -->
-            <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full border border-nymph-olive flex items-center justify-center p-1 bg-white/40 shadow-sm">
+            <div class="m-stamp w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full border border-nymph-olive flex items-center justify-center p-1 bg-white/40 shadow-sm">
               <div class="w-full h-full rounded-full border border-nymph-olive flex flex-col items-center justify-center text-center">
                 <span class="font-sans font-semibold text-[7px] text-nymph-olive uppercase tracking-widest">BEST</span>
                 <span class="font-serif font-semibold text-xs sm:text-[13px] text-nymph-darkGreen leading-tight">SELLER</span>
@@ -933,7 +979,7 @@
 
             <!-- Title Texts -->
             <div>
-              <div class="flex items-center gap-2 mb-1">
+              <div class="m-kicker flex items-center gap-2 mb-1">
                 <span class="w-4 sm:w-6 h-px bg-nymph-olive"></span>
                 <span class="font-sans font-semibold text-[10px] text-nymph-olive uppercase tracking-widest">SELECTED PIECES</span>
                 <span class="w-4 sm:w-6 h-px bg-nymph-olive"></span>
@@ -951,14 +997,14 @@
           <div class="hidden md:flex items-center">
             <a href="shop.html" class="border border-nymph-olive text-nymph-olive hover:bg-nymph-olive hover:text-white px-5 py-2.5 rounded-[1px] font-sans font-semibold text-xs tracking-wider uppercase flex items-center gap-2 transition-all duration-300 group">
               <span>探索熱銷商品</span>
-              <img src="./assets/35b5a5896ee4b19509602b28ca0cfd15d8fb23c4.svg" alt="" class="w-3.5 h-3.5 object-contain group-hover:translate-x-1 transition-transform">
+              <span class="n-ico n-ico--arrow" aria-hidden="true"></span>
             </a>
           </div>
 
         </div>
 
         <!-- Botanical Decorative Rule with center diamond -->
-        <div class="flex items-center gap-3 mt-4">
+        <div class="m-rule flex items-center gap-3 mt-4">
           <div class="flex-1 h-px bg-nymph-sage/60"></div>
           <div class="w-2 h-2 rotate-45 bg-nymph-olive"></div>
           <div class="flex-1 h-px bg-nymph-sage/60"></div>
@@ -966,7 +1012,7 @@
       </div>
 
       <!-- Products Grid (Row 1) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7 mb-8 lg:mb-12">
+      <div class="m-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7 mb-8 lg:mb-12">
         
         <!-- Hot Product 1 -->
         <article data-aos="zoom-in" data-aos-delay="0" class="bg-nymph-cardBg border border-nymph-sage/70 rounded-[0.25rem] overflow-hidden flex flex-col group shadow-card hover:shadow-card-hover transition-all duration-300">
@@ -977,7 +1023,7 @@
             <span class="absolute top-3 left-3 bg-nymph-darkGreen text-nymph-cream font-sans font-bold text-[9px] tracking-wider uppercase px-2.5 py-1 rounded-[1px]">NEW</span>
             <button type="button" onclick="addToCart('晨曦森林複方精油', 1280, './assets/292de2cfde3ec55f7fb538f7c7ecd65cb585b8d8.png')" class="absolute bottom-0 inset-x-0 bg-nymph-darkGreen/90 hover:bg-nymph-darkGreen text-nymph-cream py-3 px-4 flex items-center justify-between font-sans font-semibold text-[11px] tracking-wider uppercase transition-colors">
               <span>ADD TO CART 立即選購</span>
-              <img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4">
+              <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/card_cart.svg"><img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4"></picture>
             </button>
           </div>
           <div class="p-5 flex flex-col flex-1 justify-between bg-nymph-cardBg">
@@ -1005,7 +1051,7 @@
             </a>
             <button type="button" onclick="addToCart('無花果與雪松香氛蠟燭', 980, './assets/7a7fd36f265d8cf2a3b2566480d5e66c206d4035.png')" class="absolute bottom-0 inset-x-0 bg-nymph-darkGreen/90 hover:bg-nymph-darkGreen text-nymph-cream py-3 px-4 flex items-center justify-between font-sans font-semibold text-[11px] tracking-wider uppercase transition-colors">
               <span>ADD TO CART 立即選購</span>
-              <img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4">
+              <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/card_cart.svg"><img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4"></picture>
             </button>
           </div>
           <div class="p-5 flex flex-col flex-1 justify-between bg-nymph-cardBg">
@@ -1034,7 +1080,7 @@
             <span class="absolute top-3 left-3 bg-nymph-olive text-nymph-cream font-sans font-bold text-[9px] tracking-wider uppercase px-2.5 py-1 rounded-[1px]">POPULAR</span>
             <button type="button" onclick="addToCart('白水晶原石療癒盒', 1450, './assets/7fe2f86c753ef34311adfa51aa072f5555b76408.png')" class="absolute bottom-0 inset-x-0 bg-nymph-darkGreen/90 hover:bg-nymph-darkGreen text-nymph-cream py-3 px-4 flex items-center justify-between font-sans font-semibold text-[11px] tracking-wider uppercase transition-colors">
               <span>ADD TO CART 立即選購</span>
-              <img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4">
+              <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/card_cart.svg"><img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4"></picture>
             </button>
           </div>
           <div class="p-5 flex flex-col flex-1 justify-between bg-nymph-cardBg">
@@ -1062,7 +1108,7 @@
             </a>
             <button type="button" onclick="addToCart('命定脈輪能量晶礦手鍊', 1880, './assets/40c37c109a17de7fd8b6bcd5aed84c90c458428e.png')" class="absolute bottom-0 inset-x-0 bg-nymph-darkGreen/90 hover:bg-nymph-darkGreen text-nymph-cream py-3 px-4 flex items-center justify-between font-sans font-semibold text-[11px] tracking-wider uppercase transition-colors">
               <span>ADD TO CART 立即選購</span>
-              <img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4">
+              <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/card_cart.svg"><img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4"></picture>
             </button>
           </div>
           <div class="p-5 flex flex-col flex-1 justify-between bg-nymph-cardBg">
@@ -1096,7 +1142,7 @@
             <span class="absolute top-3 left-3 bg-nymph-darkGreen text-nymph-cream font-sans font-bold text-[9px] tracking-wider uppercase px-2.5 py-1 rounded-[1px]">NEW</span>
             <button type="button" onclick="addToCart('晨曦森林複方精油', 1280, './assets/292de2cfde3ec55f7fb538f7c7ecd65cb585b8d8.png')" class="absolute bottom-0 inset-x-0 bg-nymph-darkGreen/90 hover:bg-nymph-darkGreen text-nymph-cream py-3 px-4 flex items-center justify-between font-sans font-semibold text-[11px] tracking-wider uppercase transition-colors">
               <span>ADD TO CART 立即選購</span>
-              <img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4">
+              <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/card_cart.svg"><img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4"></picture>
             </button>
           </div>
           <div class="p-5 flex flex-col flex-1 justify-between bg-nymph-cardBg">
@@ -1124,7 +1170,7 @@
             </a>
             <button type="button" onclick="addToCart('無花果與雪松香氛蠟燭', 980, './assets/7a7fd36f265d8cf2a3b2566480d5e66c206d4035.png')" class="absolute bottom-0 inset-x-0 bg-nymph-darkGreen/90 hover:bg-nymph-darkGreen text-nymph-cream py-3 px-4 flex items-center justify-between font-sans font-semibold text-[11px] tracking-wider uppercase transition-colors">
               <span>ADD TO CART 立即選購</span>
-              <img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4">
+              <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/card_cart.svg"><img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4"></picture>
             </button>
           </div>
           <div class="p-5 flex flex-col flex-1 justify-between bg-nymph-cardBg">
@@ -1153,7 +1199,7 @@
             <span class="absolute top-3 left-3 bg-nymph-olive text-nymph-cream font-sans font-bold text-[9px] tracking-wider uppercase px-2.5 py-1 rounded-[1px]">POPULAR</span>
             <button type="button" onclick="addToCart('白水晶原石療癒盒', 1450, './assets/7fe2f86c753ef34311adfa51aa072f5555b76408.png')" class="absolute bottom-0 inset-x-0 bg-nymph-darkGreen/90 hover:bg-nymph-darkGreen text-nymph-cream py-3 px-4 flex items-center justify-between font-sans font-semibold text-[11px] tracking-wider uppercase transition-colors">
               <span>ADD TO CART 立即選購</span>
-              <img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4">
+              <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/card_cart.svg"><img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4"></picture>
             </button>
           </div>
           <div class="p-5 flex flex-col flex-1 justify-between bg-nymph-cardBg">
@@ -1181,7 +1227,7 @@
             </a>
             <button type="button" onclick="addToCart('命定脈輪能量晶礦手鍊', 1880, './assets/40c37c109a17de7fd8b6bcd5aed84c90c458428e.png')" class="absolute bottom-0 inset-x-0 bg-nymph-darkGreen/90 hover:bg-nymph-darkGreen text-nymph-cream py-3 px-4 flex items-center justify-between font-sans font-semibold text-[11px] tracking-wider uppercase transition-colors">
               <span>ADD TO CART 立即選購</span>
-              <img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4">
+              <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/card_cart.svg"><img src="./assets/08f6c80f6bf1adb4c6a794665b935d30eb01b521.svg" alt="" class="w-4 h-4"></picture>
             </button>
           </div>
           <div class="p-5 flex flex-col flex-1 justify-between bg-nymph-cardBg">
@@ -1203,11 +1249,16 @@
 
       </div>
 
+      <!-- Mobile Explore Button -->
+      <div class="m-more md:hidden">
+        <a href="shop.html"><span>探索熱銷商品</span><span class="n-ico n-ico--arrow" aria-hidden="true"></span></a>
+      </div>
+
       <!-- Center CTA Button: 探索全部商品 -->
-      <div class="flex items-center justify-center">
+      <div class="m-all-desktop flex items-center justify-center">
         <a href="shop.html" class="inline-flex items-center justify-center gap-3 bg-nymph-sage hover:bg-nymph-sage/90 text-nymph-darkOlive font-sans font-semibold text-sm sm:text-base tracking-wider uppercase px-8 sm:px-12 py-3.5 sm:py-4 rounded-[1px] shadow-sm hover:shadow-md transition-all duration-300 group">
           <span>探索全部商品</span>
-          <img src="./assets/49f2693d571325028f4d372b1888a800f4bdfe98.svg" alt="" class="w-4 h-4 object-contain group-hover:translate-x-1 transition-transform">
+          <span class="n-ico n-ico--arrow" aria-hidden="true"></span>
         </a>
       </div>
 
@@ -1228,7 +1279,7 @@
     <div class="relative z-10 max-w-3xl mx-auto px-6 text-center flex flex-col items-center">
       <!-- Leaf Icon -->
       <div class="w-8 h-8 sm:w-10 sm:h-10 mb-6 text-nymph-cream opacity-90 animate-bounce duration-1000">
-        <img src="./assets/d31e98292031e0395ce95d1c5af41fd5e1a3abd8.svg" alt="Leaf" class="w-full h-full object-contain">
+        <picture class="contents"><source media="(max-width: 767.98px)" srcset="./assets/mobile/leaf.svg"><img src="./assets/d31e98292031e0395ce95d1c5af41fd5e1a3abd8.svg" alt="Leaf" class="w-full h-full object-contain"></picture>
       </div>
 
       <!-- Quote -->
@@ -1243,8 +1294,55 @@
     </div>
   </section>
 
+  <!-- Mobile: 探索全部商品 (Figma 95:4) -->
+  <div class="m-all md:hidden">
+    <a href="shop.html"><span>探索全部商品</span><span class="n-ico n-ico--arrow" aria-hidden="true"></span></a>
+  </div>
+
   <!-- ==================== FOOTER ==================== -->
-  <footer id="about" class="bg-nymph-forest text-nymph-cream border-t border-nymph-olive/40 pt-16 lg:pt-20 pb-10">
+  <!-- ==================== MOBILE FOOTER (Figma 189:670) ==================== -->
+  <footer class="m-footer m-footer--full md:hidden">
+    <div>
+      <h2>訂閱南芙晨報</h2>
+      <p class="m-footer-lead">每月獲取一封關於月相、植物香氣、水晶能量及內在平靜的溫柔提醒。首購可享 9 折。</p>
+      <form onsubmit="event.preventDefault(); this.reset(); showToast('感謝訂閱！首購 9 折優惠券已發送至您的信箱');">
+        <input type="email" required aria-label="電子信箱" placeholder="輸入您的電子信箱 Email">
+        <button type="submit">訂閱</button>
+      </form>
+    </div>
+    <div class="m-footer-links">
+      <div>
+        <h3>購買須知</h3>
+        <ul>
+          <li><a href="contact.html#faq">付款與配送</a></li>
+          <li><a href="contact.html">退換貨政策</a></li>
+          <li><a href="contact.html#faq">常見問題 FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>顧客條款</h3>
+        <ul>
+          <li><a href="#">服務條款</a></li>
+          <li><a href="#">隱私權政策</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>追蹤南芙</h3>
+        <div class="m-footer-social">
+          <a href="#" aria-label="Instagram"><img src="./assets/mobile/foot_ig.svg" alt="" loading="lazy"></a>
+          <a href="#" aria-label="Facebook"><img src="./assets/mobile/foot_fb.svg" alt="" loading="lazy"></a>
+          <a href="#" aria-label="LINE"><img src="./assets/mobile/foot_line.svg" alt="" loading="lazy"></a>
+        </div>
+        <p class="m-footer-line">LINE 官方帳號: @nymph.tw 客服信箱: service@nymph.com</p>
+      </div>
+    </div>
+    <div class="m-footer-base">
+      <p>© 2026 南芙女神 nymph Atelier. All Rights Reserved.</p>
+      <em>Serenity in everyday rituals.</em>
+    </div>
+  </footer>
+
+  <footer id="about" class="hidden md:block bg-nymph-forest text-nymph-cream border-t border-nymph-olive/40 pt-16 lg:pt-20 pb-10">
     <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-20">
       
       <!-- Footer Main Columns -->
@@ -1345,7 +1443,7 @@
   <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-nymph-cream shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
     <div class="p-6 border-b border-nymph-sand/50 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <span class="font-serif text-xl font-bold text-nymph-darkGreen">您的日常聖境購物車</span>
+        <span class="font-serif text-xl font-bold text-nymph-darkGreen">您的購物車</span>
         <span class="cart-count-badge bg-nymph-forest text-nymph-cream text-xs px-2 py-0.5 rounded-full font-sans">2</span>
       </div>
       <button id="cart-drawer-close" class="p-1.5 text-nymph-darkGreen hover:bg-nymph-sand/30 rounded-full transition-colors">
@@ -1370,12 +1468,11 @@
         <span class="font-sans text-sm text-nymph-olive">小計 Subtotal</span>
         <span id="cart-drawer-subtotal" class="font-serif text-xl font-bold text-nymph-darkGreen">NT$ 0</span>
       </div>
-      <button type="button" onclick="showToast('正在導向安全結帳頁面...');" class="w-full bg-nymph-darkGreen hover:bg-nymph-forest text-nymph-cream py-3.5 rounded-[1px] font-sans font-semibold text-xs tracking-wider uppercase transition-colors">
-        前往結帳 CHECKOUT
-      </button>
+      <a href="cart.html" class="flex items-center justify-center w-full bg-nymph-darkGreen hover:bg-nymph-forest text-nymph-cream py-3.5 rounded-[1px] font-sans font-semibold text-xs tracking-wider uppercase transition-colors">
+          檢視購物車
+        </a>
     </div>
   </aside>
-
   <!-- ==================== SHARED & PAGE SCRIPTS ==================== -->
   <script src="./assets/app.js"></script>
   <script>
@@ -1554,31 +1651,60 @@
       // Mouse & Pointer Dragging (matching CodePen RwKwLWK drag-proxy experience)
       let isDragging = false;
       let startX = 0;
+      let startY = 0;
       let startOffset = 0;
       let hasDragged = false;
-      // Drag factor: dragging ~260px corresponds to 1 card (spacing 0.1)
-      const DRAG_FACTOR = 0.00038;
+      let isCaptured = false;
+      // Drag factor: responsive dragging scale (snappier on mobile)
+      const getDragFactor = () => window.innerWidth < 640 ? 0.0006 : 0.00038;
 
       stage.addEventListener('pointerdown', (e) => {
         if (e.button !== 0) return; // Only main mouse button or touch
         isDragging = true;
         hasDragged = false;
+        isCaptured = false;
         startX = e.clientX;
+        startY = e.clientY;
         startOffset = scrub.vars.offset;
         stopAutoPlay();
-        try {
-          stage.setPointerCapture(e.pointerId);
-        } catch (_) {}
+        if (e.pointerType !== 'touch') {
+          isCaptured = true;
+          try {
+            stage.setPointerCapture(e.pointerId);
+          } catch (_) {}
+        }
       });
 
       stage.addEventListener('pointermove', (e) => {
         if (!isDragging) return;
-        const dx = startX - e.clientX;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        // On touch screens: disambiguate vertical page scroll vs horizontal carousel swipe
+        if (!isCaptured && e.pointerType === 'touch') {
+          if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 7) {
+            // User is scrolling vertically: release drag state and let native page scroll proceed
+            isDragging = false;
+            startAutoPlay();
+            return;
+          }
+          if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 7) {
+            // User is swiping horizontally: capture pointer for carousel rotation
+            isCaptured = true;
+            try {
+              stage.setPointerCapture(e.pointerId);
+            } catch (_) {}
+          } else {
+            return;
+          }
+        }
+
         if (Math.abs(dx) > 4) {
           hasDragged = true;
           stage.classList.add('is-dragging');
         }
-        const currentOffset = startOffset + dx * DRAG_FACTOR;
+        const deltaX = startX - e.clientX;
+        const currentOffset = startOffset + deltaX * getDragFactor();
         playhead.offset = currentOffset;
         scrub.vars.offset = currentOffset;
         seamlessLoop.time(wrapTime(currentOffset));
@@ -1588,6 +1714,7 @@
       const onPointerEnd = (e) => {
         if (!isDragging) return;
         isDragging = false;
+        isCaptured = false;
         stage.classList.remove('is-dragging');
         try {
           if (stage.hasPointerCapture(e.pointerId)) {
@@ -1700,22 +1827,6 @@
         });
       }
 
-      // 4. Hero Content Entrance Animation
-      const heroContent = document.getElementById('hero-content');
-      if (heroContent) {
-        gsap.fromTo(heroContent.querySelectorAll(':scope > :not(.split)'), 
-          { y: 28, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            stagger: 0.15,
-            duration: 1,
-            ease: 'power3.out',
-            delay: 0.2
-          }
-        );
-      }
-
       // 5. ScrollTrigger Reveals for Collection Section
       if (typeof ScrollTrigger !== 'undefined') {
         const colHeader = document.getElementById('collection-header');
@@ -1800,56 +1911,224 @@
       if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
       gsap.registerPlugin(ScrollTrigger);
 
-      const panels = gsap.utils.toArray('.panel');
-      if (panels.length < 2) return;
+      const mm = gsap.matchMedia();
 
-      // Stacking order: later panels paint above earlier (pinned) ones; header (z-50) stays on top
-      panels.forEach((panel, i) => { panel.style.zIndex = String(i + 1); });
-      document.querySelectorAll('.panel-after, body > footer').forEach(el => {
-        el.style.position = el.style.position || 'relative';
-        el.style.zIndex = String(panels.length + 1);
+      // Mobile: Natural flow without pinned scroll-jacking blocks
+      mm.add("(max-width: 1023px)", () => {
+        const heroContentEl = document.getElementById('hero-content');
+        if (heroContentEl) {
+          heroContentEl.style.visibility = 'visible';
+        }
+        gsap.to('.hero-text', {
+          opacity: 1,
+          y: 0,
+          autoAlpha: 1,
+          stagger: 0.08,
+          duration: 0.8,
+          ease: 'power2.out',
+          delay: 0.15
+        });
       });
 
-      const isTall = panel => panel.offsetHeight > window.innerHeight + 1;
-
-      const pinTriggers = panels.map(panel => ScrollTrigger.create({
-        trigger: panel,
-        start: () => isTall(panel) ? 'bottom bottom' : 'top top',
-        pin: true,
-        pinSpacing: false,
-        invalidateOnRefresh: true
-      }));
-
-      // Snap points = top of each panel (and, for tall panels, the moment their bottom is reached)
-      function getSnapPoints() {
-        const pts = [];
-        pinTriggers.forEach((st, i) => {
-          const panel = panels[i];
-          const top = i === 0 ? 0 : st.start - Math.max(0, panel.offsetHeight - window.innerHeight);
-          pts.push(top);
-          if (i < pinTriggers.length - 1 && isTall(panel)) pts.push(st.start);
-        });
-        return pts;
-      }
-
-      ScrollTrigger.create({
-        start: 0,
-        end: () => {
-          const pts = getSnapPoints();
-          return pts[pts.length - 1]; // stop snapping once the last panel reaches the top
-        },
-        invalidateOnRefresh: true,
-        snap: {
-          snapTo: (progress, self) => {
-            const range = self.end - self.start;
-            if (range <= 0) return progress;
-            const values = getSnapPoints().map(p => gsap.utils.clamp(0, 1, (p - self.start) / range));
-            return ScrollTrigger.snapDirectional(values)(progress, self.direction);
-          },
-          duration: { min: 0.25, max: 0.7 },
-          delay: 0.08,
-          ease: 'power2.inOut'
+      // Desktop: Pinned stacked panels, hero scrub timeline, and snapping
+      mm.add("(min-width: 1024px)", () => {
+        let heroInitialTween = null;
+        const heroLogoImg = document.querySelector('#hero-logo-container img');
+        const heroContentEl = document.getElementById('hero-content');
+        if (heroContentEl) {
+          heroContentEl.style.visibility = 'hidden';
         }
+        if (heroLogoImg) {
+          heroInitialTween = gsap.to(heroLogoImg, {
+            scale: 1,
+            opacity: 1,
+            duration: 1.8,
+            ease: 'back.out(1.5)',
+            delay: 0.2
+          });
+        }
+
+        const panels = gsap.utils.toArray('.panel');
+        if (panels.length < 2) return;
+
+        // Stacking order: later panels paint above earlier (pinned) ones; header (z-50) stays on top
+        panels.forEach((panel, i) => { panel.style.zIndex = String(i + 1); });
+        document.querySelectorAll('.panel-after, body > footer').forEach(el => {
+          el.style.position = el.style.position || 'relative';
+          el.style.zIndex = String(panels.length + 1);
+        });
+
+        const isTall = panel => panel.offsetHeight > window.innerHeight + 1;
+
+        const pinTriggers = [];
+        panels.forEach((panel, i) => {
+          const isHero = i === 0;
+
+          const st = ScrollTrigger.create({
+            trigger: panel,
+            start: () => isTall(panel) && !isHero ? 'bottom bottom' : 'top top',
+            end: isHero ? 'bottom top' : undefined, // Hero pins until spacer scrolls past
+            endTrigger: isHero ? '#hero-spacer' : undefined,
+            pin: true,
+            pinSpacing: false,
+            invalidateOnRefresh: true
+          });
+          pinTriggers.push(st);
+
+          if (isHero) {
+            const logoContainer = document.getElementById('hero-logo-container');
+            const heroContent = document.getElementById('hero-content');
+
+            // Hero specific scrub timeline with zero-overlap phase separation & hard mutual exclusion
+            const tl = gsap.timeline({
+              scrollTrigger: {
+                trigger: '#hero-spacer',
+                start: "top bottom",
+                end: "bottom bottom",
+                scrub: 0.2, // Snappy scrub lerp to eliminate fast-scroll smearing
+                onUpdate: (self) => {
+                  const p = self.progress;
+
+                  // If scrolling starts while initial intro is still running, kill it so it cannot conflict
+                  if (heroInitialTween && p > 0.005) {
+                    heroInitialTween.kill();
+                    heroInitialTween = null;
+                  }
+
+                  // Hard mutual exclusion guard: logo and text can NEVER be simultaneously visible
+                  if (p >= 0.25) {
+                    if (logoContainer) {
+                      logoContainer.style.visibility = 'hidden';
+                      logoContainer.style.opacity = '0';
+                      logoContainer.style.pointerEvents = 'none';
+                    }
+                    if (heroContent) {
+                      heroContent.style.visibility = 'visible';
+                    }
+                  } else {
+                    if (logoContainer) {
+                      logoContainer.style.visibility = 'visible';
+                      logoContainer.style.opacity = '';
+                      logoContainer.style.pointerEvents = '';
+                    }
+                    if (heroContent) {
+                      heroContent.style.visibility = 'hidden';
+                    }
+                  }
+                }
+              }
+            });
+            
+            // Phase 1: Logo exits completely (0.0 -> 0.18)
+            tl.fromTo('#hero-logo-container img', 
+              { scale: 1, opacity: 1 },
+              { 
+                scale: 1.35, 
+                opacity: 0, 
+                duration: 0.18, 
+                ease: "power2.inOut",
+                immediateRender: false
+              }, 
+              0
+            )
+            .set('#hero-logo-container', { autoAlpha: 0 }, 0.18)
+            
+            // Dark background transition across hero scrub
+            .to('#hero-dark-overlay', { 
+              opacity: 0.85, 
+              duration: 0.52, 
+              ease: "none" 
+            }, 0)
+            
+            // Phase 2: Buffer dead zone (0.18 -> 0.25) logo is 100% gone, text not yet appearing
+            
+            // Phase 3: Text entrances (0.25 -> 0.52), leaving 0.52 -> 1.0 (~105vh) for reading before Collection
+            .fromTo('.hero-text', 
+              { opacity: 0, y: 28, autoAlpha: 0 },
+              { 
+                opacity: 1, 
+                y: 0, 
+                autoAlpha: 1, 
+                stagger: 0.05, 
+                duration: 0.27, 
+                ease: "power2.out" 
+              }, 
+              0.25
+            );
+          } else {
+            // 進場淡入效果 (Fade-in on scroll)
+            gsap.fromTo(panel, 
+              { opacity: 0 }, 
+              { 
+                opacity: 1,   
+                ease: "none",
+                scrollTrigger: {
+                  trigger: panel,
+                  start: "top bottom", 
+                  end: "top top",      
+                  scrub: true          
+                }
+              }
+            );
+          }
+        });
+
+        // Snap points = top of each panel, Collection section, and moments bottom is reached
+        function getSnapPoints() {
+          const pts = [];
+          const heroTrigger = pinTriggers[0];
+          const promoTrigger = pinTriggers[1];
+          const colEl = document.getElementById('collection');
+          const promoPanel = panels[1];
+          const spacer = document.getElementById('hero-spacer');
+
+          // 1. Hero top (Logo state)
+          pts.push(0);
+
+          // 2. Hero text fully displayed state (allows reading without rushing to Collection)
+          if (heroTrigger && spacer) {
+            pts.push(heroTrigger.start + spacer.offsetHeight * 0.65);
+          }
+
+          // 3. Collection top (exact point when Hero unpins and Collection arrives at top of screen)
+          const collectionTop = heroTrigger ? heroTrigger.end : (spacer ? spacer.offsetTop + spacer.offsetHeight : 0);
+          pts.push(collectionTop);
+
+          // If collection is taller than the viewport, add its bottom resting point
+          if (colEl && colEl.offsetHeight > window.innerHeight + 10) {
+            pts.push(collectionTop + (colEl.offsetHeight - window.innerHeight));
+          }
+
+          // 3. Promo banner top & bottom
+          if (promoTrigger) {
+            pts.push(promoTrigger.start);
+            if (promoPanel && isTall(promoPanel)) {
+              pts.push(promoTrigger.start + (promoPanel.offsetHeight - window.innerHeight));
+            }
+          }
+
+          return Array.from(new Set(pts)).sort((a, b) => a - b);
+        }
+
+        ScrollTrigger.create({
+          start: 0,
+          end: () => {
+            const pts = getSnapPoints();
+            return pts[pts.length - 1]; // stop snapping once the last panel reaches the top
+          },
+          invalidateOnRefresh: true,
+          snap: {
+            snapTo: (progress, self) => {
+              const range = self.end - self.start;
+              if (range <= 0) return progress;
+              const values = getSnapPoints().map(p => gsap.utils.clamp(0, 1, (p - self.start) / range));
+              return ScrollTrigger.snapDirectional(values)(progress, self.direction);
+            },
+            duration: { min: 0.15, max: 0.6 },
+            delay: 0.05,
+            ease: 'power2.inOut'
+          }
+        });
       });
 
       window.addEventListener('load', () => ScrollTrigger.refresh());
@@ -1994,3 +2273,12 @@
   </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+

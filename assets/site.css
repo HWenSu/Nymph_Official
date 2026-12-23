@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Nymph Atelier - Site layer
+   全站共用：箭頭圖示、桌機／平板排版、動態效果。
+   手機版（<768px）的設計稿樣式在 mobile.css。
+   ========================================================================== */
+
+/* ---------- 1. 箭頭圖示 ----------
+   一套圖形、四個方向，顏色跟隨文字（currentColor）。
+   長箭頭的弧形箭尖取自品牌葉片的曲線：
+   <span class="n-ico n-ico--arrow" aria-hidden="true"></span>
+   <span class="n-ico n-ico--chev n-ico--down" aria-hidden="true"></span> */
+:root {
+  --n-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12h18.6M14.2 5.2c.9 3.6 3.2 6 6.9 6.8-3.7.8-6 3.2-6.9 6.8'/%3E%3C/svg%3E");
+  --n-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke-width='1.8' d='M9 5.2l5.9 6.1a1 1 0 0 1 0 1.4L9 18.8'/%3E%3C/svg%3E");
+  --n-chev-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='11.2' stroke-width='1' stroke-opacity='.4'/%3E%3Cpath stroke-width='1.5' d='M10.4 7.9l3.6 3.6a.7.7 0 0 1 0 1l-3.6 3.6'/%3E%3C/svg%3E");
+  --n-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.n-ico {
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask: var(--n-shape) center / contain no-repeat;
+  mask: var(--n-shape) center / contain no-repeat;
+  /* rotate/translate 為獨立屬性，不會和 transform（GSAP、Tailwind）互相覆蓋 */
+  transition: translate 0.35s var(--n-ease), transform 0.35s var(--n-ease), background-color 0.3s ease;
+}
+.n-ico--arrow { --n-shape: var(--n-arrow); }
+.n-ico--chev { --n-shape: var(--n-chev); width: 16px; height: 16px; }
+/* 展開／收合用：帶細圓框 */
+.n-ico--ring { --n-shape: var(--n-chev-ring); width: 22px; height: 22px; }
+.n-ico--down { rotate: 90deg; }
+.n-ico--left { rotate: 180deg; }
+:is(a, button):hover > .n-ico--arrow { translate: 4px 0; }
+:is(a, button):hover > .n-ico--left { translate: -4px 0; }
+
+/* 圓形導覽鈕（首頁輪播） */
+.n-round { border: 1px solid rgba(120, 126, 94, 0.35); color: #435a44; transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease; }
+.n-round:hover { background-color: #435a44 !important; color: #ece9e3; box-shadow: 0 0 0 5px rgba(236, 233, 227, 0.18); }
+
+.m-drawer { scrollbar-width: none; }
+.m-drawer::-webkit-scrollbar { display: none; }
+.m-drawer-toggle .n-ico { opacity: 0.75; }
+.m-drawer-toggle[aria-expanded="true"] .n-ico { transform: rotate(90deg); }
+
+/* ---------- 2. 全站細節 ---------- */
+:is(h1, h2, h3, h4) { text-wrap: balance; }
+:is(a, button, [tabindex]):focus-visible { outline: 2px solid #787e5e; outline-offset: 3px; }
+.m-about .line { line-height: inherit; }
+
+/* ---------- 3. 平板與桌機排版 ---------- */
+@media (min-width: 768px) {
+  .m-site main.py-8 { padding-bottom: 80px; }
+
+  /* 商店：左側分類面板固定，內容過長時自行捲動 */
+  .m-shop .m-layout { grid-template-columns: 224px minmax(0, 1fr); gap: 32px; }
+  .m-shop .m-layout > * { grid-column: auto; }
+  .m-shop .m-sheet {
+    position: sticky;
+    top: 97px; /* 頁首 80px／黏住的排序列 81px 之下 */
+    align-self: start;
+    max-height: calc(100vh - 121px);
+    max-height: calc(100dvh - 121px);
+    overflow: hidden auto;
+    scrollbar-gutter: stable;
+    padding: 8px 14px 20px 20px;
+    border: 1px solid #e0dbcf;
+    border-radius: 8px;
+    background: #f8f6f1;
+  }
+  .m-shop .m-sheet::-webkit-scrollbar-track { background: transparent; margin-block: 8px; }
+  .m-shop .m-sheet::-webkit-scrollbar-thumb { background-color: #c2c4ac; }
+  .m-shop .shop-sidebar-btn:hover,
+  .m-shop .shop-sidebar-link:hover { border-radius: 4px; }
+  .m-shop .shop-sidebar-link { border-radius: 4px; }
+  .m-shop .shop-sidebar-link.is-selected { background-color: #e6e9de !important; }
+  .m-shop .shop-sidebar-btn .n-ico { color: #787e5e; }
+  .m-shop .m-price > div { padding-inline: 8px; }
+  .m-shop .m-price > div > div:last-child { margin-inline: -8px; }
+  /* 兩支滑桿重疊：只讓把手接收拖曳，否則最低價拖不動 */
+  .m-shop .m-price input[type="range"] { -webkit-appearance: none; appearance: none; left: -12px; right: -12px; top: -8px; width: calc(100% + 24px); height: 24px; background: none; pointer-events: none; }
+  .m-shop .m-price input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; cursor: grab; pointer-events: auto; }
+  .m-shop .m-price input::-moz-range-thumb { width: 24px; height: 24px; border: 0; cursor: grab; pointer-events: auto; }
+
+  /* 商品詳情 */
+  .m-detail .m-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+  .m-detail .m-layout > * { grid-column: auto; }
+  .m-detail .m-buy { top: 97px; padding: 24px; }
+  .m-detail .m-old img { aspect-ratio: 4 / 5; }
+
+  /* 小卡與按鈕 */
+  .m-cart main .flex-1.h-px { min-width: 12px; }
+}
+
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .m-detail .m-buy h1 { font-size: 28px; }
+  .m-detail .m-vol > div:last-child { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .m-detail .m-cta { flex-wrap: wrap; }
+  .m-detail .m-cta > div { flex: 1; justify-content: space-between; }
+  .m-detail .m-cta > button:nth-of-type(1) { order: 3; flex: 1 0 100%; white-space: nowrap; }
+}
+
+/* 平板：會員卡改橫向，內容不再被推到第二屏 */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .m-site main.py-8 { padding-inline: 40px; } /* 與頁首、頁尾對齊 */
+  .m-shop .m-pgrid { gap: 28px 20px; }
+  .m-shop .m-pgrid h4 { font-size: 17px; }
+  .m-member .m-side > div { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 16px; padding: 16px 20px; text-align: left; }
+  .m-member .m-side > div > :nth-child(1) { grid-row: 1 / 3; width: 56px; height: 56px; margin: 0; }
+  .m-member .m-side > div > :nth-child(2) { align-self: end; margin: 0; font-size: 18px; }
+  .m-member .m-side > div > :nth-child(3) { align-self: start; margin: 0; }
+  .m-member .m-side > div > :nth-child(4) { display: none; }
+  .m-member .m-side > div > :nth-child(5) { grid-area: 1 / 3 / 3 / 4; align-self: center; display: flex; gap: 4px; width: auto; }
+  .m-member .m-side > div > :nth-child(5) > a { margin: 0; white-space: nowrap; }
+  .m-home #collection { overflow-x: clip; }
+}
+
+/* 小筆電：縮小側邊留白，把寬度還給內容 */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  body [class*="lg:px-20"] { padding-inline: 48px; }
+  .m-shop .m-layout { grid-template-columns: 236px minmax(0, 1fr); gap: 36px; }
+  .m-shop .m-pgrid { gap: 32px 20px; }
+  .m-shop .m-pgrid h4 { font-size: 17px; }
+  .m-member .m-layout { grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
+  .m-member .m-layout > * { grid-column: auto; }
+  .m-contact .m-pane > .grid > * { grid-column: 1 / -1; }
+  .m-cart main .lg\:flex-row { gap: 40px; }
+  .m-cart main .lg\:w-\[400px\] { width: 340px; }
+  .m-cart main .flex-1.h-px { margin-inline: 14px; }
+  .m-cart main .whitespace-nowrap { font-size: 14px; }
+}
+
+@media (min-width: 1280px) {
+  .m-shop .m-layout { grid-template-columns: 272px minmax(0, 1fr); gap: 48px; }
+  .m-detail .m-layout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; }
+  .m-detail .m-buy { padding: 32px; }
+}
+
+/* ---------- 4. 動態效果 ----------
+   進場動畫由 app.js 的 initReveals() 觸發；這裡只放狀態與滑過效果。 */
+@media (prefers-reduced-motion: no-preference) {
+  /* 換頁淡入淡出（支援的瀏覽器才會生效），頁首保持不動 */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: 0.28s; }
+  .site-header { view-transition-name: site-header; }
+
+  @keyframes n-drop { from { opacity: 0; translate: 0 -8px; } }
+  .m-drawer-list:not([hidden]),
+  .m-drawer-sublist:not([hidden]),
+  .m-shop .sub-list:not(.hidden),
+  .nymph-dropdown-menu.is-open { animation: n-drop 0.35s var(--n-ease); }
+
+  @keyframes n-pop { 50% { scale: 1.12; } }
+  .n-pop { animation: n-pop 0.35s ease; }
+
+  @media (hover: hover) and (min-width: 768px) {
+    .m-site .m-pgrid > div > div:first-child { transition: translate 0.5s var(--n-ease), box-shadow 0.5s var(--n-ease); }
+    .m-site .m-pgrid > div:hover > div:first-child { translate: 0 -6px; box-shadow: 0 16px 28px -14px rgba(61, 74, 46, 0.45); }
+    .m-site .m-pgrid img { transition-duration: 0.9s; transition-timing-function: var(--n-ease); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
