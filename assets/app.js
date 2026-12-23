@@ -41,6 +41,27 @@ function saveCart(cart) {
   renderCartDrawer();
 }
 
+// 結帳頁所選的配送方式，付款頁沿用同一筆運費
+const SHIPPING_FEES = { home: 0, store: 60, studio: 0 };
+
+function getShippingMethod() {
+  let saved = null;
+  try { saved = sessionStorage.getItem('nymph_shipping'); } catch (e) { /* 無法讀取時用預設 */ }
+  return Object.hasOwn(SHIPPING_FEES, saved) ? saved : 'home';
+}
+
+function setShippingMethod(type) {
+  try { sessionStorage.setItem('nymph_shipping', type); } catch (e) { /* 無法儲存時略過 */ }
+}
+
+function getShippingFee() {
+  return SHIPPING_FEES[getShippingMethod()];
+}
+
+function formatShippingFee(fee) {
+  return fee === 0 ? '免費' : `NT$ ${fee.toLocaleString()}`;
+}
+
 function getCartCount() {
   const cart = getCart();
   return cart.reduce((sum, item) => sum + item.qty, 0);

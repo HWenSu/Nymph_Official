@@ -204,7 +204,7 @@
             
             <div class="flex flex-col gap-[14px]" id="shipping-options-container">
               <!-- Option 1: 宅配到府 (Default Selected) -->
-              <div class="shipping-option selected bg-[#e8eee5] border-2 border-[#787e5e] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" onclick="selectShippingOption('home', 0, this)">
+              <div class="shipping-option selected bg-[#e8eee5] border-2 border-[#787e5e] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" data-shipping="home" onclick="selectShippingOption('home')">
                 <input type="radio" name="shipping_method" value="0" checked class="sr-only">
                 <div class="flex items-center gap-[12px] min-w-0">
                   <div class="radio-indicator size-[18px] shrink-0">
@@ -222,7 +222,7 @@
               </div>
 
               <!-- Option 2: 7-ELEVEN 超商取貨 -->
-              <div class="shipping-option bg-white border border-[#d9d4c8] hover:border-[#787e5e] hover:bg-[#f7f9f6] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" onclick="selectShippingOption('store', 60, this)">
+              <div class="shipping-option bg-white border border-[#d9d4c8] hover:border-[#787e5e] hover:bg-[#f7f9f6] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" data-shipping="store" onclick="selectShippingOption('store')">
                 <input type="radio" name="shipping_method" value="60" class="sr-only">
                 <div class="flex items-center gap-[12px] min-w-0">
                   <div class="radio-indicator size-[18px] shrink-0">
@@ -240,7 +240,7 @@
               </div>
 
               <!-- Option 3: 工作室自取 -->
-              <div class="shipping-option bg-white border border-[#d9d4c8] hover:border-[#787e5e] hover:bg-[#f7f9f6] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" onclick="selectShippingOption('studio', 0, this)">
+              <div class="shipping-option bg-white border border-[#d9d4c8] hover:border-[#787e5e] hover:bg-[#f7f9f6] p-[14px] rounded-[8px] flex items-center justify-between cursor-pointer transition-all" data-shipping="studio" onclick="selectShippingOption('studio')">
                 <input type="radio" name="shipping_method" value="0" class="sr-only">
                 <div class="flex items-center gap-[12px] min-w-0">
                   <div class="radio-indicator size-[18px] shrink-0">
@@ -652,15 +652,15 @@
 
   
   <script>
-    let currentShippingFee = 0;
 
-    document.addEventListener('DOMContentLoaded', renderCheckoutSidebar);
 
-    function selectShippingOption(type, fee, targetEl) {
-      currentShippingFee = fee;
+    document.addEventListener('DOMContentLoaded', () => selectShippingOption(getShippingMethod()));
+
+    function selectShippingOption(type) {
+      setShippingMethod(type);
       const options = document.querySelectorAll('#shipping-options-container .shipping-option');
       options.forEach(opt => {
-        const isSelected = (opt === targetEl);
+        const isSelected = (opt.dataset.shipping === type);
         const radio = opt.querySelector('input[type="radio"]');
         const icon = opt.querySelector('.selection-icon');
         
@@ -692,12 +692,12 @@
       const cart = window.getCart();
       const count = cart.reduce((sum, item) => sum + item.qty, 0);
       const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-      const shipping = currentShippingFee;
+      const shipping = getShippingFee();
       const total = subtotal + shipping;
       
       if (countEl) countEl.textContent = `${count} 件`;
       if (subtotalEl) subtotalEl.textContent = `NT$ ${subtotal.toLocaleString()}`;
-      if (shippingEl) shippingEl.textContent = shipping === 0 ? "免費" : `NT$ ${shipping.toLocaleString()}`;
+      if (shippingEl) shippingEl.textContent = formatShippingFee(shipping);
       if (totalEl) totalEl.textContent = `NT$ ${total.toLocaleString()}`;
       
       if (cart.length === 0) {

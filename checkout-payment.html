@@ -278,7 +278,7 @@
                 <span>小計</span><span id="checkout-subtotal">NT$ 0</span>
               </div>
               <div class="flex justify-between">
-                <span>運費</span><span>NT$ 100</span>
+                <span>運費</span><span id="checkout-shipping">免費</span>
               </div>
             </div>
             <div class="border-t border-nymph-sage/60 pt-4 mb-6">
@@ -590,6 +590,7 @@
       const container = document.getElementById('checkout-items');
       const countEl = document.getElementById('checkout-count');
       const subtotalEl = document.getElementById('checkout-subtotal');
+      const shippingEl = document.getElementById('checkout-shipping');
       const totalEl = document.getElementById('checkout-total');
       
       if (!container || typeof window.getCart === 'undefined') return;
@@ -597,11 +598,12 @@
       const cart = window.getCart();
       const count = cart.reduce((sum, item) => sum + item.qty, 0);
       const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-      const shipping = 100;
+      const shipping = getShippingFee();
       const total = subtotal + shipping;
       
       if (countEl) countEl.textContent = `${count} 件`;
       if (subtotalEl) subtotalEl.textContent = `NT$ ${subtotal.toLocaleString()}`;
+      if (shippingEl) shippingEl.textContent = formatShippingFee(shipping);
       if (totalEl) totalEl.textContent = `NT$ ${total.toLocaleString()}`;
       
       if (cart.length === 0) {
