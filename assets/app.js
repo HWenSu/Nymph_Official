@@ -264,6 +264,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Drawer sub-menus (所有商品 and its categories)
+  document.querySelectorAll('.m-drawer-toggle').forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.nextElementSibling.hidden = !open;
+    });
+  });
+
   // Cart drawer triggers
   document.querySelectorAll('.cart-trigger-btn').forEach(btn => {
     btn.addEventListener('click', openCartDrawer);
@@ -273,6 +282,9 @@ document.addEventListener('DOMContentLoaded', () => {
   closeCartBtn?.addEventListener('click', closeCartDrawer);
   document.getElementById('cart-backdrop')?.addEventListener('click', closeCartDrawer);
 
+  // Scroll-in entrances
+  initReveals();
+
   // Initialize Position-Aware Buttons on all pages
   initPositionAwareButtons();
 
@@ -280,6 +292,39 @@ document.addEventListener('DOMContentLoaded', () => {
   initDirectionalHeader();
   setTimeout(initDirectionalHeader, 100);
 });
+
+// ==================== SCROLL-IN ENTRANCES ====================
+// Only for blocks without their own GSAP timeline (home, about and the shop grid already have one).
+// Uses the Web Animations API so no transform is left behind on sticky/fixed layouts, and content
+// is only hidden while it is still below the fold.
+const REVEAL_TARGETS = [
+  '.m-detail .m-old > *', '.m-detail .m-gallery', '.m-detail .m-buy > :not(.m-buybar)', '.m-detail .m-related .grid > *',
+  '.m-member .m-title', '.m-member .m-side', '.m-member .m-layout > :not(.m-side) > *',
+  '.m-cart main h1', '.m-cart main .lg\\:flex-row > div > *',
+  '.m-site > footer > div > div'
+].join(',');
+
+function initReveals() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(entries => {
+    entries.filter(entry => entry.isIntersecting).forEach((entry, i) => {
+      const el = entry.target;
+      observer.unobserve(el);
+      el.style.opacity = '';
+      el.animate(
+        [{ opacity: 0, translate: '0 22px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 750, delay: Math.min(i, 6) * 70, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
+      );
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+
+  document.querySelectorAll(REVEAL_TARGETS).forEach(el => {
+    if (!el.offsetParent) return;
+    if (el.getBoundingClientRect().top > window.innerHeight) el.style.opacity = '0';
+    observer.observe(el);
+  });
+}
 
 // ==================== DIRECTIONALLY AWARE HEADER (ScrollTrigger) ====================
 // Matches GreenSock demo: https://codepen.io/GreenSock/pen/qBawMGb
@@ -549,7 +594,7 @@ function createNymphDropdown(select) {
 
   const arrowSpan = document.createElement('span');
   arrowSpan.className = 'nymph-dropdown-arrow';
-  arrowSpan.innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="#44422B" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+  arrowSpan.innerHTML = '<span class="n-ico n-ico--chev n-ico--down" aria-hidden="true"></span>';
 
   trigger.appendChild(textSpan);
   trigger.appendChild(arrowSpan);
@@ -709,6 +754,8 @@ function updateNymphDropdown(select) {
   });
 }
 
+// Public API used by page-level inline handlers (window.nymphApp.addToCart / showToast)
+window.nymphApp = { addToCart, showToast };
 window.initNymphDropdowns = initNymphDropdowns;
 window.updateNymphDropdown = updateNymphDropdown;
 

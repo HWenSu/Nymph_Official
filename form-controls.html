@@ -12,6 +12,7 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="./assets/header.css">
+  <link rel="stylesheet" href="./assets/site.css">
 
   <script>
     tailwind.config = {
@@ -129,7 +130,6 @@
                 <label for="dd-default" class="font-semibold text-[#44422b] text-[14px] leading-normal">問題類型</label>
                 <select id="dd-default" class="nymph-select">
                   <option value="" selected>請選擇問題類型</option>
-                  <option value="course">課程播放與觀看問題</option>
                   <option value="order">訂單與配送問題</option>
                   <option value="crystal">水晶保養與消磁</option>
                   <option value="other">其他問題</option>
@@ -145,22 +145,19 @@
                 
                 <!-- Open trigger presentation matching Figma -->
                 <div class="bg-white border-[#435a44] border-[1.5px] rounded-[4px] h-[48px] px-[14px] flex items-center justify-between shadow-xs">
-                  <span class="text-[#44422b] text-[14px] leading-[22px]">課程播放與觀看問題</span>
+                  <span class="text-[#44422b] text-[14px] leading-[22px]">訂單與配送問題</span>
                   <span class="size-[16px] flex items-center justify-center rotate-180">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="#44422B" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <span class="n-ico n-ico--chev n-ico--down" aria-hidden="true"></span>
                   </span>
                 </div>
 
                 <!-- Open options menu matching Figma -->
                 <div class="bg-white border border-[#c2c4ac] rounded-[4px] p-[4px] shadow-[0px_4px_12px_0px_rgba(68,66,43,0.07)] flex flex-col w-full z-10">
                   <div class="bg-[#f0f2eb] h-[40px] px-[10px] rounded-[2px] flex items-center justify-between text-[#435a44] font-medium text-[14px]">
-                    <span>課程播放與觀看問題</span>
+                    <span>訂單與配送問題</span>
                     <span class="flex items-center justify-center">
                       <svg width="13.5" height="11" viewBox="0 0 13.5 10.9" fill="none"><path d="M0.75 4.9L4.95 9.75L12.75 0.75" stroke="#435A44" stroke-width="1.5" stroke-linecap="round"/></svg>
                     </span>
-                  </div>
-                  <div class="h-[40px] px-[10px] rounded-[2px] flex items-center text-[#44422b] text-[14px] hover:bg-[#f0f2eb] cursor-pointer transition-colors">
-                    <span>訂單與配送問題</span>
                   </div>
                   <div class="h-[40px] px-[10px] rounded-[2px] flex items-center text-[#44422b] text-[14px] hover:bg-[#f0f2eb] cursor-pointer transition-colors">
                     <span>水晶保養與消磁</span>
@@ -183,8 +180,7 @@
               <div class="flex flex-col gap-2 w-full">
                 <label for="dd-selected" class="font-semibold text-[#44422b] text-[14px] leading-normal">問題類型</label>
                 <select id="dd-selected" class="nymph-select">
-                  <option value="course" selected>課程播放與觀看問題</option>
-                  <option value="order">訂單與配送問題</option>
+                  <option value="order" selected>訂單與配送問題</option>
                   <option value="crystal">水晶保養與消磁</option>
                   <option value="other">其他問題</option>
                 </select>
@@ -198,7 +194,7 @@
                 <label for="dd-disabled" class="font-semibold text-[#44422b] text-[14px] leading-normal">問題類型</label>
                 <select id="dd-disabled" disabled class="nymph-select">
                   <option value="" selected>請選擇問題類型</option>
-                  <option value="course">課程播放與觀看問題</option>
+                  <option value="order">訂單與配送問題</option>
                 </select>
               </div>
             </div>
