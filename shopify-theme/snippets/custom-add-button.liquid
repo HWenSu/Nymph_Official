@@ -1,0 +1,46 @@
+{%- doc -%}
+  商品卡上的購買按鈕：單一規格直接加入購物車（Dawn 的 product-form，不換頁），
+  多規格或售完時前往商品頁。留空商品時只顯示樣子。
+
+  @param {product} [product] - 商品
+  @param {string} section_id - 所在區塊 id
+  @param {string} label - 按鈕文字
+  @param {string} class - 按鈕樣式名稱
+{%- enddoc -%}
+{%- if product == blank -%}
+  <span class="{{ class }}" aria-hidden="true">
+    <span>{{ label | escape }}</span>
+    <span class="n-cart-ico"></span>
+  </span>
+{%- elsif product.available and product.has_only_default_variant -%}
+  {%- assign form_id = 'nymph-add-' | append: section_id | append: '-' | append: product.id -%}
+  <product-form data-section-id="{{ section_id }}">
+    {%- form 'product', product, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+      <input
+        type="hidden"
+        name="id"
+        class="product-variant-id"
+        value="{{ product.selected_or_first_available_variant.id }}"
+        disabled
+      >
+      <button
+        type="submit"
+        name="add"
+        class="{{ class }}"
+        aria-label="{{ label | escape }}：{{ product.title | escape }}"
+      >
+        <span>{{ label | escape }}</span>
+        <span class="n-cart-ico" aria-hidden="true"></span>
+        <span class="loading__spinner hidden" aria-hidden="true"></span>
+      </button>
+    {%- endform -%}
+    <div class="product-form__error-message-wrapper n-card__error" role="alert" hidden>
+      <span class="product-form__error-message"></span>
+    </div>
+  </product-form>
+{%- else -%}
+  <a class="{{ class }}" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    <span>{% if product.available %}選擇規格{% else %}查看商品{% endif %}</span>
+    <span class="n-ico n-ico--arrow" aria-hidden="true"></span>
+  </a>
+{%- endif -%}

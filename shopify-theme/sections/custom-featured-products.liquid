@@ -1,0 +1,144 @@
+{%- liquid
+  assign collection = section.settings.collection
+  assign limit = section.settings.products_to_show
+  assign mobile_limit = section.settings.mobile_limit
+  assign link = section.settings.button_link | default: collection.url | default: routes.all_products_collection_url
+  assign source = collection
+  if collection.products_count == 0 or collection == blank
+    comment
+      沒選系列時顯示全部商品；店裡完全沒有商品才顯示範例
+    endcomment
+    assign source = collections.all
+  endif
+-%}
+{%- if section.settings.divider != blank -%}
+  <div class="nymph n-divider">
+    <p>{{ section.settings.divider | escape }}</p>
+  </div>
+{%- endif -%}
+<div class="nymph n-products{% if section.settings.divider == blank %} n-products--ruled{% endif %}">
+  {%- case section.settings.decoration -%}
+    {%- when 'a' -%}
+      <div class="n-deco n-deco--a1" aria-hidden="true"><img src="{{ 'nymph-home-deco-a.webp' | asset_url }}" alt="" width="750" height="1321" loading="lazy"></div>
+      <div class="n-deco n-deco--a2" aria-hidden="true"><img src="{{ 'nymph-home-deco-b.webp' | asset_url }}" alt="" width="419" height="648" loading="lazy"></div>
+      <div class="n-deco n-deco--a3" aria-hidden="true"><img src="{{ 'nymph-home-deco-c.webp' | asset_url }}" alt="" width="220" height="446" loading="lazy"></div>
+    {%- when 'b' -%}
+      <div class="n-deco n-deco--b1" aria-hidden="true"><img src="{{ 'nymph-home-deco-d.webp' | asset_url }}" alt="" width="480" height="732" loading="lazy"></div>
+      <div class="n-deco n-deco--b2" aria-hidden="true"><img src="{{ 'nymph-home-deco-e.webp' | asset_url }}" alt="" width="480" height="614" loading="lazy"></div>
+  {%- endcase -%}
+
+  <div class="n-products__inner">
+    <div class="n-products__head">
+      <div class="n-products__row">
+        <div class="n-products__intro">
+          {%- if section.settings.stamp_2 != blank -%}
+            <div class="n-stamp" aria-hidden="true">
+              <div>
+                <span>{{ section.settings.stamp_1 | escape }}</span>
+                <b>{{ section.settings.stamp_2 | escape }}</b>
+                <span>{{ section.settings.stamp_3 | escape }}</span>
+              </div>
+            </div>
+          {%- endif -%}
+          <div>
+            {%- if section.settings.kicker != blank -%}
+              <p class="n-products__kicker">{{ section.settings.kicker | escape }}</p>
+            {%- endif -%}
+            <h2>{{ section.settings.heading | escape }}</h2>
+            {%- if section.settings.subheading != blank -%}
+              <p class="n-products__sub">{{ section.settings.subheading | escape }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+        {%- if section.settings.button_label != blank -%}
+          <a class="n-products__link n-ripple" href="{{ link }}">
+            <span>{{ section.settings.button_label | escape }}</span>
+            <span class="n-ico n-ico--arrow" aria-hidden="true"></span>
+          </a>
+        {%- endif -%}
+      </div>
+      <div class="n-products__rule" aria-hidden="true"><span></span></div>
+    </div>
+
+    <nymph-product-grid class="n-products__grid" style="--n-mobile-limit: {{ mobile_limit }}">
+      {%- if source.products_count > 0 -%}
+        {%- for product in source.products limit: limit -%}
+          <div class="n-products__item{% if forloop.index > mobile_limit %} is-desktop{% endif %}">
+            {%- render 'custom-product-card',
+              product: product,
+              section_id: section.id,
+              button_label: section.settings.add_label
+            -%}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          {%- assign sample_index = forloop.index0 | modulo: 4 | plus: 1 -%}
+          <div class="n-products__item{% if forloop.index > mobile_limit %} is-desktop{% endif %}">
+            {%- render 'custom-product-card',
+              product: blank,
+              section_id: section.id,
+              button_label: section.settings.add_label,
+              sample_index: sample_index
+            -%}
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </nymph-product-grid>
+
+    {%- if section.settings.button_label != blank -%}
+      <a class="n-products__more n-ripple" href="{{ link }}">
+        <span>{{ section.settings.button_label | escape }}</span>
+        <span class="n-ico n-ico--arrow" aria-hidden="true"></span>
+      </a>
+    {%- endif -%}
+    {%- if section.settings.all_label != blank -%}
+      <a
+        class="n-products__all n-ripple"
+        href="{{ section.settings.all_link | default: routes.all_products_collection_url }}"
+      >
+        <span>{{ section.settings.all_label | escape }}</span>
+        <span class="n-ico n-ico--arrow" aria-hidden="true"></span>
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "南芙 商品區塊",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "header", "content": "商品" },
+    { "type": "collection", "id": "collection", "label": "商品系列", "info": "未選擇時會顯示全部商品；店裡還沒有商品時才顯示範例" },
+    { "type": "range", "id": "products_to_show", "label": "桌機顯示數量", "min": 4, "max": 12, "step": 4, "default": 4 },
+    { "type": "range", "id": "mobile_limit", "label": "手機顯示數量", "min": 1, "max": 12, "step": 1, "default": 4 },
+    { "type": "text", "id": "add_label", "label": "加入購物車按鈕文字", "default": "ADD TO CART 立即選購" },
+    { "type": "header", "content": "標題" },
+    { "type": "text", "id": "divider", "label": "上方分隔帶文字", "info": "留空則不顯示", "default": "✦ SELECTED PIECES ✦" },
+    { "type": "text", "id": "kicker", "label": "小標（桌機）", "default": "SELECTED PIECES" },
+    { "type": "text", "id": "heading", "label": "標題", "default": "本月主打香氛與儀式礦石" },
+    { "type": "text", "id": "subheading", "label": "副標", "default": "Monthly featured fragrances & ritual minerals" },
+    { "type": "text", "id": "stamp_1", "label": "圓章第一行", "default": "CURATED" },
+    { "type": "text", "id": "stamp_2", "label": "圓章第二行", "info": "留空則不顯示圓章", "default": "No. 01" },
+    { "type": "text", "id": "stamp_3", "label": "圓章第三行", "default": "BOTANICAL" },
+    { "type": "header", "content": "按鈕" },
+    { "type": "text", "id": "button_label", "label": "標題旁按鈕文字", "default": "探索主打商品" },
+    { "type": "url", "id": "button_link", "label": "標題旁按鈕連結", "info": "留空則連到上面選的商品系列" },
+    { "type": "text", "id": "all_label", "label": "底部按鈕文字（桌機）", "info": "留空則不顯示" },
+    { "type": "url", "id": "all_link", "label": "底部按鈕連結" },
+    { "type": "header", "content": "外觀" },
+    {
+      "type": "select", "id": "decoration", "label": "植物裝飾", "default": "a",
+      "options": [
+        { "value": "a", "label": "樣式一" },
+        { "value": "b", "label": "樣式二" },
+        { "value": "none", "label": "不顯示" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "南芙 商品區塊" }]
+}
+{% endschema %}

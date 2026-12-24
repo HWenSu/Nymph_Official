@@ -1,0 +1,13 @@
+{
+  "name": "nymph-shopify-build",
+  "private": true,
+  "description": "產生 shopify-theme/assets/custom.css，不會上傳到商店",
+  "scripts": {
+    "build": "tailwindcss -i src/custom.css -o ../shopify-theme/assets/custom.css",
+    "watch": "tailwindcss -i src/custom.css -o ../shopify-theme/assets/custom.css --watch"
+  },
+  "devDependencies": {
+    "gsap": "^3.12.5",
+    "tailwindcss": "3.4.19"
+  }
+}

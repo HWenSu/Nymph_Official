@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "main": {
+      "type": "custom-product",
+      "blocks": {
+        "trust_1": {
+          "type": "trust",
+          "settings": {
+            "icon": "shield",
+            "text": "100% 植萃與礦物成分"
+          }
+        },
+        "trust_2": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "text": "黑貓低溫配送 / 超商取貨"
+          }
+        },
+        "trust_3": {
+          "type": "trust",
+          "settings": {
+            "icon": "return",
+            "text": "7天鑑賞期與安心售後"
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3"
+      ],
+      "settings": {
+        "shipping_note": "滿 NT$2,000 免運費",
+        "add_label": "加入購物車",
+        "show_wishlist": true,
+        "show_dynamic_checkout": false
+      }
+    },
+    "disclosures": {
+      "type": "disclosures",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "related-products": {
+      "type": "custom-related-products",
+      "settings": {
+        "kicker": "CHOSEN FOR YOUR RITUALS",
+        "heading": "為您推薦 經典日常儀式",
+        "limit": 4,
+        "add_label": "加入購物車",
+        "link_label": "瀏覽所有系列"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "disclosures",
+    "related-products"
+  ]
+}

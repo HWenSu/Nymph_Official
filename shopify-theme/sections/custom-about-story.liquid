@@ -1,0 +1,44 @@
+<div class="nymph n-astory">
+  <img class="n-astory__leaf" src="{{ 'nymph-about-leaf.webp' | asset_url }}" alt="" width="487" height="987" loading="lazy">
+  <img class="n-astory__leaf" src="{{ 'nymph-about-leaf.webp' | asset_url }}" alt="" width="487" height="987" loading="lazy">
+  <div class="n-astory__inner">
+    {%- for block in section.blocks -%}
+      {%- assign sample = forloop.index0 | modulo: 2 | plus: 1 -%}
+      {%- assign sample_file = 'nymph-about-story-' | append: sample | append: '.webp' -%}
+      <div class="n-astory__row" {{ block.shopify_attributes }}>
+        <div class="n-astory__text">
+          <h2 data-nymph-reveal>{{ block.settings.heading | escape }}</h2>
+          <div data-nymph-reveal>{{ block.settings.text }}</div>
+        </div>
+        <div class="n-astory__media" data-nymph-reveal>
+          {%- render 'custom-image',
+            image: block.settings.image,
+            fallback: sample_file,
+            alt: block.settings.heading,
+            sizes: '(min-width: 1024px) 520px, 100vw'
+          -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "南芙 品牌故事",
+  "tag": "section",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "story",
+      "name": "故事段落",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "標題", "default": "南芙女神的誕生" },
+        { "type": "richtext", "id": "text", "label": "內文", "default": "<p>寫下品牌的故事。</p>" },
+        { "type": "image_picker", "id": "image", "label": "圖片", "info": "建議 1040 × 800 以上。圖片會左右交錯排列" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "南芙 品牌故事", "blocks": [{ "type": "story" }, { "type": "story" }] }]
+}
+{% endschema %}

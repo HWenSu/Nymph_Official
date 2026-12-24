@@ -1,0 +1,114 @@
+{%- doc -%}
+  購物車裡的一件商品，抽屜和購物車頁共用。
+  id 與 cart-item 等名稱是 Dawn 的 cart.js 需要的，請勿改名。
+
+  @param {line_item} item - 購物車項目
+  @param {string} context - drawer（抽屜）或 page（購物車頁）
+{%- enddoc -%}
+{%- liquid
+  assign line = item.index | plus: 1
+  if context == 'drawer'
+    assign row_id = 'CartDrawer-Item-'
+    assign quantity_id = 'Drawer-quantity-'
+    assign error_id = 'CartDrawer-LineItemError-'
+    assign image_sizes = '64px'
+  else
+    assign row_id = 'CartItem-'
+    assign quantity_id = 'Quantity-'
+    assign error_id = 'Line-item-error-'
+    assign image_sizes = '(min-width: 640px) 128px, 96px'
+  endif
+  assign rule = item.variant.quantity_rule
+  comment
+    最低數量是 1 時，按「-」到 0 就移除商品
+  endcomment
+  assign data_min = rule.min | default: 1
+  if data_min == 1
+    assign data_min = 0
+  endif
+  assign locked = false
+  if item.instructions and item.instructions.can_update_quantity == false
+    assign locked = true
+  endif
+  assign removable = true
+  if item.instructions and item.instructions.can_remove == false
+    assign removable = false
+  endif
+-%}
+<li id="{{ row_id }}{{ line }}" class="cart-item n-line n-line--{{ context }}">
+  <a class="n-line__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+    {%- if item.image -%}
+      {%- render 'custom-image', image: item.image, alt: item.product.title, sizes: image_sizes -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </a>
+
+  <div class="n-line__info">
+    <a class="cart-item__name" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+    {%- unless item.product.has_only_default_variant -%}
+      <p>{{ item.variant.title | escape }}</p>
+    {%- endunless -%}
+    {%- for property in item.properties -%}
+      {%- assign first_char = property.first | slice: 0 -%}
+      {%- if property.last != blank and first_char != '_' -%}
+        <p>{{ property.first | escape }}：{{ property.last | escape }}</p>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if item.selling_plan_allocation -%}
+      <p>{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+    {%- endif -%}
+    {%- if context == 'drawer' -%}
+      <p>{% render 'custom-price', price: item.final_price %}</p>
+    {%- endif -%}
+    {%- for discount in item.line_level_discount_allocations -%}
+      <p class="n-line__discount">{{ discount.discount_application.title | escape }}</p>
+    {%- endfor -%}
+  </div>
+
+  <quantity-input class="n-line__qty">
+    <button class="quantity__button" name="minus" type="button" aria-label="減少數量"{% if locked %} disabled{% endif %}>-</button>
+    <input
+      class="quantity__input"
+      type="number"
+      name="updates[]"
+      value="{{ item.quantity }}"
+      min="0"
+      {% if rule.max != null %}max="{{ rule.max }}"{% endif %}
+      step="{{ rule.increment | default: 1 }}"
+      id="{{ quantity_id }}{{ line }}"
+      data-index="{{ line }}"
+      data-min="{{ data_min }}"
+      data-quantity-variant-id="{{ item.variant.id }}"
+      data-quantity-line-key="{{ item.key }}"
+      data-cart-quantity="{{ cart | item_count_for_variant: item.variant.id }}"
+      inputmode="numeric"
+      aria-label="{{ item.product.title | escape }} 的數量"
+      autocomplete="off"
+      {% if locked %}readonly{% endif %}
+    >
+    <button class="quantity__button" name="plus" type="button" aria-label="增加數量"{% if locked %} disabled{% endif %}>+</button>
+  </quantity-input>
+
+  {%- if removable -%}
+    {%- if context == 'drawer' -%}
+      <cart-remove-button class="n-line__remove" data-index="{{ line }}">
+        <button type="button" aria-label="移除 {{ item.title | escape }}">移除</button>
+      </cart-remove-button>
+    {%- else -%}
+      <button type="button" class="n-line__remove" data-cart-remove="{{ line }}" aria-label="移除 {{ item.title | escape }}">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+      </button>
+    {%- endif -%}
+  {%- endif -%}
+
+  <p class="n-line__total">
+    {%- if item.original_line_price != item.final_line_price -%}
+      <s>{% render 'custom-price', price: item.original_line_price %}</s>
+    {%- endif -%}
+    <span>{% render 'custom-price', price: item.final_line_price %}</span>
+  </p>
+
+  <p id="{{ error_id }}{{ line }}" class="n-line__error" role="alert"><small class="cart-item__error-text"></small></p>
+  <span class="loading__spinner hidden" aria-hidden="true"></span>
+</li>

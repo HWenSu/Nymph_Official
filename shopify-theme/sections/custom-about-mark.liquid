@@ -1,0 +1,54 @@
+{%- assign title = section.settings.title | strip -%}
+<div class="nymph n-amark">
+  <div class="n-amark__stage">
+    {%- for corner in (1..4) -%}
+      {%- assign corner_name = 'tl,tr,bl,br' | split: ',' -%}
+      {%- assign corner_file = 'nymph-about-mark-' | append: corner_name[forloop.index0] | append: '.webp' -%}
+      <img
+        class="n-amark__corner n-amark__corner--{{ corner_name[forloop.index0] }}"
+        src="{{ corner_file | asset_url }}"
+        alt=""
+        width="181"
+        height="205"
+        loading="lazy"
+        data-nymph-reveal
+      >
+    {%- endfor -%}
+    <div class="n-amark__center">
+      <h2{% if title == 'Nymph' %} class="has-mark"{% endif %} data-nymph-reveal>
+        {%- if title == 'Nymph' -%}
+          <img src="{{ 'nymph-about-nymph.svg' | asset_url }}" alt="" width="216" height="70" loading="lazy">
+        {%- endif -%}
+        <span>{{ title | escape }}</span>
+      </h2>
+      <p class="n-amark__since" data-nymph-reveal>
+        <span>{{ section.settings.since | escape }}</span>
+        <img src="{{ 'nymph-about-emblem.svg' | asset_url }}" alt="" width="23" height="31" loading="lazy">
+        <span>{{ section.settings.year | escape }}</span>
+      </p>
+      <div class="n-amark__text">
+        {%- if section.settings.script != blank -%}
+          <p data-nymph-reveal>{{ section.settings.script | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p data-nymph-reveal>{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "南芙 品牌字標",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "大標題", "default": "Nymph" },
+    { "type": "text", "id": "since", "label": "左側文字", "default": "SINCE" },
+    { "type": "text", "id": "year", "label": "右側文字", "default": "2026" },
+    { "type": "text", "id": "script", "label": "手寫字體標語", "default": "Serenity in everyday rituals." },
+    { "type": "text", "id": "text", "label": "小標語", "default": "Magic for living" }
+  ],
+  "presets": [{ "name": "南芙 品牌字標" }]
+}
+{% endschema %}

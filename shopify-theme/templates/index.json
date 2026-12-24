@@ -1,0 +1,150 @@
+{
+  "sections": {
+    "nymph_hero": {
+      "type": "custom-hero",
+      "settings": {
+        "image_fallback": "nymph-home-hero.webp",
+        "kicker": "THE ART OF SACRED RITUALS",
+        "heading": "與靈魂對話的香氣",
+        "text": "在每一次呼吸與凝視中，尋回失落的內在平靜。\n源自大自然的植物芳香與礦石結晶，為日常注入神聖療癒能量。",
+        "button_label": "立即選購",
+        "button_link": "/collections/all",
+        "animate": true
+      }
+    },
+    "nymph_categories": {
+      "type": "custom-category-carousel",
+      "blocks": {
+        "cat_1": {
+          "type": "category",
+          "settings": {
+            "title": "精選香氛",
+            "label": "FRAGRANCE",
+            "link": "/collections/fragrance",
+            "image_fallback": "nymph-home-cat-fragrance.webp"
+          }
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "title": "天然大豆蠟燭",
+            "label": "CANDLES",
+            "link": "/collections/fragrance/香氛蠟燭",
+            "image_fallback": "nymph-home-cat-candles.webp"
+          }
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "title": "神聖占卜儀式",
+            "label": "DIVINATION",
+            "link": "/collections/divination",
+            "image_fallback": "nymph-home-cat-divination.webp"
+          }
+        },
+        "cat_4": {
+          "type": "category",
+          "settings": {
+            "title": "脈輪療癒水晶",
+            "label": "CRYSTALS",
+            "link": "/collections/crystals",
+            "image_fallback": "nymph-home-cat-crystals.webp"
+          }
+        },
+        "cat_5": {
+          "type": "category",
+          "settings": {
+            "title": "儀式感禮品組",
+            "label": "GIFT SETS",
+            "link": "/collections/gift",
+            "image_fallback": "nymph-home-cat-gift.webp"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4",
+        "cat_5"
+      ],
+      "settings": {
+        "heading": "Collection",
+        "subheading": "Explore Our Healing Mediums",
+        "scroll_label": "Scroll",
+        "autoplay": 5,
+        "show_decoration": true
+      }
+    },
+    "nymph_promo": {
+      "type": "custom-promo",
+      "settings": {
+        "image_fallback": "nymph-home-promo.webp",
+        "kicker": "SEASONAL INSPIRATION",
+        "heading": "秋日靈感・限定優惠",
+        "text": "「在落葉紛飛的季節裡，學會安然收斂能量。」指定大豆蠟燭與冥想線香，任選兩件享 85 折，並贈送淨化白鼠尾草束一份。",
+        "button_label": "了解更多秋日儀式",
+        "button_link": "/collections/fragrance/香氛蠟燭",
+        "stacked": true
+      }
+    },
+    "nymph_monthly": {
+      "type": "custom-featured-products",
+      "settings": {
+        "collection": "",
+        "products_to_show": 4,
+        "mobile_limit": 4,
+        "add_label": "ADD TO CART 立即選購",
+        "divider": "✦ SELECTED PIECES ✦",
+        "kicker": "SELECTED PIECES",
+        "heading": "本月主打香氛與儀式礦石",
+        "subheading": "Monthly featured fragrances & ritual minerals",
+        "stamp_1": "CURATED",
+        "stamp_2": "No. 01",
+        "stamp_3": "BOTANICAL",
+        "button_label": "探索主打商品",
+        "all_label": "",
+        "decoration": "a"
+      }
+    },
+    "nymph_bestsellers": {
+      "type": "custom-featured-products",
+      "settings": {
+        "collection": "",
+        "products_to_show": 8,
+        "mobile_limit": 2,
+        "add_label": "ADD TO CART 立即選購",
+        "divider": "",
+        "kicker": "SELECTED PIECES",
+        "heading": "熱銷商品",
+        "subheading": "Most loved daily rituals & clean energies",
+        "stamp_1": "BEST",
+        "stamp_2": "SELLER",
+        "stamp_3": "BOTANICAL",
+        "button_label": "探索熱銷商品",
+        "all_label": "探索全部商品",
+        "all_link": "/collections/all",
+        "decoration": "b"
+      }
+    },
+    "nymph_quote": {
+      "type": "custom-quote",
+      "settings": {
+        "image_fallback": "nymph-home-quote.webp",
+        "show_icon": true,
+        "quote": "“Our products are tools of remembrance. A spark of fire, a deep breath of root and petal—returning you to your pure essence.”",
+        "author": "— 南芙女神 NYMPH ATELIER",
+        "button_label": "探索全部商品",
+        "button_link": "/collections/all"
+      }
+    }
+  },
+  "order": [
+    "nymph_hero",
+    "nymph_categories",
+    "nymph_promo",
+    "nymph_monthly",
+    "nymph_bestsellers",
+    "nymph_quote"
+  ]
+}

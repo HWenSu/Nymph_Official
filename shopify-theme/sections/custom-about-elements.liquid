@@ -1,0 +1,56 @@
+<div class="nymph n-aelem">
+  <div class="n-aelem__stage">
+    <img class="n-aelem__orbit" src="{{ 'nymph-about-orbit.webp' | asset_url }}" alt="" width="1354" height="686" loading="lazy">
+    <div class="n-aelem__orbs" aria-hidden="true">
+      {%- assign orbs = 'orb-tarot.webp|orb-e4.svg|orb-crystal.webp|orb-e2.svg|orb-vec.svg|orb-perfume.webp|orb-g8.svg|orb-flower.webp|orb-e5.svg|orb-star.svg' | split: '|' -%}
+      {%- for orb in orbs -%}
+        {%- assign orb_file = 'nymph-about-' | append: orb -%}
+        <span><img src="{{ orb_file | asset_url }}" alt="" width="90" height="90" loading="lazy"></span>
+      {%- endfor -%}
+    </div>
+    <div class="n-aelem__photo">
+      {%- render 'custom-image',
+        image: section.settings.image,
+        fallback: 'nymph-about-story-2.webp',
+        alt: section.settings.image_alt,
+        sizes: '460px'
+      -%}
+    </div>
+  </div>
+  <ul class="n-aelem__list" role="list">
+    {%- for block in section.blocks -%}
+      <li data-nymph-reveal {{ block.shopify_attributes }}>
+        <h3>{{ block.settings.heading | escape }}</h3>
+        <p>{{ block.settings.text | escape }}</p>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "南芙 理念星圖",
+  "tag": "section",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "中央圓形照片" },
+    { "type": "text", "id": "image_alt", "label": "照片說明", "default": "手作植物香氛" }
+  ],
+  "blocks": [
+    {
+      "type": "element",
+      "name": "理念",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "標題", "default": "植物密語 Herbs & Botanicals" },
+        { "type": "textarea", "id": "text", "label": "說明", "default": "手工調配大豆蠟與有機蜂蠟，浸潤天然草本精油。" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "南芙 理念星圖",
+      "blocks": [{ "type": "element" }, { "type": "element" }, { "type": "element" }, { "type": "element" }]
+    }
+  ]
+}
+{% endschema %}

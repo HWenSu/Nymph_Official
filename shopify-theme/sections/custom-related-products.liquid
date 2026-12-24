@@ -1,0 +1,70 @@
+{%- liquid
+  assign related = recommendations.products
+  assign use_fallback = false
+  if recommendations.performed? and recommendations.products_count == 0
+    comment
+      新商品還沒有推薦資料時，改列商店裡的其他商品
+    endcomment
+    assign related = collections.all.products
+    assign use_fallback = true
+  endif
+  assign shown = 0
+-%}
+<div class="nymph n-related">
+  <nymph-recommendations
+    class="n-related__inner"
+    data-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit={{ section.settings.limit }}&section_id={{ section.id }}"
+  >
+    {%- if recommendations.performed? and related.size > 1 or recommendations.products_count > 0 -%}
+      <div class="n-related__head">
+        <div>
+          {%- if section.settings.kicker != blank -%}
+            <p>{{ section.settings.kicker | escape }}</p>
+          {%- endif -%}
+          <h2>{{ section.settings.heading | escape }}</h2>
+        </div>
+        <a href="{{ section.settings.link | default: routes.all_products_collection_url }}">
+          <span>{{ section.settings.link_label | escape }}</span>
+          <span class="n-ico n-ico--arrow" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="n-tiles">
+        {%- for item in related -%}
+          {%- liquid
+            if use_fallback and item.id == product.id
+              continue
+            endif
+            if shown == section.settings.limit
+              break
+            endif
+            assign shown = shown | plus: 1
+          -%}
+          {%- render 'custom-product-tile',
+            product: item,
+            section_id: section.id,
+            button_label: section.settings.add_label,
+            sizes: '(min-width: 1024px) 25vw, 50vw'
+          -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </nymph-recommendations>
+</div>
+<script src="{{ 'custom-shop.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "南芙 為您推薦",
+  "tag": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "小標", "default": "CHOSEN FOR YOUR RITUALS" },
+    { "type": "text", "id": "heading", "label": "標題", "default": "為您推薦 經典日常儀式" },
+    { "type": "range", "id": "limit", "label": "商品數量", "min": 2, "max": 8, "step": 2, "default": 4 },
+    { "type": "text", "id": "add_label", "label": "加入購物車按鈕文字", "default": "加入購物車" },
+    { "type": "text", "id": "link_label", "label": "右側連結文字", "default": "瀏覽所有系列" },
+    { "type": "url", "id": "link", "label": "右側連結網址" }
+  ],
+  "presets": [{ "name": "南芙 為您推薦" }]
+}
+{% endschema %}

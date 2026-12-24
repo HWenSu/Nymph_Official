@@ -1,0 +1,97 @@
+{%- doc -%}
+  購物車抽屜。外觀依設計稿，更新數量、移除、開關都由 Dawn 的
+  cart.js 與 cart-drawer.js 處理，所以 CartDrawer 開頭的 id 請勿改名。
+  文字與免運門檻在「佈景主題設定 > 南芙 購物車」。
+
+  @example
+  {% render 'custom-cart-drawer' %}
+{%- enddoc -%}
+<script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+
+<cart-drawer class="nymph n-minicart{% if cart == empty %} is-empty{% endif %}">
+  <div id="CartDrawer">
+    <div id="CartDrawer-Overlay" class="n-minicart__overlay"></div>
+    <div
+      class="drawer__inner n-minicart__panel"
+      role="dialog"
+      aria-modal="true"
+      aria-label="{{ settings.nymph_cart_title | escape }}"
+      tabindex="-1"
+    >
+      {%- if cart == empty %}<div class="drawer__inner-empty">{% endif -%}
+      <div class="n-minicart__head">
+        <h2>{{ settings.nymph_cart_title | escape }}</h2>
+        <span>{{ cart.item_count }}</span>
+        <button type="button" class="drawer__close" onclick="this.closest('cart-drawer').close()" aria-label="關閉購物車">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      {%- if settings.nymph_free_shipping > 0 -%}
+        {%- liquid
+          assign threshold = settings.nymph_free_shipping | times: 100
+          assign remaining = threshold | minus: cart.total_price
+          assign progress = cart.total_price | times: 100 | divided_by: threshold | at_most: 100
+        -%}
+        <div class="n-minicart__shipping">
+          <p>
+            {%- if cart == empty -%}
+              滿 {% render 'custom-price', price: threshold %} 即享免運優惠
+            {%- elsif remaining > 0 -%}
+              再消費 <strong>{% render 'custom-price', price: remaining %}</strong> 即享免運優惠
+            {%- else -%}
+              <strong>✦ 恭喜！您已享有免運優惠</strong>
+            {%- endif -%}
+          </p>
+          <div><span style="width: {{ progress }}%"></span></div>
+        </div>
+      {%- endif -%}
+
+      {%- if cart == empty -%}
+        <div class="n-minicart__empty" id="CartDrawer-CartItems">
+          <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
+          <span aria-hidden="true">✦</span>
+          <p>{{ settings.nymph_cart_empty_title | escape }}</p>
+          <p>{{ settings.nymph_cart_empty_text | escape }}</p>
+          <a href="{{ routes.all_products_collection_url }}">{{ settings.nymph_cart_empty_button | escape }}</a>
+        </div>
+        </div>
+      {%- else -%}
+        <cart-drawer-items
+          class="n-minicart__items"
+          view-event-payload="{{ cart | standard_event_data: 'view', context: 'dialog' | escape }}"
+          view-event-trigger="manual"
+        >
+          <form action="{{ routes.cart_url }}" id="CartDrawer-Form" method="post">
+            <div id="CartDrawer-CartItems">
+              <ul role="list">
+                {%- for item in cart.items -%}
+                  {%- render 'custom-cart-line', item: item, context: 'drawer' -%}
+                {%- endfor -%}
+              </ul>
+              <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
+              <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">更新中</p>
+            </div>
+            <div id="CartDrawer-CartErrors" class="n-cart-errors" role="alert"></div>
+          </form>
+        </cart-drawer-items>
+
+        <div class="cart-drawer__footer n-minicart__foot">
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <p class="n-minicart__row"><span>{{ discount.title | escape }}</span><span>-{% render 'custom-price', price: discount.total_allocated_amount %}</span></p>
+          {%- endfor -%}
+          <p class="n-minicart__row n-minicart__row--total">
+            <span>小計 Subtotal</span>
+            <strong>{% render 'custom-price', price: cart.total_price %}</strong>
+          </p>
+          {%- comment -%}
+            超商取貨預留區：台灣超商取貨 App 的門市選擇放這裡（App 設定的插入位置填 .n-cvs-slot）。
+            沒有內容時不佔空間。
+          {%- endcomment -%}
+          <div class="n-cvs-slot" data-cvs-slot="drawer"></div>
+          <a class="n-minicart__view" href="{{ routes.cart_url }}">{{ settings.nymph_cart_view | escape }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</cart-drawer>

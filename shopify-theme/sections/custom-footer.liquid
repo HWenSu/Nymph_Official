@@ -1,0 +1,111 @@
+{%- liquid
+  assign full_layout = false
+  if template.name == 'index' or template == 'page.about'
+    assign full_layout = true
+  endif
+-%}
+<div class="nymph n-footer{% if full_layout %} n-footer--full{% endif %}">
+  <div class="n-footer__inner">
+    <div class="n-footer__main">
+      <div class="n-footer__news" data-nymph-reveal>
+        <h2>{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="n-footer__lead">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+        {%- assign form_id = 'NymphNewsletter-' | append: section.id -%}
+        {%- form 'customer', id: form_id -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="n-footer__form">
+            <input
+              type="email"
+              name="contact[email]"
+              value="{{ form.email }}"
+              placeholder="{{ section.settings.placeholder | escape }}"
+              aria-label="電子信箱"
+              autocomplete="email"
+              autocapitalize="off"
+              required
+            >
+            <button type="submit" class="n-ripple" name="commit">{{ section.settings.button | escape }}</button>
+          </div>
+          {%- if form.posted_successfully? -%}
+            <p class="n-footer__note" role="status">{{ section.settings.success | escape }}</p>
+          {%- elsif form.errors -%}
+            <p class="n-footer__note" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+
+      <div class="n-footer__links">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              {% render block %}
+            {%- when 'links' -%}
+              <div data-nymph-reveal {{ block.shopify_attributes }}>
+                <h3>{{ block.settings.heading | escape }}</h3>
+                {%- render 'custom-link-list', links: block.settings.links -%}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+
+        <div data-nymph-reveal>
+          <h3>{{ section.settings.follow_heading | escape }}</h3>
+          {%- render 'custom-social',
+            icon_set: 'footer',
+            instagram: section.settings.instagram,
+            facebook: section.settings.facebook,
+            line: section.settings.line
+          -%}
+          {%- if section.settings.contact != blank -%}
+            <p class="n-footer__contact">{{ section.settings.contact | escape | newline_to_br }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="n-footer__base">
+      <p>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | escape }}</p>
+      {%- if section.settings.tagline != blank -%}
+        <em lang="en">{{ section.settings.tagline | escape }}</em>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "南芙 頁尾",
+  "tag": "footer",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "header", "content": "訂閱" },
+    { "type": "text", "id": "heading", "label": "標題", "default": "訂閱南芙晨報" },
+    { "type": "textarea", "id": "text", "label": "說明", "default": "每月獲取一封關於月相、植物香氣、水晶能量及內在平靜的溫柔提醒。首購可享 9 折。" },
+    { "type": "text", "id": "placeholder", "label": "輸入框提示", "default": "輸入您的電子信箱 Email" },
+    { "type": "text", "id": "button", "label": "按鈕文字", "default": "訂閱" },
+    { "type": "text", "id": "success", "label": "訂閱成功訊息", "default": "感謝您的訂閱！" },
+    { "type": "header", "content": "社群與聯絡" },
+    { "type": "text", "id": "follow_heading", "label": "標題", "default": "追蹤南芙" },
+    { "type": "url", "id": "instagram", "label": "Instagram 網址" },
+    { "type": "url", "id": "facebook", "label": "Facebook 網址" },
+    { "type": "url", "id": "line", "label": "LINE 網址" },
+    { "type": "textarea", "id": "contact", "label": "聯絡資訊", "default": "LINE 官方帳號: @nymph.tw\n客服信箱: service@nymph.com" },
+    { "type": "header", "content": "版權列" },
+    { "type": "text", "id": "copyright", "label": "版權文字", "info": "年份會自動更新", "default": "南芙女神 nymph Atelier. All Rights Reserved." },
+    { "type": "text", "id": "tagline", "label": "標語", "default": "Serenity in everyday rituals." }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "links",
+      "name": "連結欄",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "標題", "default": "標題" },
+        { "type": "textarea", "id": "links", "label": "連結", "info": "一行一個，格式：名稱 | 網址" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "南芙 頁尾", "blocks": [{ "type": "links" }] }]
+}
+{% endschema %}

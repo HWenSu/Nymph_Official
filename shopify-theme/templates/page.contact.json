@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "nymph_contact": {
+      "type": "custom-contact",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "水晶產品要如何淨化消磁？",
+            "answer": "<p>建議使用我們特製的天然白水晶消磁石進行白日或過夜淨化，亦可搭配秘魯聖木煙燻消磁，能有效洗淨水晶累積的外界能量。</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "支持哪些付款與配送方式？",
+            "answer": "<p>我們支援信用卡線上刷卡、LINE Pay、超商取貨付款以及郵寄宅配。水晶類產品通常於付款後 2-3 個工作天內出貨。</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2"
+      ],
+      "settings": {
+        "heading": "聯絡客服",
+        "subheading": "解答水晶淨化或訂單派送的任何疑問",
+        "form_heading": "諮詢表單",
+        "topics": "訂單與配送問題\n水晶保養與消磁\n其他問題",
+        "body_placeholder": "請提供您的詳細遭遇，包含訂單編號、商品名稱或您的具體需求，我們將在 24 小時內儘速回覆...",
+        "submit_label": "送出諮詢單",
+        "success": "諮詢表單已成功送出！客服人員將於 24 小時內回覆至您的信箱。",
+        "faq_heading": "常見問題精選 FAQ",
+        "faq_text": "在發送諮詢前，可先嘗試瀏覽以下最常見問題",
+        "more_heading": "其他聯繫管道 More Contact Channels",
+        "more_text": "<p>如果問題非常緊急，您也可以透過 LINE 官方帳號 <strong>@nymph.tw</strong> (工作日 10:00 - 18:00) 尋求即時線上客服協助。</p>",
+        "email": "service@nymph.com",
+        "line_url": "https://line.me",
+        "newsletter_label": "訂閱南芙晨報"
+      }
+    }
+  },
+  "order": [
+    "nymph_contact"
+  ]
+}

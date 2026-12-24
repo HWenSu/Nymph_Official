@@ -1,0 +1,139 @@
+{%- liquid
+  assign count = section.blocks.size
+  assign copies = 1
+  if count > 0
+    assign copies = 14 | divided_by: count | at_least: 1
+    assign total = copies | times: count
+    if total < 11
+      assign copies = copies | plus: 1
+    endif
+  endif
+-%}
+<div class="nymph n-cats">
+  {%- if section.settings.show_decoration -%}
+    <div class="n-cats__leaf n-cats__leaf--left" aria-hidden="true">
+      <img src="{{ 'nymph-home-leaf-left.webp' | asset_url }}" alt="" width="600" height="461" loading="lazy">
+    </div>
+    <div class="n-cats__leaf n-cats__leaf--right" aria-hidden="true">
+      <div><img src="{{ 'nymph-home-leaf-right.webp' | asset_url }}" alt="" width="416" height="511" loading="lazy"></div>
+    </div>
+    <div class="n-cats__mark n-cats__mark--left" aria-hidden="true">
+      <img src="{{ 'nymph-home-leaf-mark.webp' | asset_url }}" alt="" width="544" height="671" loading="lazy">
+    </div>
+    <div class="n-cats__mark n-cats__mark--right" aria-hidden="true">
+      <img src="{{ 'nymph-home-leaf-mark.webp' | asset_url }}" alt="" width="544" height="671" loading="lazy">
+    </div>
+  {%- endif -%}
+
+  <div class="n-cats__head">
+    <h2 class="n-line"><span data-nymph-reveal="line">{{ section.settings.heading | escape }}</span></h2>
+    {%- if section.settings.subheading != blank -%}
+      <p class="n-line"><span data-nymph-reveal="line">{{ section.settings.subheading | escape }}</span></p>
+    {%- endif -%}
+    <div class="n-cats__rule" aria-hidden="true" data-nymph-reveal><span>✦</span></div>
+  </div>
+
+  {%- if count > 0 -%}
+    <nymph-carousel
+      class="n-carousel"
+      role="group"
+      aria-label="{{ section.settings.heading | escape }}"
+      data-start="{{ count | divided_by: 2 }}"
+      data-autoplay="{{ section.settings.autoplay }}"
+      data-nymph-reveal
+    >
+      <div class="n-carousel__ring" aria-hidden="true">
+        <img src="{{ 'nymph-home-spark.svg' | asset_url }}" alt="" width="12" height="12">
+      </div>
+      <img class="n-carousel__spark" src="{{ 'nymph-home-spark-2.svg' | asset_url }}" alt="" width="13" height="13">
+
+      <button type="button" class="n-round n-carousel__prev" data-prev aria-label="上一項">
+        <span class="n-ico n-ico--chev n-ico--left" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="n-round n-carousel__next" data-next aria-label="下一項">
+        <span class="n-ico n-ico--chev" aria-hidden="true"></span>
+      </button>
+
+      <div class="n-carousel__track">
+        {%- for copy in (1..copies) -%}
+          {%- for block in section.blocks -%}
+            <a
+              class="n-cat"
+              draggable="false"
+              href="{{ block.settings.link | default: block.settings.collection.url | default: routes.all_products_collection_url }}"
+              {% if copy == 1 %}{{ block.shopify_attributes }}{% endif %}
+            >
+              <span class="n-cat__box">
+                <span class="n-cat__pill">
+                  {%- assign cat_image = block.settings.image | default: block.settings.collection.featured_image -%}
+                  {%- render 'custom-image',
+                    image: cat_image,
+                    fallback: block.settings.image_fallback,
+                    alt: '',
+                    sizes: '640px'
+                  -%}
+                  <i>Nº</i>
+                  <b>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</b>
+                </span>
+              </span>
+              {%- if block.settings.label != blank -%}
+                <span class="n-cat__label">{{ block.settings.label | escape }}</span>
+              {%- endif -%}
+              <span class="n-cat__title">
+                {{- block.settings.title | default: block.settings.collection.title | escape -}}
+              </span>
+            </a>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    </nymph-carousel>
+  {%- endif -%}
+
+  {%- if section.settings.scroll_label != blank -%}
+    <div class="n-cats__scroll" aria-hidden="true">
+      <span>{{ section.settings.scroll_label | escape }}</span>
+      <span class="n-bounce"><span class="n-ico n-ico--arrow n-ico--down"></span></span>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "南芙 分類輪播",
+  "tag": "section",
+  "enabled_on": { "templates": ["index"] },
+  "limit": 1,
+  "max_blocks": 10,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "標題", "default": "Collection" },
+    { "type": "text", "id": "subheading", "label": "副標（英文手寫字）", "default": "Explore Our Healing Mediums" },
+    { "type": "text", "id": "scroll_label", "label": "捲動提示（桌機）", "default": "Scroll" },
+    { "type": "range", "id": "autoplay", "label": "自動輪播間隔", "info": "0 代表不自動輪播", "min": 0, "max": 10, "step": 1, "unit": "秒", "default": 5 },
+    { "type": "checkbox", "id": "show_decoration", "label": "顯示植物裝飾", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "分類",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "商品系列", "info": "選擇後會自動帶入連結、名稱與圖片；下方有填寫時以下方為主" },
+        { "type": "text", "id": "title", "label": "名稱" },
+        { "type": "text", "id": "label", "label": "英文小標" },
+        { "type": "url", "id": "link", "label": "連結" },
+        { "type": "image_picker", "id": "image", "label": "圖片" },
+        { "type": "text", "id": "image_fallback", "label": "預設圖片檔名", "info": "沒有選圖片時使用，通常不需要修改" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "南芙 分類輪播",
+      "blocks": [
+        { "type": "category", "settings": { "title": "分類一", "label": "CATEGORY" } },
+        { "type": "category", "settings": { "title": "分類二", "label": "CATEGORY" } },
+        { "type": "category", "settings": { "title": "分類三", "label": "CATEGORY" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

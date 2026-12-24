@@ -1,0 +1,131 @@
+{%- liquid
+  assign steps = section.settings.steps | strip | newline_to_br | split: '<br />'
+-%}
+<div class="nymph n-cart">
+  <nymph-cart-items
+    class="n-cart__inner{% if cart == empty %} is-empty{% endif %}"
+    data-section-id="{{ section.id }}"
+    view-event-payload="{{ cart | standard_event_data: 'view', context: 'page' | escape }}"
+  >
+    <nav class="n-crumbs" aria-label="目前位置">
+      <a href="{{ routes.root_url }}">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ section.settings.heading | escape }}</span>
+    </nav>
+    <h1 class="visually-hidden">{{ section.settings.heading | escape }}</h1>
+
+    <div class="n-cart__layout" id="main-cart-items" data-id="{{ section.id }}">
+      <div class="n-cart__main">
+        {%- if steps.size > 1 -%}
+          <ol class="n-steps">
+            {%- for step in steps -%}
+              <li{% if forloop.first %} aria-current="step"{% endif %}>
+                <span>{{ forloop.index }}</span>
+                {{- step | strip | escape -}}
+              </li>
+            {%- endfor -%}
+          </ol>
+        {%- endif -%}
+
+        <form action="{{ routes.cart_url }}" method="post" id="cart">
+          <div class="js-contents">
+            <div class="n-cart__head">
+              <h2>{{ section.settings.items_heading | escape }}</h2>
+              <span>{{ cart.item_count }} 件商品</span>
+            </div>
+            {%- if cart != empty -%}
+              <ul role="list">
+                {%- for item in cart.items -%}
+                  {%- render 'custom-cart-line', item: item, context: 'page' -%}
+                {%- endfor -%}
+              </ul>
+            {%- else -%}
+              <div class="n-cart__empty">
+                <span aria-hidden="true">✦</span>
+                <p>{{ section.settings.empty_title | escape }}</p>
+                <p>{{ section.settings.empty_text | escape }}</p>
+                <a href="{{ routes.all_products_collection_url }}">{{ section.settings.empty_button | escape }}</a>
+              </div>
+            {%- endif -%}
+          </div>
+          <p id="shopping-cart-line-item-status" class="visually-hidden" aria-hidden="true" role="status">更新中</p>
+          <p id="cart-live-region-text" class="visually-hidden" role="status"></p>
+        </form>
+        <div id="cart-errors" class="n-cart-errors" role="alert"></div>
+      </div>
+
+      <aside class="n-summary" aria-label="{{ section.settings.summary_heading | escape }}">
+        <h2>{{ section.settings.summary_heading | escape }}</h2>
+        <div data-cart-totals>
+          <p class="n-summary__row"><span>小計</span><span>{% render 'custom-price', price: cart.items_subtotal_price %}</span></p>
+          {%- for discount in cart.cart_level_discount_applications -%}
+            <p class="n-summary__row n-summary__row--discount">
+              <span>{{ discount.title | escape }}</span>
+              <span>-{% render 'custom-price', price: discount.total_allocated_amount %}</span>
+            </p>
+          {%- endfor -%}
+          {%- if section.settings.shipping_text != blank -%}
+            <p class="n-summary__row n-summary__row--muted"><span>運費</span><span>{{ section.settings.shipping_text | escape }}</span></p>
+          {%- endif -%}
+          <p class="n-summary__total"><span>總計</span><strong>{% render 'custom-price', price: cart.total_price %}</strong></p>
+          {%- if cart.taxes_included -%}
+            <p class="n-summary__tax">包含所有相關稅費</p>
+          {%- endif -%}
+        </div>
+
+        {%- if settings.show_cart_note -%}
+          <cart-note class="n-summary__note">
+            <label for="Cart-note-{{ section.id }}">訂單備註</label>
+            <textarea id="Cart-note-{{ section.id }}" name="note" form="cart" rows="3">{{ cart.note }}</textarea>
+          </cart-note>
+        {%- endif -%}
+
+        {%- comment -%}
+          超商取貨預留區：在主題編輯器把超商取貨 App 的區塊加進「南芙 購物車頁」，就會出現在這裡。
+          放在會自動更新的範圍外，改數量時不會清掉已選的門市。
+        {%- endcomment -%}
+        <div class="n-cvs-slot" data-cvs-slot="page">
+          {%- for block in section.blocks -%}
+            {%- if block.type == '@app' -%}{%- render block -%}{%- endif -%}
+          {%- endfor -%}
+          {%- if request.design_mode and section.blocks.size == 0 -%}
+            <p class="n-cvs-slot__hint">超商取貨 App 預留區（只在編輯器顯示）</p>
+          {%- endif -%}
+        </div>
+
+        <button type="submit" id="checkout" class="n-summary__checkout n-ripple" name="checkout" form="cart">
+          {{- section.settings.checkout_label | escape -}}
+        </button>
+        <a class="n-summary__more" href="{{ routes.all_products_collection_url }}">{{ section.settings.continue_label | escape }}</a>
+      </aside>
+    </div>
+  </nymph-cart-items>
+</div>
+<script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'custom-cart.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "南芙 購物車頁",
+  "tag": "section",
+  "enabled_on": { "templates": ["cart"] },
+  "limit": 1,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "頁面名稱", "default": "購物車" },
+    { "type": "textarea", "id": "steps", "label": "結帳步驟", "info": "一行一個，清空就不顯示", "default": "購物車\n配送資料\n付款與確認" },
+    { "type": "text", "id": "items_heading", "label": "商品區標題", "default": "訂單內容" },
+    { "type": "header", "content": "訂單摘要" },
+    { "type": "text", "id": "summary_heading", "label": "標題", "default": "訂單摘要" },
+    { "type": "text", "id": "shipping_text", "label": "運費說明", "default": "預計於下一步計算" },
+    { "type": "text", "id": "checkout_label", "label": "結帳按鈕文字", "default": "前往結帳" },
+    { "type": "text", "id": "continue_label", "label": "繼續選購按鈕文字", "default": "繼續選購" },
+    { "type": "paragraph", "content": "超商取貨：安裝 App 後，在這個區段按「新增區塊」加入 App，會顯示在結帳按鈕上方。" },
+    { "type": "header", "content": "購物車是空的時候" },
+    { "type": "text", "id": "empty_title", "label": "標題", "default": "您的購物車目前是空的" },
+    { "type": "text", "id": "empty_text", "label": "說明", "default": "探索我們的香氛與礦石，尋找屬於您的日常儀式。" },
+    { "type": "text", "id": "empty_button", "label": "按鈕文字", "default": "前往探索" }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "南芙 購物車頁" }]
+}
+{% endschema %}

@@ -1,0 +1,95 @@
+{
+  "sections": {
+    "hero": {
+      "type": "custom-about-hero",
+      "settings": {
+        "heading": "關於南芙女神"
+      }
+    },
+    "mark": {
+      "type": "custom-about-mark",
+      "settings": {
+        "title": "Nymph",
+        "since": "SINCE",
+        "year": "2026",
+        "script": "Serenity in everyday rituals.",
+        "text": "Magic for living"
+      }
+    },
+    "story": {
+      "type": "custom-about-story",
+      "blocks": {
+        "story_1": {
+          "type": "story",
+          "settings": {
+            "heading": "南芙女神的誕生",
+            "text": "<p>「南芙」象徵源自土地的蘊育（南）與純淨出塵的心靈（芙）。我們相信，在快節奏的現代生活中，每個人都需要一處靜謐的聖域，讓疲憊的感官回歸純粹。 創辦人在喜馬拉雅山腳下的冥想中獲得啟發，決定創立一個融合自然芳香、晶礦能量與心靈感知的美學品牌。南芙女神 nymph 不僅提供感官的奢華體驗，更是尋求生命平衡的溫柔媒介。</p>"
+          }
+        },
+        "story_2": {
+          "type": "story",
+          "settings": {
+            "heading": "我們的手作美學與永續堅持",
+            "text": "<p>我們所有的產品皆遵循永續環境的承諾。從純大豆蠟、有機蜂蠟，到公平貿易採購的珍稀草本植物與淨化鼠尾草，絕不添加人工合成防腐劑與人造香精。 每一顆蠟燭、每一款香氛，皆由工匠小量手工灌製、調配。水晶與礦石則逐一挑選、以山泉水與日光完成洗禮、消磁淨化。這不只是產品，更是一份虔誠的祝福。</p>"
+          }
+        }
+      },
+      "block_order": [
+        "story_1",
+        "story_2"
+      ]
+    },
+    "elements": {
+      "type": "custom-about-elements",
+      "blocks": {
+        "element_1": {
+          "type": "element",
+          "settings": {
+            "heading": "月相之能 Moon Phases",
+            "text": "每一批天然手作產品皆於特定的月相周期進行，將滿月和新月的潮汐張力凝結成淨化與顯化的能量。"
+          }
+        },
+        "element_2": {
+          "type": "element",
+          "settings": {
+            "heading": "植物密語 Herbs & Botanicals",
+            "text": "手工調配大豆蠟與有機蜂蠟，浸潤天然草本精油，保留大地最原始、富有療癒力的呼吸脈搏。"
+          }
+        },
+        "element_3": {
+          "type": "element",
+          "settings": {
+            "heading": "水晶洗禮 Crystals消磁",
+            "text": "天然礦石與水晶在山泉水洗淨後，置於日光與月光下消磁。注入純粹信念，為生活儀式帶來柔和的頻率共振。"
+          }
+        },
+        "element_4": {
+          "type": "element",
+          "settings": {
+            "heading": "水晶洗禮 Crystals消磁",
+            "text": "天然礦石與水晶在山泉水洗淨後，置於日光與月光下消磁。注入純粹信念，為生活儀式帶來柔和的頻率共振。"
+          }
+        }
+      },
+      "block_order": [
+        "element_1",
+        "element_2",
+        "element_3",
+        "element_4"
+      ]
+    },
+    "garden": {
+      "type": "custom-about-garden",
+      "settings": {
+        "heading": "The Garden Magic"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "mark",
+    "story",
+    "elements",
+    "garden"
+  ]
+}

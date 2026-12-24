@@ -1,0 +1,22 @@
+{%- doc -%}
+  商品標籤：售完、折扣、NEW、POPULAR（後兩者由商品標籤 new / popular 決定）。
+
+  @param {product} product - 商品
+  @param {string} class - 樣式名稱
+{%- enddoc -%}
+{%- liquid
+  assign badge = ''
+  assign tags = product.tags | join: ',' | downcase | split: ','
+  if product.available == false
+    assign badge = '已售完'
+  elsif product.compare_at_price > product.price
+    assign badge = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | append: '% OFF'
+  elsif tags contains 'new'
+    assign badge = 'NEW'
+  elsif tags contains 'popular'
+    assign badge = 'POPULAR'
+  endif
+-%}
+{%- if badge != blank -%}
+  <span class="{{ class }}">{{ badge }}</span>
+{%- endif -%}

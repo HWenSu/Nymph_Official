@@ -1,0 +1,41 @@
+{% doc %}
+  社群圖示。網址留空時只顯示圖示、不能點。
+
+  @param {string} icon_set - 圖示組：drawer 或 footer
+  @param {string} [instagram] - Instagram 網址
+  @param {string} [facebook] - Facebook 網址
+  @param {string} [line] - LINE 網址
+{% enddoc %}
+{%- assign names = 'Instagram,Facebook,LINE' | split: ',' -%}
+<div class="n-social">
+  {%- for name in names -%}
+    {%- liquid
+      assign key = name | downcase
+      case key
+        when 'instagram'
+          assign url = instagram
+        when 'facebook'
+          assign url = facebook
+        else
+          assign url = line
+      endcase
+      if icon_set == 'drawer'
+        assign desktop_icon = 'nymph-drawer-' | append: key | append: '.svg'
+        assign mobile_icon = desktop_icon
+      else
+        assign desktop_icon = 'nymph-social-' | append: key | append: '.svg'
+        assign mobile_icon = 'nymph-foot-' | append: key | append: '.svg'
+      endif
+    -%}
+    {%- if url != blank -%}
+      <a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ name }}">
+    {%- else -%}
+      <span>
+    {%- endif -%}
+    <picture>
+      <source media="(max-width: 767.98px)" srcset="{{ mobile_icon | asset_url }}">
+      <img src="{{ desktop_icon | asset_url }}" alt="{% if url == blank %}{{ name }}{% endif %}" width="20" height="20" loading="lazy">
+    </picture>
+    {%- if url != blank -%}</a>{%- else -%}</span>{%- endif -%}
+  {%- endfor -%}
+</div>

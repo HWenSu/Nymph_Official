@@ -1,0 +1,26 @@
+<div class="nymph n-ahero">
+  {%- render 'custom-image',
+    image: section.settings.image,
+    fallback: 'nymph-about-hero.webp',
+    alt: section.settings.heading,
+    loading: 'eager'
+  -%}
+  <h1 class="visually-hidden">{{ section.settings.heading | escape }}</h1>
+  <div class="n-ahero__logo" aria-hidden="true">
+    <img src="{{ 'nymph-about-logo-mark.svg' | asset_url }}" alt="" width="76" height="107" data-nymph-reveal>
+    <img src="{{ 'nymph-about-logo-word.svg' | asset_url }}" alt="" width="164" height="53" data-nymph-reveal>
+    <img src="{{ 'nymph-about-logo-zh.svg' | asset_url }}" alt="" width="164" height="22" data-nymph-reveal>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "南芙 關於主視覺",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "背景圖片", "info": "沒選時使用預設圖" },
+    { "type": "text", "id": "heading", "label": "頁面標題", "info": "畫面上不顯示，給搜尋引擎與螢幕閱讀器使用", "default": "關於南芙女神" }
+  ],
+  "presets": [{ "name": "南芙 關於主視覺" }]
+}
+{% endschema %}

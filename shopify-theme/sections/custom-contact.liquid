@@ -1,0 +1,189 @@
+{%- liquid
+  assign heading = section.settings.heading
+  assign profile_url = routes.account_profile_url | default: routes.account_url
+  assign field = 'NymphContact-' | append: section.id | append: '-'
+-%}
+<div class="nymph n-contact">
+  <div class="n-contact__inner">
+    <div class="n-topbar">
+      <nav class="n-crumbs" aria-label="目前位置">
+        <a href="{{ routes.root_url }}">首頁</a>
+        <span aria-hidden="true">/</span>
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}">會員中心</a>
+          <span aria-hidden="true">/</span>
+        {%- endif -%}
+        <span aria-current="page">{{ heading | escape }}</span>
+      </nav>
+    </div>
+
+    <div class="n-contact__title">
+      <h1>{{ heading | escape }}</h1>
+      <p>{{ section.settings.subheading | escape }}</p>
+    </div>
+
+    <div class="n-contact__layout{% unless shop.customer_accounts_enabled %} n-contact__layout--wide{% endunless %}">
+      {%- if shop.customer_accounts_enabled -%}
+        <aside class="n-member" aria-label="會員中心">
+          <span class="n-member__avatar" aria-hidden="true">
+            {%- if customer.first_name != blank -%}
+              {{ customer.first_name | slice: 0 | escape }}
+            {%- else -%}
+              <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.1a7.5 7.5 0 0115 0A17.9 17.9 0 0112 21.75c-2.7 0-5.2-.6-7.5-1.65z"/></svg>
+            {%- endif -%}
+          </span>
+          {%- if customer -%}
+            <strong>{{ customer.name | default: '南芙會員' | escape }}</strong>
+            <p>{{ customer.email | escape }}</p>
+          {%- else -%}
+            <strong>會員中心</strong>
+            <p><a href="{{ routes.account_login_url }}">登入查看訂單</a></p>
+          {%- endif -%}
+          <nav aria-label="會員選單">
+            <a href="{{ profile_url }}">個人資料</a>
+            <a href="{{ routes.account_url }}">我的訂單</a>
+            <span aria-current="page">{{ heading | escape }}</span>
+          </nav>
+        </aside>
+      {%- endif -%}
+
+      <div class="n-contact__pane">
+        <div class="n-panel n-inquiry">
+          <h2>{{ section.settings.form_heading | escape }}</h2>
+          {%- form 'contact', id: section.id, class: 'n-form' -%}
+            {%- if form.posted_successfully? -%}
+              <p class="n-form__status" role="status" tabindex="-1" autofocus>{{ section.settings.success | escape }}</p>
+            {%- elsif form.errors -%}
+              <div class="n-form__status n-form__status--error" role="alert" tabindex="-1" autofocus>
+                {{ form.errors | default_errors }}
+              </div>
+            {%- endif -%}
+
+            {%- assign topics = section.settings.topics | strip | newline_to_br | split: '<br />' -%}
+            {%- if topics.size > 0 -%}
+              <div>
+                <label for="{{ field }}topic">問題類型</label>
+                <select id="{{ field }}topic" class="n-select" name="contact[問題類型]" required>
+                  <option value="" disabled selected>請選擇問題類型</option>
+                  {%- for topic in topics -%}
+                    <option value="{{ topic | strip | escape }}">{{ topic | strip | escape }}</option>
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endif -%}
+            <div>
+              <label for="{{ field }}email">電子信箱</label>
+              <input
+                id="{{ field }}email"
+                type="email"
+                name="contact[email]"
+                value="{{ form.email | default: customer.email | escape }}"
+                placeholder="我們會回覆到這個信箱"
+                autocomplete="email"
+                spellcheck="false"
+                autocapitalize="off"
+                required
+                {% if form.errors contains 'email' %}aria-invalid="true"{% endif %}
+              >
+            </div>
+            <div>
+              <label for="{{ field }}subject">主旨</label>
+              <input id="{{ field }}subject" type="text" name="contact[主旨]" placeholder="輸入說明問題的主旨..." required>
+            </div>
+            <div>
+              <label for="{{ field }}body">詳細訊息內容</label>
+              <textarea
+                id="{{ field }}body"
+                name="contact[body]"
+                rows="5"
+                placeholder="{{ section.settings.body_placeholder | escape }}"
+                required
+              >{{ form.body | escape }}</textarea>
+            </div>
+            {%- if section.settings.newsletter_label != blank -%}
+              <label class="n-form__check">
+                <input type="hidden" name="contact[{{ section.settings.newsletter_label | escape }}]" value="否">
+                <input type="checkbox" name="contact[{{ section.settings.newsletter_label | escape }}]" value="是" checked>
+                <span>{{ section.settings.newsletter_label | escape }}</span>
+              </label>
+            {%- endif -%}
+            <button type="submit" class="n-form__submit n-ripple">{{ section.settings.submit_label | escape }}</button>
+          {%- endform -%}
+        </div>
+
+        {%- comment -%} id="faq" 供頁尾「常見問題 FAQ」連結跳轉 {%- endcomment -%}
+        <div class="n-panel n-faq" id="faq">
+          <div class="n-faq__card">
+            <h2>{{ section.settings.faq_heading | escape }}</h2>
+            <p class="n-faq__lead">{{ section.settings.faq_text | escape }}</p>
+            <div class="n-faq__list">
+              {%- for block in section.blocks -%}
+                <div {{ block.shopify_attributes }}>
+                  <h3>Q: {{ block.settings.question | escape }}</h3>
+                  <div>{{ block.settings.answer }}</div>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+          <div class="n-faq__more">
+            <h3>{{ section.settings.more_heading | escape }}</h3>
+            <div>{{ section.settings.more_text }}</div>
+            <p>
+              {%- if section.settings.line_url != blank -%}
+                <a class="is-line" href="{{ section.settings.line_url }}" target="_blank" rel="noopener">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 5.82 2 10.53c0 2.96 1.76 5.56 4.41 7.08l-.66 2.46a.5.5 0 00.74.54l3.18-1.74c.75.14 1.53.22 2.33.22 5.52 0 10-3.82 10-8.53S17.52 2 12 2z"/></svg>
+                  LINE 客服諮詢
+                </a>
+              {%- endif -%}
+              {%- if section.settings.email != blank -%}
+                <a href="mailto:{{ section.settings.email | escape }}">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  {{ section.settings.email | escape }}
+                </a>
+              {%- endif -%}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "南芙 聯絡客服",
+  "tag": "section",
+  "limit": 1,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "頁面標題", "default": "聯絡客服" },
+    { "type": "text", "id": "subheading", "label": "副標（手機顯示）", "default": "解答水晶淨化或訂單派送的任何疑問" },
+    { "type": "header", "content": "諮詢表單" },
+    { "type": "paragraph", "content": "表單會寄到後台「設定 > 通知」的寄件者信箱。Shopify 內建表單不支援附件。" },
+    { "type": "text", "id": "form_heading", "label": "標題", "default": "諮詢表單" },
+    { "type": "textarea", "id": "topics", "label": "問題類型", "info": "一行一個，清空就不顯示", "default": "訂單與配送問題\n水晶保養與消磁\n其他問題" },
+    { "type": "textarea", "id": "body_placeholder", "label": "訊息欄提示", "default": "請提供您的詳細遭遇，包含訂單編號、商品名稱或您的具體需求，我們將在 24 小時內儘速回覆..." },
+    { "type": "text", "id": "newsletter_label", "label": "訂閱勾選文字", "info": "勾選結果會寫在通知信裡，不會自動加入訂閱名單。清空就不顯示", "default": "訂閱南芙晨報" },
+    { "type": "text", "id": "submit_label", "label": "按鈕文字", "default": "送出諮詢單" },
+    { "type": "text", "id": "success", "label": "送出成功訊息", "default": "諮詢表單已成功送出！客服人員將於 24 小時內回覆至您的信箱。" },
+    { "type": "header", "content": "常見問題" },
+    { "type": "text", "id": "faq_heading", "label": "標題", "default": "常見問題精選 FAQ" },
+    { "type": "text", "id": "faq_text", "label": "說明", "default": "在發送諮詢前，可先嘗試瀏覽以下最常見問題" },
+    { "type": "header", "content": "其他聯繫管道" },
+    { "type": "text", "id": "more_heading", "label": "標題", "default": "其他聯繫管道 More Contact Channels" },
+    { "type": "richtext", "id": "more_text", "label": "說明", "default": "<p>如果問題非常緊急，您也可以透過 LINE 官方帳號 <strong>@nymph.tw</strong> (工作日 10:00 - 18:00) 尋求即時線上客服協助。</p>" },
+    { "type": "url", "id": "line_url", "label": "LINE 網址", "info": "沒填就不顯示按鈕" },
+    { "type": "text", "id": "email", "label": "客服信箱", "default": "service@nymph.com" }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "問與答",
+      "settings": [
+        { "type": "text", "id": "question", "label": "問題", "default": "水晶產品要如何淨化消磁？" },
+        { "type": "richtext", "id": "answer", "label": "回答", "default": "<p>寫下回答。</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "南芙 聯絡客服", "blocks": [{ "type": "faq" }] }]
+}
+{% endschema %}

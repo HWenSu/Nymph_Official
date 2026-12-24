@@ -1,0 +1,244 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign first_media = current_variant.featured_media | default: product.featured_media
+  assign form_id = 'nymph-product-form-' | append: section.id
+  assign list_url = collection.url | default: routes.all_products_collection_url
+  assign list_title = collection.title | default: '所有商品'
+  if collection.handle == 'all'
+    assign list_title = '所有商品'
+  endif
+-%}
+<div class="nymph n-detail">
+  <nymph-product class="n-detail__inner" data-currency="{{ cart.currency.iso_code }}" data-product-id="{{ product.id }}">
+    <div class="n-topbar">
+      <nav class="n-crumbs" aria-label="目前位置">
+        <a href="{{ routes.root_url }}">首頁</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ list_url }}">{{ list_title | escape }}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ product.title | escape }}</span>
+      </nav>
+    </div>
+
+    <div class="n-detail__layout">
+      <div class="n-gallery">
+        <div class="n-gallery__main">
+          {%- for media in product.media -%}
+            <div
+              class="n-gallery__item{% if media.id == first_media.id %} is-active{% endif %}"
+              data-media-id="{{ media.id }}"
+            >
+              {%- if media.media_type == 'image' -%}
+                {%- liquid
+                  assign media_loading = 'lazy'
+                  if media.id == first_media.id
+                    assign media_loading = 'eager'
+                  endif
+                  assign media_alt = media.alt | default: product.title
+                  render 'custom-image', image: media.preview_image, alt: media_alt, loading: media_loading, sizes: '(min-width: 1280px) 720px, (min-width: 768px) 50vw, 100vw'
+                -%}
+              {%- else -%}
+                {{ media | media_tag: image_size: '1100x', controls: true }}
+              {%- endif -%}
+            </div>
+          {%- else -%}
+            <div class="n-gallery__item is-active">
+              {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            </div>
+          {%- endfor -%}
+        </div>
+        {%- if product.media.size > 1 -%}
+          <div class="n-gallery__thumbs">
+            {%- for media in product.media -%}
+              <button
+                type="button"
+                data-thumb="{{ media.id }}"
+                aria-label="商品圖 {{ forloop.index }}"
+                {% if media.id == first_media.id %}aria-current="true"{% endif %}
+              >
+                <img
+                  src="{{ media.preview_image | image_url: width: 120, height: 120, crop: 'center' }}"
+                  alt=""
+                  width="56"
+                  height="56"
+                  loading="lazy"
+                >
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="n-buy">
+        <div>
+          {%- if product.type != blank or current_variant.sku != blank -%}
+            <p class="n-buy__type" data-label data-type="{{ product.type | escape }}">
+              {{- product.type | escape -}}
+              {%- if product.type != blank and current_variant.sku != blank %} / {% endif -%}
+              {{- current_variant.sku | escape -}}
+            </p>
+          {%- endif -%}
+          <h1>{{ product.title | escape }}</h1>
+          {%- if product.metafields.custom.subtitle != blank -%}
+            <p class="n-buy__sub">{{ product.metafields.custom.subtitle | escape }}</p>
+          {%- endif -%}
+        </div>
+
+        <div class="n-buy__price">
+          <strong data-price>{% render 'custom-price', price: current_variant.price %}</strong>
+          <s data-compare{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>
+            {%- render 'custom-price', price: current_variant.compare_at_price -%}
+          </s>
+          {%- if section.settings.shipping_note != blank -%}
+            <span>{{ section.settings.shipping_note | escape }}</span>
+          {%- endif -%}
+        </div>
+
+        {%- if product.description != blank -%}
+          <div class="n-buy__text">{{ product.description }}</div>
+        {%- endif -%}
+
+        <hr>
+
+        <product-form class="n-buybar" data-section-id="{{ section.id }}">
+          {%- form 'product', product, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+            <input type="hidden" name="id" class="product-variant-id" value="{{ current_variant.id }}">
+
+            <div class="n-buybar__total" aria-live="polite">
+              <span data-summary>
+                {%- if product.has_only_default_variant -%}數量{%- else -%}{{ current_variant.title | escape }}{%- endif %} × 1
+              </span>
+              <strong data-total>{% render 'custom-price', price: current_variant.price %}</strong>
+            </div>
+
+            {%- unless product.has_only_default_variant -%}
+              {%- for option in product.options_with_values -%}
+                <fieldset class="n-option">
+                  <legend>
+                    <span>{{ option.name | escape }}</span>
+                    <span data-option-current>{{ option.selected_value | escape }}</span>
+                  </legend>
+                  <div>
+                    {%- for value in option.values -%}
+                      <label>
+                        <input
+                          type="radio"
+                          name="nymph-option-{{ section.id }}-{{ option.position }}"
+                          value="{{ value | escape }}"
+                          data-option="{{ option.position }}"
+                          {% if value.selected %}checked{% endif %}
+                          autocomplete="off"
+                        >
+                        <span>{{ value | escape }}</span>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                </fieldset>
+              {%- endfor -%}
+            {%- endunless -%}
+
+            <div class="n-cta">
+              <div class="n-qty">
+                <button type="button" data-qty="-1" aria-label="減少數量">-</button>
+                <input
+                  type="number"
+                  name="quantity"
+                  value="{{ current_variant.quantity_rule.min | default: 1 }}"
+                  min="{{ current_variant.quantity_rule.min | default: 1 }}"
+                  {% if current_variant.quantity_rule.max != null %}max="{{ current_variant.quantity_rule.max }}"{% endif %}
+                  step="{{ current_variant.quantity_rule.increment | default: 1 }}"
+                  inputmode="numeric"
+                  aria-label="數量"
+                  autocomplete="off"
+                >
+                <button type="button" data-qty="1" aria-label="增加數量">+</button>
+              </div>
+              <button
+                type="submit"
+                name="add"
+                class="n-cta__add n-ripple"
+                {% unless current_variant.available %}disabled{% endunless %}
+              >
+                <span data-add-label="{{ section.settings.add_label | escape }}">
+                  {%- if current_variant.available -%}{{ section.settings.add_label | escape }}{%- else -%}已售完{%- endif -%}
+                </span>
+                <span class="n-cart-ico" aria-hidden="true"></span>
+                <span class="loading__spinner hidden" aria-hidden="true"></span>
+              </button>
+              {%- if section.settings.show_wishlist -%}
+                <button type="button" class="n-cta__wish" data-wish aria-pressed="false" aria-label="收藏商品">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                </button>
+              {%- endif -%}
+            </div>
+            {%- if section.settings.show_dynamic_checkout -%}
+              <div class="n-buybar__fast">{{ form | payment_button }}</div>
+            {%- endif -%}
+          {%- endform -%}
+          <div class="product-form__error-message-wrapper n-buybar__error" role="alert" hidden>
+            <span class="product-form__error-message"></span>
+          </div>
+        </product-form>
+
+        <div class="n-trust">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when '@app' -%}
+                {% render block %}
+              {%- when 'trust' -%}
+                <p {{ block.shopify_attributes }}>
+                  {%- if block.settings.icon == 'return' -%}
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                  {%- else -%}
+                    {%- assign icon_file = 'nymph-shop-trust-' | append: block.settings.icon | append: '.svg' -%}
+                    <img src="{{ icon_file | asset_url }}" alt="" width="16" height="16" loading="lazy">
+                  {%- endif -%}
+                  <span>{{ block.settings.text | escape }}</span>
+                </p>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    <p class="n-toast" role="status" hidden></p>
+    <script type="application/json" data-variants>{{ product.variants | json }}</script>
+  </nymph-product>
+</div>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'custom-shop.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "南芙 商品頁",
+  "tag": "section",
+  "enabled_on": { "templates": ["product"] },
+  "limit": 1,
+  "settings": [
+    { "type": "text", "id": "shipping_note", "label": "價格旁的提示", "info": "請和後台的運費設定一致", "default": "滿 NT$2,000 免運費" },
+    { "type": "text", "id": "add_label", "label": "購買按鈕文字", "default": "加入購物車" },
+    { "type": "checkbox", "id": "show_wishlist", "label": "顯示收藏愛心", "info": "只記在顧客目前的瀏覽器", "default": true },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "顯示快速結帳按鈕", "info": "例如 Shop Pay、Apple Pay", "default": false }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "trust",
+      "name": "保證說明",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "圖示", "default": "shield",
+          "options": [
+            { "value": "shield", "label": "盾牌" },
+            { "value": "truck", "label": "貨車" },
+            { "value": "return", "label": "退換" }
+          ]
+        },
+        { "type": "text", "id": "text", "label": "文字", "default": "100% 植萃與礦物成分" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "南芙 商品頁", "blocks": [{ "type": "trust" }] }]
+}
+{% endschema %}

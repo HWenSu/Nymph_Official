@@ -1,0 +1,90 @@
+{% doc %}
+  手機側邊選單，由 sections/custom-header.liquid 引用。
+
+  @param {section} section - 頁首區塊
+{% enddoc %}
+<div class="n-drawer-backdrop" data-menu-close>
+  <button type="button" class="n-drawer-close" data-menu-close aria-label="關閉選單">
+    <img src="{{ 'nymph-drawer-close.svg' | asset_url }}" alt="" width="20" height="20">
+  </button>
+</div>
+
+<aside id="NymphMenu-{{ section.id }}" class="n-drawer" role="dialog" aria-modal="true" aria-label="網站選單" tabindex="-1">
+  <div>
+    <a href="{{ routes.root_url }}" class="n-mark" aria-label="{{ shop.name | escape }}">
+      <img src="{{ 'nymph-mark-a.svg' | asset_url }}" alt="" width="8" height="19">
+      <img src="{{ 'nymph-mark-b.svg' | asset_url }}" alt="" width="8" height="18">
+      <span class="n-wordmark">{{ section.settings.wordmark | escape }}</span>
+    </a>
+    {%- if section.settings.drawer_subtitle != blank -%}
+      <p class="n-drawer__sub">{{ section.settings.drawer_subtitle | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  <div class="n-drawer__rule" aria-hidden="true">✦</div>
+
+  <nav class="n-drawer__nav" aria-label="網站選單">
+    <div>
+      <button type="button" class="n-drawer__toggle" data-menu-toggle aria-expanded="false">
+        <span>{{ section.settings.drawer_group | escape }}</span>
+        <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+      </button>
+      <div class="n-drawer__list" hidden>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'link' and block.settings.mobile == 'group' -%}
+            <a href="{{ block.settings.url }}">{{ block.settings.mobile_label | default: block.settings.label | escape }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- assign categories = section.blocks | where: 'type', 'category' -%}
+        {%- if categories.size > 0 -%}<hr>{%- endif -%}
+        {%- for block in categories -%}
+          <div {{ block.shopify_attributes }}>
+            {%- if block.settings.links != blank -%}
+              <button type="button" class="n-drawer__toggle" data-menu-toggle aria-expanded="false">
+                <span>{{ block.settings.label | escape }}</span>
+                <span class="n-ico n-ico--chev n-ico--ring" aria-hidden="true"></span>
+              </button>
+              <div hidden class="n-drawer__sublist">
+                {%- if block.settings.url != blank -%}<a href="{{ block.settings.url }}">{{ section.settings.all_label | escape }}</a>{%- endif -%}
+                {%- render 'custom-link-list', links: block.settings.links, class: 'n-drawer__sublinks' -%}
+              </div>
+            {%- else -%}
+              <a href="{{ block.settings.url }}">{{ block.settings.label | escape }}</a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'link' and block.settings.mobile == 'top' -%}
+        <a href="{{ block.settings.url }}">{{ block.settings.mobile_label | default: block.settings.label | escape }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+  </nav>
+
+  <div class="n-drawer__foot">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'info' -%}
+        <div {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.heading | escape }}</h3>
+          {%- liquid
+            assign list_class = ''
+            if block.settings.inline
+              assign list_class = 'is-inline'
+            endif
+            render 'custom-link-list', links: block.settings.links, class: list_class
+          -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+    <div>
+      <p class="n-drawer__follow">{{ section.settings.follow_label | escape }}</p>
+      {%- render 'custom-social',
+        icon_set: 'drawer',
+        instagram: section.settings.instagram,
+        facebook: section.settings.facebook,
+        line: section.settings.line
+      -%}
+    </div>
+  </div>
+</aside>
