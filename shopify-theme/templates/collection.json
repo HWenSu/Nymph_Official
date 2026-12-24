@@ -1,0 +1,64 @@
+{
+  "sections": {
+    "nymph_collection": {
+      "type": "custom-collection",
+      "blocks": {
+        "fragrance": {
+          "type": "category",
+          "settings": {
+            "title": "精油與香氛",
+            "link": "/collections/fragrance",
+            "tags": "複方精油\n單方精油\n擴香石\n香氛蠟燭"
+          }
+        },
+        "crystals": {
+          "type": "category",
+          "settings": {
+            "title": "水晶礦石",
+            "link": "/collections/crystals",
+            "tags": "原石系列\n手鍊飾品\n淨化套組"
+          }
+        },
+        "body": {
+          "type": "category",
+          "settings": {
+            "title": "身體護理",
+            "link": "/collections/body",
+            "tags": "精華液\n身體乳\n沐浴用品"
+          }
+        },
+        "divination": {
+          "type": "category",
+          "settings": {
+            "title": "靈性工具",
+            "link": "/collections/divination",
+            "tags": "塔羅牌\n占卜水晶球\n靈擺"
+          }
+        },
+        "gift": {
+          "type": "category",
+          "settings": {
+            "title": "禮盒組合",
+            "link": "/collections/gift",
+            "tags": "節慶限定禮盒 | 節慶限定\n初心體驗組 | 初心體驗"
+          }
+        }
+      },
+      "block_order": [
+        "fragrance",
+        "crystals",
+        "body",
+        "divination",
+        "gift"
+      ],
+      "settings": {
+        "heading": "所有商品",
+        "per_page": 12,
+        "add_label": "加入購物車"
+      }
+    }
+  },
+  "order": [
+    "nymph_collection"
+  ]
+}

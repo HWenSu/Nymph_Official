@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "nymph_cart": {
+      "type": "custom-cart",
+      "settings": {
+        "heading": "購物車",
+        "steps": "購物車\n配送資料\n付款與確認",
+        "items_heading": "訂單內容",
+        "summary_heading": "訂單摘要",
+        "shipping_text": "預計於下一步計算",
+        "checkout_label": "前往結帳",
+        "continue_label": "繼續選購",
+        "empty_title": "您的購物車目前是空的",
+        "empty_text": "探索我們的香氛與礦石，尋找屬於您的日常儀式。",
+        "empty_button": "前往探索"
+      }
+    }
+  },
+  "order": [
+    "nymph_cart"
+  ]
+}

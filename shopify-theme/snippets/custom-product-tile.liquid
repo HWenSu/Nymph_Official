@@ -1,0 +1,52 @@
+{%- doc -%}
+  商品小卡（所有商品頁、為您推薦）。
+
+  @param {product} [product] - 商品；留空時顯示範例商品
+  @param {string} section_id - 所在區塊 id
+  @param {string} button_label - 加入購物車按鈕文字
+  @param {string} [sizes] - 圖片顯示寬度
+  @param {number} [sample_index] - 範例商品編號
+{%- enddoc -%}
+<div class="n-tile">
+  <div class="n-tile__media">
+    {%- if product != blank -%}
+      <a href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+        {%- if product.featured_media != blank -%}
+          {%- render 'custom-image', image: product.featured_media.preview_image, alt: product.title, sizes: sizes -%}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </a>
+      {%- render 'custom-badge', product: product, class: 'n-tile__badge' -%}
+    {%- else -%}
+      {%- assign sample_file = 'nymph-home-sample-' | append: sample_index | append: '.webp' -%}
+      <img src="{{ sample_file | asset_url }}" alt="" width="896" height="1152" loading="lazy">
+    {%- endif -%}
+    {%- render 'custom-add-button',
+      product: product,
+      section_id: section_id,
+      label: button_label,
+      class: 'n-tile__add'
+    -%}
+  </div>
+  <h3>
+    {%- if product != blank -%}
+      <a href="{{ product.url }}">{{ product.title | escape }}</a>
+    {%- else -%}
+      範例商品 {{ sample_index }}
+    {%- endif -%}
+  </h3>
+  <p class="n-tile__price">
+    {%- if product != blank -%}
+      <span>
+        {%- render 'custom-price', price: product.price -%}
+        {%- if product.price_varies %} 起{% endif -%}
+      </span>
+      {%- if product.compare_at_price > product.price -%}
+        <s>{% render 'custom-price', price: product.compare_at_price %}</s>
+      {%- endif -%}
+    {%- else -%}
+      <span>{% render 'custom-price', price: 100000 %}</span>
+    {%- endif -%}
+  </p>
+</div>

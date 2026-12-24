@@ -1,0 +1,10 @@
+{%- doc -%}
+  價格：新台幣顯示為「NT$ 1,280」，其他幣別使用商店設定的格式。
+
+  @param {number} price - 金額（分）
+{%- enddoc -%}
+{%- if cart.currency.iso_code == 'TWD' -%}
+  NT$ {{ price | money_without_currency | split: '.' | first }}
+{%- else -%}
+  {{ price | money }}
+{%- endif -%}

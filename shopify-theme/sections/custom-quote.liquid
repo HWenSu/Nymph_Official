@@ -1,0 +1,49 @@
+<div class="nymph">
+  <div class="n-quote">
+    <div class="n-quote__media">
+      {%- render 'custom-image', image: section.settings.image, fallback: section.settings.image_fallback, alt: '' -%}
+    </div>
+    <div class="n-quote__inner">
+      {%- if section.settings.show_icon -%}
+        <picture class="n-quote__icon">
+          <source media="(max-width: 767.98px)" srcset="{{ 'nymph-home-leaf-m.svg' | asset_url }}">
+          <img src="{{ 'nymph-home-leaf.svg' | asset_url }}" alt="" width="40" height="40" loading="lazy">
+        </picture>
+      {%- endif -%}
+      <blockquote>{{ section.settings.quote | escape | newline_to_br | strip_newlines }}</blockquote>
+      {%- if section.settings.author != blank -%}
+        <p>{{ section.settings.author | escape }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- if section.settings.button_label != blank -%}
+    <div class="n-quote__more">
+      <a
+        class="n-ripple"
+        {% if section.settings.button_link != blank %}href="{{ section.settings.button_link }}"{% endif %}
+      >
+        <span>{{ section.settings.button_label | escape }}</span>
+        <span class="n-ico n-ico--arrow" aria-hidden="true"></span>
+      </a>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "南芙 品牌引言",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "背景圖片" },
+    { "type": "text", "id": "image_fallback", "label": "預設圖片檔名", "info": "沒有選圖片時使用，通常不需要修改" },
+    { "type": "checkbox", "id": "show_icon", "label": "顯示葉子圖示", "default": true },
+    { "type": "textarea", "id": "quote", "label": "引言", "default": "“Our products are tools of remembrance. A spark of fire, a deep breath of root and petal—returning you to your pure essence.”" },
+    { "type": "text", "id": "author", "label": "署名", "default": "— 南芙女神 NYMPH ATELIER" },
+    { "type": "header", "content": "手機版按鈕", "info": "只在手機顯示，位於引言下方" },
+    { "type": "text", "id": "button_label", "label": "按鈕文字", "default": "探索全部商品" },
+    { "type": "url", "id": "button_link", "label": "按鈕連結" }
+  ],
+  "presets": [{ "name": "南芙 品牌引言" }]
+}
+{% endschema %}

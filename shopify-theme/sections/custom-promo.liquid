@@ -1,0 +1,55 @@
+{%- liquid
+  assign stacked = section.settings.stacked
+  if request.design_mode
+    assign stacked = false
+  endif
+-%}
+<div class="nymph n-stack n-stack--promo{% if stacked %} is-stacked{% endif %}">
+  <div class="n-promo">
+    <div class="n-promo__media">
+      {%- render 'custom-image',
+        image: section.settings.image,
+        fallback: section.settings.image_fallback,
+        alt: section.settings.heading
+      -%}
+    </div>
+    <div class="n-promo__inner">
+      <div class="n-promo__copy">
+        {%- if section.settings.kicker != blank -%}
+          <p class="n-promo__kicker">{{ section.settings.kicker | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2>{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="n-promo__text">{{ section.settings.text | escape | newline_to_br | strip_newlines }}</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.button_label != blank -%}
+        <a
+          class="n-promo__button n-ripple"
+          {% if section.settings.button_link != blank %}href="{{ section.settings.button_link }}"{% endif %}
+        >{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "南芙 促銷橫幅",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "背景圖片", "info": "建議 2400 × 1200 以上" },
+    { "type": "text", "id": "image_fallback", "label": "預設圖片檔名", "info": "沒有選圖片時使用，通常不需要修改" },
+    { "type": "text", "id": "kicker", "label": "小標", "default": "SEASONAL INSPIRATION" },
+    { "type": "text", "id": "heading", "label": "標題", "default": "秋日靈感・限定優惠" },
+    { "type": "textarea", "id": "text", "label": "說明" },
+    { "type": "text", "id": "button_label", "label": "按鈕文字", "default": "了解更多" },
+    { "type": "url", "id": "button_link", "label": "按鈕連結" },
+    { "type": "checkbox", "id": "stacked", "label": "桌機堆疊捲動", "info": "橫幅停在畫面上，下一個區塊會往上蓋過它。在編輯器中會暫停。", "default": true }
+  ],
+  "presets": [{ "name": "南芙 促銷橫幅" }]
+}
+{% endschema %}

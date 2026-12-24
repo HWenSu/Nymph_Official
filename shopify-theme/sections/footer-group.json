@@ -1,0 +1,52 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "nymph-footer": {
+      "type": "custom-footer",
+      "blocks": {
+        "buying": {
+          "type": "links",
+          "settings": {
+            "heading": "購買須知",
+            "links": "付款與配送 | /policies/shipping-policy\n退換貨政策 | /policies/refund-policy\n常見問題 FAQ | /pages/contact#faq\n水晶消磁說明 | /pages/contact#faq"
+          }
+        },
+        "terms": {
+          "type": "links",
+          "settings": {
+            "heading": "顧客條款",
+            "links": "服務條款 | /policies/terms-of-service\n隱私權政策 | /policies/privacy-policy\n免責聲明"
+          }
+        }
+      },
+      "block_order": [
+        "buying",
+        "terms"
+      ],
+      "settings": {
+        "heading": "訂閱南芙晨報",
+        "text": "每月獲取一封關於月相、植物香氣、水晶能量及內在平靜的溫柔提醒。首購可享 9 折。",
+        "placeholder": "輸入您的電子信箱 Email",
+        "button": "訂閱",
+        "success": "感謝您的訂閱！",
+        "follow_heading": "追蹤南芙",
+        "contact": "LINE 官方帳號: @nymph.tw\n客服信箱: service@nymph.com",
+        "copyright": "南芙女神 nymph Atelier. All Rights Reserved.",
+        "tagline": "Serenity in everyday rituals."
+      }
+    }
+  },
+  "order": [
+    "nymph-footer"
+  ]
+}

@@ -1,0 +1,165 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "nymph-header": {
+      "type": "custom-header",
+      "blocks": {
+        "about": {
+          "type": "link",
+          "settings": {
+            "label": "關於我們",
+            "url": "/pages/about",
+            "desktop": true,
+            "mobile": "top"
+          }
+        },
+        "all": {
+          "type": "link",
+          "settings": {
+            "label": "所有商品",
+            "url": "/collections/all",
+            "desktop": true,
+            "mobile": "group",
+            "mobile_label": "全部商品"
+          }
+        },
+        "sale": {
+          "type": "link",
+          "settings": {
+            "label": "折扣優惠",
+            "url": "/collections/sale",
+            "desktop": true,
+            "mobile": "group"
+          }
+        },
+        "gift": {
+          "type": "link",
+          "settings": {
+            "label": "禮盒系列",
+            "url": "/collections/gift",
+            "desktop": true,
+            "mobile": "group"
+          }
+        },
+        "account": {
+          "type": "link",
+          "settings": {
+            "label": "會員中心",
+            "url": "/account",
+            "desktop": false,
+            "mobile": "top"
+          }
+        },
+        "cat-fragrance": {
+          "type": "category",
+          "settings": {
+            "label": "精油與香氛",
+            "url": "/collections/fragrance",
+            "links": "複方精油 | /collections/fragrance/複方精油\n單方精油 | /collections/fragrance/單方精油\n擴香石 | /collections/fragrance/擴香石\n香氛蠟燭 | /collections/fragrance/香氛蠟燭"
+          }
+        },
+        "cat-crystals": {
+          "type": "category",
+          "settings": {
+            "label": "水晶礦石",
+            "url": "/collections/crystals",
+            "links": "原石系列 | /collections/crystals/原石系列\n手鍊飾品 | /collections/crystals/手鍊飾品\n淨化套組 | /collections/crystals/淨化套組"
+          }
+        },
+        "cat-body": {
+          "type": "category",
+          "settings": {
+            "label": "身體護理",
+            "url": "/collections/body",
+            "links": "精華液 | /collections/body/精華液\n身體乳 | /collections/body/身體乳\n沐浴用品 | /collections/body/沐浴用品"
+          }
+        },
+        "cat-divination": {
+          "type": "category",
+          "settings": {
+            "label": "靈性工具",
+            "url": "/collections/divination",
+            "links": "塔羅牌 | /collections/divination/塔羅牌\n占卜水晶球 | /collections/divination/占卜水晶球\n靈擺 | /collections/divination/靈擺"
+          }
+        },
+        "cat-gift": {
+          "type": "category",
+          "settings": {
+            "label": "禮盒組合",
+            "url": "/collections/gift",
+            "links": "節慶限定禮盒 | /collections/gift/節慶限定\n初心體驗組 | /collections/gift/初心體驗"
+          }
+        },
+        "info-about": {
+          "type": "info",
+          "settings": {
+            "heading": "關於南芙",
+            "links": "南芙女神 Atelier | /pages/about",
+            "inline": false
+          }
+        },
+        "info-range": {
+          "type": "info",
+          "settings": {
+            "heading": "產品系列",
+            "links": "天然大豆蠟燭 | /collections/fragrance/香氛蠟燭\n水晶礦石精品 | /collections/crystals\n精油香氛系列 | /collections/fragrance\n身心靈禮盒 | /collections/gift",
+            "inline": false
+          }
+        },
+        "info-member": {
+          "type": "info",
+          "settings": {
+            "heading": "會員服務",
+            "links": "會員專區 | /account\n訂單查詢 | /account\n服務說明 | /pages/contact",
+            "inline": true
+          }
+        },
+        "info-contact": {
+          "type": "info",
+          "settings": {
+            "heading": "聯絡資訊",
+            "links": "LINE 官方帳號：@nymph.tw\n客服信箱：service@nymph.com | mailto:service@nymph.com",
+            "inline": false
+          }
+        }
+      },
+      "block_order": [
+        "about",
+        "all",
+        "sale",
+        "gift",
+        "account",
+        "cat-fragrance",
+        "cat-crystals",
+        "cat-body",
+        "cat-divination",
+        "cat-gift",
+        "info-about",
+        "info-range",
+        "info-member",
+        "info-contact"
+      ],
+      "settings": {
+        "wordmark": "NYMPH",
+        "search_placeholder": "尋找南芙靈感...",
+        "drawer_subtitle": "Serenity in everyday rituals・南芙女神",
+        "drawer_group": "所有商品",
+        "all_label": "全部",
+        "follow_label": "Follow Rituals"
+      }
+    }
+  },
+  "order": [
+    "nymph-header"
+  ]
+}

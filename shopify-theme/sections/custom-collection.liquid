@@ -1,0 +1,338 @@
+{%- liquid
+  assign all_url = routes.all_products_collection_url
+  assign active_title = ''
+  assign active_url = ''
+  for block in section.blocks
+    assign base = block.settings.link
+    assign base_slash = base | append: '/'
+    if base != blank and block.type == 'category'
+      if request.path == base or request.path contains base_slash
+        assign active_title = block.settings.title
+        assign active_url = base
+      endif
+    endif
+  endfor
+  if active_title == blank and collection.url != all_url and collection.handle != 'all'
+    assign active_title = collection.title
+    assign active_url = collection.url
+  endif
+
+  assign price_filter = null
+  assign filtered = false
+  for filter in collection.filters
+    if filter.type == 'price_range'
+      assign price_filter = filter
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign filtered = true
+      endif
+    elsif filter.active_values.size > 0
+      assign filtered = true
+    endif
+  endfor
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign show_samples = false
+  if collections.all.all_products_count == 0 and filtered == false
+    assign show_samples = true
+  endif
+  assign tile_sizes = '(min-width: 1280px) 320px, (min-width: 768px) 33vw, 50vw'
+-%}
+<div class="nymph n-shop">
+  <nymph-collection class="n-shop__inner" data-section-id="{{ section.id }}">
+    <div class="n-topbar">
+      <nav class="n-crumbs" aria-label="目前位置">
+        <a href="{{ routes.root_url }}">首頁</a>
+        <span aria-hidden="true">/</span>
+        {%- if active_title != blank -%}
+          <a href="{{ all_url }}">{{ section.settings.heading | escape }}</a>
+          <span aria-hidden="true">/</span>
+          {%- if current_tags -%}
+            <a href="{{ active_url }}">{{ active_title | escape }}</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{{ current_tags | join: '、' | escape }}</span>
+          {%- else -%}
+            <span aria-current="page">{{ active_title | escape }}</span>
+          {%- endif -%}
+        {%- else -%}
+          <span aria-current="page">{{ section.settings.heading | escape }}</span>
+        {%- endif -%}
+      </nav>
+      <select class="n-select" name="sort_by" form="NymphFilters-{{ section.id }}" aria-label="排序方式" autocomplete="off">
+        {%- for option in collection.sort_options -%}
+          {%- liquid
+            case option.value
+              when 'manual'
+                assign sort_label = '精選推薦'
+              when 'best-selling'
+                assign sort_label = '熱銷排行'
+              when 'title-ascending'
+                assign sort_label = '名稱: A 到 Z'
+              when 'title-descending'
+                assign sort_label = '名稱: Z 到 A'
+              when 'price-ascending'
+                assign sort_label = '價格: 由低至高'
+              when 'price-descending'
+                assign sort_label = '價格: 由高至低'
+              when 'created-ascending'
+                assign sort_label = '上架: 由舊到新'
+              when 'created-descending'
+                assign sort_label = '上架: 由新到舊'
+              else
+                assign sort_label = option.name
+            endcase
+          -%}
+          <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>
+            {%- if option.value == 'manual' or option.value == 'best-selling' -%}排序方式: {% endif -%}
+            {{ sort_label }}
+          </option>
+        {%- endfor -%}
+      </select>
+    </div>
+
+    <h1 class="visually-hidden">{{ active_title | default: section.settings.heading | escape }}</h1>
+
+    <button type="button" class="n-filter-open" data-filter-open aria-haspopup="dialog" aria-expanded="false">
+      <img src="{{ 'nymph-shop-filter.svg' | asset_url }}" alt="" width="16" height="16"><span>篩選商品</span>
+    </button>
+
+    <div class="n-shop__layout">
+      <div class="n-sheet-backdrop" data-filter-close></div>
+      <aside class="n-sheet" aria-label="商品篩選">
+        <button type="button" class="n-sheet__handle" data-filter-close aria-label="關閉篩選"></button>
+        <form
+          class="n-sheet__form"
+          id="NymphFilters-{{ section.id }}"
+          action="{{ request.path }}"
+          method="get"
+        >
+          <div class="n-sheet__body">
+            <div>
+              <h2 class="n-sheet__title">商品分類</h2>
+              <div class="n-side">
+                {%- for block in section.blocks -%}
+                  {%- case block.type -%}
+                    {%- when '@app' -%}
+                      {% render block %}
+                    {%- when 'category' -%}
+                      {%- liquid
+                        assign base = block.settings.link
+                        assign is_active = false
+                        if base != blank and base == active_url
+                          assign is_active = true
+                        endif
+                        assign is_open = is_active
+                        if active_title == blank and forloop.first
+                          assign is_open = true
+                        endif
+                        assign rows = block.settings.tags | strip | newline_to_br | split: '<br />'
+                      -%}
+                      <details class="n-side__group"{% if is_open %} open{% endif %} {{ block.shopify_attributes }}>
+                        <summary>
+                          <span>{{ block.settings.title | escape }}</span>
+                          <span class="n-ico n-ico--ring" aria-hidden="true"></span>
+                        </summary>
+                        <ul role="list">
+                          <li>
+                            <a
+                              href="{{ base | default: all_url }}"
+                              {% if is_active and current_tags == blank %}aria-current="page"{% endif %}
+                            >全部</a>
+                          </li>
+                          {%- for row in rows -%}
+                            {%- liquid
+                              assign parts = row | strip | split: '|'
+                              assign label = parts[0] | strip
+                              assign tag = parts[1] | default: label | strip
+                              if label == blank
+                                continue
+                              endif
+                              assign tag_handle = tag | handleize
+                              assign is_current = false
+                              if is_active
+                                for current in current_tags
+                                  assign current_handle = current | handleize
+                                  if current_handle == tag_handle
+                                    assign is_current = true
+                                  endif
+                                endfor
+                              endif
+                            -%}
+                            <li>
+                              <a
+                                href="{{ base | append: '/' | append: tag_handle | escape }}"
+                                {% if is_current %}aria-current="page"{% endif %}
+                              >{{ label | escape }}</a>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      </details>
+                  {%- endcase -%}
+                {%- endfor -%}
+              </div>
+            </div>
+
+            {%- for filter in collection.filters -%}
+              {%- if filter.type == 'list' and filter.param_name != 'filter.v.availability' -%}
+                <fieldset class="n-facet">
+                  <legend class="n-sheet__title">
+                    {%- if filter.param_name == 'filter.p.vendor' -%}品牌精選{%- else -%}{{ filter.label | escape }}{%- endif -%}
+                  </legend>
+                  <div class="n-pills">
+                    {%- for value in filter.values -%}
+                      <label>
+                        <input
+                          type="checkbox"
+                          name="{{ value.param_name }}"
+                          value="{{ value.value }}"
+                          {% if value.active %}checked{% endif %}
+                          {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                        >
+                        <span>{{ value.label | escape }}</span>
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                </fieldset>
+              {%- endif -%}
+            {%- endfor -%}
+
+            {%- if price_filter != null and price_filter.range_max > 0 -%}
+              {%- liquid
+                assign price_top = price_filter.range_max | divided_by: 100.0 | ceil
+                assign price_from = price_filter.min_value.value | default: 0 | divided_by: 100
+                assign price_to = price_top
+                if price_filter.max_value.value != null
+                  assign price_to = price_filter.max_value.value | divided_by: 100
+                endif
+              -%}
+              <nymph-price-range class="n-price" data-currency="{{ cart.currency.iso_code }}">
+                <h2 class="n-sheet__title">價格區間</h2>
+                <div class="n-price__track">
+                  <div class="n-price__fill"></div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="{{ price_top }}"
+                    value="{{ price_from }}"
+                    data-name="{{ price_filter.min_value.param_name }}"
+                    aria-label="最低價格"
+                    autocomplete="off"
+                  >
+                  <input
+                    type="range"
+                    min="0"
+                    max="{{ price_top }}"
+                    value="{{ price_to }}"
+                    data-name="{{ price_filter.max_value.param_name }}"
+                    aria-label="最高價格"
+                    autocomplete="off"
+                  >
+                  <span class="n-price__thumb"></span>
+                  <span class="n-price__thumb"></span>
+                </div>
+                <p class="n-price__labels"><span></span><span></span></p>
+              </nymph-price-range>
+            {%- endif -%}
+          </div>
+          <button type="submit" class="n-sheet__apply">套用篩選</button>
+        </form>
+      </aside>
+
+      <div class="n-shop__results" data-results aria-live="polite">
+        {%- paginate collection.products by section.settings.per_page -%}
+          {%- if active_title != blank or filtered -%}
+            <div class="n-shop__status">
+              <span>
+                {%- if current_tags -%}
+                  {{ active_title | escape }} / {{ current_tags | join: '、' | escape }}
+                {%- else -%}
+                  {{ active_title | default: '篩選結果' | escape }}
+                {%- endif -%}
+                ：共 {{ collection.products_count }} 件商品
+              </span>
+              <a href="{% if filtered %}{{ request.path }}{% else %}{{ all_url }}{% endif %}"{% if filtered %} data-clear{% endif %}>清除篩選</a>
+            </div>
+          {%- endif -%}
+
+          {%- if collection.products.size > 0 -%}
+            <div class="n-tiles n-tiles--shop">
+              {%- for product in collection.products -%}
+                {%- render 'custom-product-tile',
+                  product: product,
+                  section_id: section.id,
+                  button_label: section.settings.add_label,
+                  sizes: tile_sizes
+                -%}
+              {%- endfor -%}
+            </div>
+          {%- elsif show_samples -%}
+            <div class="n-tiles n-tiles--shop">
+              {%- for i in (1..6) -%}
+                {%- assign sample_index = forloop.index0 | modulo: 4 | plus: 1 -%}
+                {%- render 'custom-product-tile',
+                  product: blank,
+                  section_id: section.id,
+                  button_label: section.settings.add_label,
+                  sample_index: sample_index
+                -%}
+              {%- endfor -%}
+            </div>
+          {%- else -%}
+            <div class="n-shop__empty">
+              <p>{% if collection.all_products_count == 0 %}這個系列的商品準備中{% else %}目前沒有符合條件的商品{% endif %}</p>
+              <a href="{{ all_url }}">查看全部商品</a>
+            </div>
+          {%- endif -%}
+
+          {%- if paginate.pages > 1 -%}
+            <nav class="n-pager" aria-label="分頁" data-pager>
+              {%- if paginate.previous -%}
+                <a href="{{ paginate.previous.url }}" aria-label="上一頁"><span class="n-ico n-ico--chev n-ico--left" aria-hidden="true"></span></a>
+              {%- endif -%}
+              {%- for part in paginate.parts -%}
+                {%- if part.is_link -%}
+                  <a href="{{ part.url }}" aria-label="第 {{ part.title }} 頁">{{ part.title }}</a>
+                {%- elsif part.title == paginate.current_page -%}
+                  <span aria-current="page">{{ part.title }}</span>
+                {%- else -%}
+                  <i>{{ part.title }}</i>
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if paginate.next -%}
+                <a href="{{ paginate.next.url }}" aria-label="下一頁"><span class="n-ico n-ico--chev" aria-hidden="true"></span></a>
+              {%- endif -%}
+            </nav>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+    </div>
+  </nymph-collection>
+</div>
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'custom-shop.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "南芙 商品列表",
+  "tag": "section",
+  "enabled_on": { "templates": ["collection"] },
+  "limit": 1,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "標題", "default": "所有商品" },
+    { "type": "range", "id": "per_page", "label": "每頁商品數", "min": 6, "max": 48, "step": 3, "default": 12 },
+    { "type": "text", "id": "add_label", "label": "加入購物車按鈕文字", "default": "加入購物車" },
+    { "type": "paragraph", "content": "價格與品牌篩選由 Shopify 的「Search & Discovery」App 提供，可在那裡開啟或關閉。" }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "category",
+      "name": "側欄分類",
+      "settings": [
+        { "type": "text", "id": "title", "label": "名稱", "default": "分類" },
+        { "type": "text", "id": "link", "label": "系列網址", "info": "例如 /collections/fragrance", "default": "/collections/all" },
+        { "type": "textarea", "id": "tags", "label": "子分類", "info": "一行一個，名稱要和商品標籤（tag）相同；不同時寫成「顯示名稱 | 標籤」" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "南芙 商品列表", "blocks": [{ "type": "category" }] }]
+}
+{% endschema %}

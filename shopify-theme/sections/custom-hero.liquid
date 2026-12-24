@@ -1,0 +1,66 @@
+{%- liquid
+  assign animate = section.settings.animate
+  if request.design_mode
+    assign animate = false
+  endif
+-%}
+<div class="nymph n-stack n-stack--hero{% if animate %} is-stacked{% endif %}">
+  <nymph-hero class="n-hero{% if animate %} n-hero--animate{% endif %}">
+    <div class="n-hero__media">
+      {%- render 'custom-image',
+        image: section.settings.image,
+        fallback: section.settings.image_fallback,
+        alt: section.settings.heading,
+        loading: 'eager'
+      -%}
+    </div>
+    <div class="n-hero__shade"></div>
+
+    {%- if animate -%}
+      <div class="n-hero__logo" aria-hidden="true">
+        <img src="{{ 'nymph-home-logo.svg' | asset_url }}" alt="" width="200" height="200">
+      </div>
+    {%- endif -%}
+
+    <div class="n-hero__content">
+      {%- if section.settings.kicker != blank -%}
+        <p class="n-hero__kicker n-hero__item">{{ section.settings.kicker | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h1 class="n-hero__item">{{ section.settings.heading | escape }}</h1>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="n-hero__text n-hero__item">{{ section.settings.text | escape | newline_to_br | strip_newlines }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a
+          class="n-hero__button n-hero__item n-ripple"
+          {% if section.settings.button_link != blank %}href="{{ section.settings.button_link }}"{% endif %}
+        >
+          <span>{{ section.settings.button_label | escape }}</span>
+          <span class="n-ico n-ico--arrow" aria-hidden="true"></span>
+        </a>
+      {%- endif -%}
+    </div>
+  </nymph-hero>
+</div>
+
+{% schema %}
+{
+  "name": "南芙 主視覺",
+  "tag": "section",
+  "enabled_on": { "templates": ["index"] },
+  "limit": 1,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "背景圖片", "info": "建議 2400 × 1200 以上" },
+    { "type": "text", "id": "image_fallback", "label": "預設圖片檔名", "info": "沒有選圖片時使用，通常不需要修改" },
+    { "type": "text", "id": "kicker", "label": "小標", "default": "THE ART OF SACRED RITUALS" },
+    { "type": "text", "id": "heading", "label": "標題", "default": "與靈魂對話的香氣" },
+    { "type": "textarea", "id": "text", "label": "說明", "default": "在每一次呼吸與凝視中，尋回失落的內在平靜。\n源自大自然的植物芳香與礦石結晶，為日常注入神聖療癒能量。" },
+    { "type": "text", "id": "button_label", "label": "按鈕文字", "default": "立即選購" },
+    { "type": "url", "id": "button_link", "label": "按鈕連結" },
+    { "type": "checkbox", "id": "animate", "label": "桌機捲動動畫", "info": "先出現 Logo，往下捲再出現文字。在編輯器中會暫停動畫，方便編輯。", "default": true }
+  ],
+  "presets": [{ "name": "南芙 主視覺" }]
+}
+{% endschema %}

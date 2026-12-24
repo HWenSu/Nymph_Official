@@ -1,0 +1,25 @@
+<div class="nymph n-agarden">
+  <div class="n-agarden__bg">
+    {%- render 'custom-image', image: section.settings.image, fallback: 'nymph-about-garden.webp' -%}
+  </div>
+  <div class="n-agarden__stage">
+    <picture class="n-agarden__note" data-nymph-reveal>
+      <source media="(min-width: 768px)" srcset="{{ 'nymph-about-note.webp' | asset_url }}">
+      <img src="{{ 'nymph-about-note-m.webp' | asset_url }}" alt="" width="716" height="479" loading="lazy">
+    </picture>
+    <img class="n-agarden__sprig" src="{{ 'nymph-about-sprig.webp' | asset_url }}" alt="" width="51" height="69" loading="lazy">
+    <h2 data-nymph-reveal>{{ section.settings.heading | escape }}</h2>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "南芙 花園告示",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "背景圖片", "info": "建議寬 2000 以上" },
+    { "type": "text", "id": "heading", "label": "告示文字", "info": "建議三個短字", "default": "The Garden Magic" }
+  ],
+  "presets": [{ "name": "南芙 花園告示" }]
+}
+{% endschema %}

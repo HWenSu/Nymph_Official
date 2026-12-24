@@ -1,0 +1,30 @@
+{% doc %}
+  將後台「一行一個連結」的文字轉成清單。格式：名稱 | 網址（沒有網址就只顯示文字）
+
+  @param {string} links - 多行文字
+  @param {string} [class] - ul 的 class
+{% enddoc %}
+{%- liquid
+  assign rows = links | strip | newline_to_br | split: '<br />'
+-%}
+{%- if rows.size > 0 -%}
+  <ul{% if class != blank %} class="{{ class }}"{% endif %} role="list">
+    {%- for row in rows -%}
+      {%- liquid
+        assign parts = row | strip | split: '|'
+        assign label = parts[0] | strip
+        assign url = parts[1] | strip
+        if label == blank
+          continue
+        endif
+      -%}
+      <li>
+        {%- if url != blank -%}
+          <a href="{{ url | escape }}">{{ label | escape }}</a>
+        {%- else -%}
+          <span>{{ label | escape }}</span>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

@@ -1,0 +1,147 @@
+{%- liquid
+  assign is_home = false
+  if template.name == 'index'
+    assign is_home = true
+  endif
+-%}
+<nymph-header class="nymph"{% if template.name == 'cart' %} data-always-visible{% endif %}>
+  <header class="n-header{% if is_home %} n-header--home{% endif %}">
+    <div class="n-search" data-search role="search">
+      <form action="{{ routes.search_url }}" method="get">
+        <input type="search" name="q" placeholder="{{ section.settings.search_placeholder | escape }}" aria-label="搜尋商品" autocomplete="off">
+        <input type="hidden" name="type" value="product">
+        <button type="submit" aria-label="搜尋">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </button>
+      </form>
+      <button type="button" class="n-search__close" data-search-close aria-label="關閉搜尋">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="n-header__bar">
+      <button type="button" class="n-header__toggle" data-menu-open-btn aria-label="開啟選單" aria-expanded="false" aria-controls="NymphMenu-{{ section.id }}">
+        <img src="{{ 'nymph-menu.svg' | asset_url }}" alt="" width="18" height="14">
+      </button>
+
+      <a href="{{ routes.root_url }}" class="n-header__logo" aria-label="{{ shop.name | escape }} 首頁">
+        {%- if section.settings.logo != blank -%}
+          {{ section.settings.logo | image_url: width: 400 | image_tag: loading: 'eager', alt: '' }}
+        {%- else -%}
+          <img src="{{ 'nymph-logo.svg' | asset_url }}" alt="" width="128" height="54">
+        {%- endif -%}
+        <span class="n-mark">
+          <img src="{{ 'nymph-mark-a.svg' | asset_url }}" alt="" width="8" height="19">
+          <img src="{{ 'nymph-mark-b.svg' | asset_url }}" alt="" width="8" height="18">
+          <span class="n-wordmark">{{ section.settings.wordmark | escape }}</span>
+        </span>
+      </a>
+
+      <nav class="n-header__nav" aria-label="主選單">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'link' and block.settings.desktop -%}
+            <a
+              href="{{ block.settings.url }}"
+              {% if block.settings.url != blank and request.path == block.settings.url %}aria-current="page"{% endif %}
+              {{ block.shopify_attributes }}
+            >
+              {{- block.settings.label | escape -}}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+
+      <div class="n-header__actions">
+        <button type="button" class="n-header__icon n-header__search" data-search-open aria-label="搜尋商品" aria-expanded="false">
+          <img src="{{ 'nymph-search.svg' | asset_url }}" alt="" width="20" height="20">
+        </button>
+
+        {%- comment -%} id 與內部結構需和 Dawn 相同，加入購物車後數量才會自動更新 {%- endcomment -%}
+        <a href="{{ routes.cart_url }}" class="n-header__icon n-header__cart" id="cart-icon-bubble">
+          {%- render 'custom-cart-bubble' -%}
+        </a>
+
+        {%- if shop.customer_accounts_enabled -%}
+          <shopify-account
+            class="n-header__icon n-header__account"
+            menu="{{ settings.customer_account_menu | default: 'customer-account-main-menu' }}"
+          >
+            <span slot="signed-out-avatar"><img src="{{ 'nymph-account.svg' | asset_url }}" alt="會員中心" width="20" height="20"></span>
+          </shopify-account>
+        {%- endif -%}
+      </div>
+    </div>
+  </header>
+
+  {%- render 'custom-mobile-menu', section: section -%}
+</nymph-header>
+
+{%- if settings.cart_type == 'notification' -%}
+  <link rel="stylesheet" href="{{ 'component-cart-notification.css' | asset_url }}" media="print" onload="this.media='all'">
+  <script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
+  {%- render 'cart-notification', color_scheme: 'scheme-1' -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "南芙 頁首",
+  "class": "section-header",
+  "enabled_on": { "groups": ["header"] },
+  "max_blocks": 40,
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "留空時使用內建的南芙女神標誌" },
+    { "type": "text", "id": "wordmark", "label": "手機版品牌字樣", "default": "NYMPH" },
+    { "type": "text", "id": "search_placeholder", "label": "搜尋提示文字", "default": "尋找南芙靈感..." },
+    { "type": "header", "content": "手機選單" },
+    { "type": "text", "id": "drawer_subtitle", "label": "標語", "default": "Serenity in everyday rituals・南芙女神" },
+    { "type": "text", "id": "drawer_group", "label": "商品選單名稱", "default": "所有商品" },
+    { "type": "text", "id": "all_label", "label": "分類的「全部」名稱", "default": "全部" },
+    { "type": "text", "id": "follow_label", "label": "社群標題", "default": "Follow Rituals" },
+    { "type": "url", "id": "instagram", "label": "Instagram 網址" },
+    { "type": "url", "id": "facebook", "label": "Facebook 網址" },
+    { "type": "url", "id": "line", "label": "LINE 網址" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "選單連結",
+      "settings": [
+        { "type": "text", "id": "label", "label": "名稱", "default": "連結" },
+        { "type": "url", "id": "url", "label": "連結到" },
+        { "type": "checkbox", "id": "desktop", "label": "顯示在桌機頁首", "default": true },
+        {
+          "type": "select",
+          "id": "mobile",
+          "label": "手機選單位置",
+          "options": [
+            { "value": "top", "label": "最外層" },
+            { "value": "group", "label": "商品選單內" },
+            { "value": "none", "label": "不顯示" }
+          ],
+          "default": "top"
+        },
+        { "type": "text", "id": "mobile_label", "label": "手機版名稱", "info": "留空時和上面的名稱相同" }
+      ]
+    },
+    {
+      "type": "category",
+      "name": "商品分類",
+      "settings": [
+        { "type": "text", "id": "label", "label": "名稱", "default": "分類" },
+        { "type": "url", "id": "url", "label": "「全部」連結到" },
+        { "type": "textarea", "id": "links", "label": "子分類", "info": "一行一個，格式：名稱 | 網址" }
+      ]
+    },
+    {
+      "type": "info",
+      "name": "選單底部資訊",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "標題", "default": "標題" },
+        { "type": "textarea", "id": "links", "label": "內容", "info": "一行一個，格式：名稱 | 網址" },
+        { "type": "checkbox", "id": "inline", "label": "排成同一行", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "南芙 頁首" }]
+}
+{% endschema %}
