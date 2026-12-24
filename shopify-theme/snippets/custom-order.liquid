@@ -1,0 +1,171 @@
+{% doc %}
+  會員頁的一筆訂單：收合時是列表的一列（手機為卡片），展開後顯示訂單詳情。
+
+  @param {order} order - 訂單
+{% enddoc %}
+{%- liquid
+  assign unpaid = false
+  if order.financial_status == 'pending' or order.financial_status == 'unpaid' or order.financial_status == 'expired'
+    assign unpaid = true
+  endif
+
+  assign tone = 'wait'
+  assign status = '出貨準備中'
+  if order.cancelled
+    assign tone = 'off'
+    assign status = '已取消'
+  elsif order.financial_status == 'refunded' or order.financial_status == 'voided'
+    assign tone = 'off'
+    assign status = '已退款'
+    if order.financial_status == 'voided'
+      assign status = '付款已取消'
+    endif
+  elsif order.fulfillment_status == 'fulfilled' or order.fulfillment_status == 'complete'
+    assign tone = 'done'
+    assign status = '已出貨'
+  elsif order.fulfillment_status == 'partial'
+    assign status = '部分出貨'
+  elsif unpaid
+    assign tone = 'alert'
+    assign status = '未付款'
+  endif
+
+  case order.financial_status
+    when 'paid'
+      assign payment_status = '已付款'
+    when 'pending', 'unpaid'
+      assign payment_status = '未付款'
+    when 'authorized'
+      assign payment_status = '已授權'
+    when 'partially_paid'
+      assign payment_status = '部分付款'
+    when 'partially_refunded'
+      assign payment_status = '部分退款'
+    when 'refunded'
+      assign payment_status = '已退款'
+    when 'expired'
+      assign payment_status = '付款已逾期'
+    when 'voided'
+      assign payment_status = '付款已取消'
+    else
+      assign payment_status = order.financial_status_label
+  endcase
+
+  assign goods = 0
+  assign titles = ''
+  for item in order.line_items
+    assign goods = goods | plus: item.original_line_price
+    assign title = item.product.title | default: item.title
+    if forloop.first
+      assign titles = title
+    elsif forloop.index <= 2
+      assign titles = titles | append: '、' | append: title
+    endif
+  endfor
+  if order.line_items.size > 2
+    assign titles = titles | append: ' 等 ' | append: order.line_items.size | append: ' 項'
+  endif
+
+  # 折扣用總金額反推，確保明細加總一定等於總合計
+  assign tax = 0
+  unless shop.taxes_included
+    assign tax = order.tax_price
+  endunless
+  assign discount = goods | plus: order.shipping_price | plus: tax | minus: order.total_price | at_least: 0
+
+  assign address = order.shipping_address
+  assign shipping_method = order.shipping_methods.first.title
+  assign transaction = order.transactions | where: 'status', 'success' | first | default: order.transactions.first
+-%}
+<details class="n-order">
+  <summary>
+    <strong class="n-order__name">{{ order.name | escape }}</strong>
+    <span class="n-order__date" data-label="訂單日期:">{{ order.created_at | date: '%Y/%m/%d' }}</span>
+    <span class="n-order__items" data-label="購買商品:">{{ titles | escape }}</span>
+    <span class="n-order__total" data-label="實付總額:">{{ order.total_price | money }}</span>
+    <span class="n-order__status"><span class="n-status n-status--{{ tone }}">{{ status }}</span></span>
+    <span class="n-order__more"><span class="n-order__open">查看詳情</span><span class="n-order__close">收合</span></span>
+  </summary>
+
+  <div class="n-order__body">
+    <dl class="n-sum">
+      <div><dt>訂單編號</dt><dd><strong>{{ order.name | escape }}</strong></dd></div>
+      <div><dt>訂單日期</dt><dd>{{ order.created_at | date: '%Y/%m/%d' }}</dd></div>
+      <div><dt>配送方式</dt><dd>{{ shipping_method | default: '—' | escape }}</dd></div>
+      <div><dt>訂單狀態</dt><dd><span class="n-status n-status--{{ tone }}">{{ status }}</span></dd></div>
+    </dl>
+
+    <div class="n-olines">
+      <div class="n-olines__head" aria-hidden="true">
+        <span>商品圖片</span><span>商品名稱</span><span>數量</span><span>單價</span><span>小計</span>
+      </div>
+      {%- for item in order.line_items -%}
+        <div class="n-oline">
+          <span class="n-oline__img">
+            {%- if item.image -%}
+              {{ item.image | image_url: width: 192 | image_tag: loading: 'lazy', widths: '64, 128, 192', sizes: '64px', alt: '' }}
+            {%- endif -%}
+          </span>
+          <div class="n-oline__name">
+            <strong>{{ item.product.title | default: item.title | escape }}</strong>
+            {%- unless item.variant_title == blank or item.variant_title == 'Default Title' -%}
+              <p>{{ item.variant_title | escape }}</p>
+            {%- endunless -%}
+            {%- if item.fulfillment.tracking_number != blank -%}
+              <p>
+                物流單號：
+                {%- if item.fulfillment.tracking_url != blank -%}
+                  <a href="{{ item.fulfillment.tracking_url }}" target="_blank" rel="noopener">{{ item.fulfillment.tracking_number | escape }}</a>
+                {%- else -%}
+                  {{ item.fulfillment.tracking_number | escape }}
+                {%- endif -%}
+              </p>
+            {%- endif -%}
+          </div>
+          <span class="n-oline__qty" data-label="數量">{{ item.quantity }}</span>
+          <span class="n-oline__price" data-label="單價">{{ item.original_price | money }}</span>
+          <span class="n-oline__sum" data-label="小計">{{ item.original_line_price | money }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="n-bill">
+      <div class="n-bill__card">
+        <h3>付款資訊</h3>
+        <dl>
+          {%- if transaction.gateway_display_name != blank -%}
+            <div><dt>付款方式</dt><dd>{{ transaction.gateway_display_name | escape }}</dd></div>
+          {%- endif -%}
+          <div><dt>付款狀態</dt><dd{% if order.financial_status == 'paid' %} class="is-paid"{% endif %}>{{ payment_status }}</dd></div>
+        </dl>
+      </div>
+      {%- if address -%}
+        <div class="n-bill__card">
+          <h3>收件資訊</h3>
+          <dl>
+            <div><dt>收件人</dt><dd>{{ address.name | escape }}</dd></div>
+            {%- assign phone = address.phone | default: order.phone -%}
+            {%- if phone != blank -%}<div><dt>聯絡電話</dt><dd>{{ phone | escape }}</dd></div>{%- endif -%}
+            <div class="is-block"><dt>配送地址</dt><dd>{%- render 'custom-address', address: address -%}</dd></div>
+          </dl>
+        </div>
+      {%- endif -%}
+      <div class="n-bill__card n-bill__card--total">
+        <h3>金額明細</h3>
+        <dl>
+          <div><dt>商品小計</dt><dd>{{ goods | money }}</dd></div>
+          <div><dt>運費</dt><dd>{{ order.shipping_price | money }}</dd></div>
+          {%- if tax > 0 -%}<div><dt>稅金</dt><dd>{{ tax | money }}</dd></div>{%- endif -%}
+          <div><dt>活動折扣</dt><dd>- {{ discount | money }}</dd></div>
+          {%- if order.total_refunded_amount > 0 -%}
+            <div><dt>已退款</dt><dd>- {{ order.total_refunded_amount | money }}</dd></div>
+          {%- endif -%}
+        </dl>
+        <p class="n-bill__total"><span>總合計</span><strong>{{ order.total_price | money }}</strong></p>
+        {%- if order.customer_order_url != blank -%}
+          <a class="n-bill__link" href="{{ order.customer_order_url }}">{% if unpaid %}前往付款與物流頁{% else %}查看物流進度{% endif %}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</details>
