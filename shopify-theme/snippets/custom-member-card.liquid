@@ -1,0 +1,42 @@
+{% doc %}
+  會員卡片與會員選單，會員頁與客服頁共用。
+
+  @param {string} current - 目前頁面：orders 或 contact
+  @param {string} [contact_url] - 聯絡客服網址
+  @param {string} [contact_label] - 聯絡客服文字
+{% enddoc %}
+{%- capture member_url -%}{%- render 'custom-member-url' -%}{%- endcapture -%}
+{%- liquid
+  assign contact_label = contact_label | default: '聯絡客服'
+  if member_url == routes.account_url
+    assign profile_url = routes.account_profile_url | default: routes.account_url
+  else
+    assign profile_url = member_url | append: '#profile'
+  endif
+-%}
+<aside class="n-member" aria-label="會員中心">
+  <span class="n-member__avatar" aria-hidden="true">
+    {%- if customer.name != blank -%}
+      {{ customer.last_name | default: customer.name | slice: 0 | escape }}
+    {%- else -%}
+      <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.1a7.5 7.5 0 0115 0A17.9 17.9 0 0112 21.75c-2.7 0-5.2-.6-7.5-1.65z"/></svg>
+    {%- endif -%}
+  </span>
+  {%- if customer -%}
+    <strong>{{ customer.name | default: '南芙會員' | escape }}</strong>
+    <p>{{ customer.email | escape }}</p>
+  {%- else -%}
+    <strong>會員中心</strong>
+    <p><a href="{{ routes.storefront_login_url }}">登入查看訂單</a></p>
+  {%- endif -%}
+  <nav aria-label="會員選單">
+    <a href="{{ profile_url }}" data-member-link="profile">個人資料</a>
+    <a href="{{ member_url }}{% if current == 'orders' %}#orders{% endif %}" data-member-link="orders"{% if current == 'orders' %} aria-current="page"{% endif %}>我的訂單</a>
+    {%- if current == 'contact' -%}
+      <span aria-current="page">{{ contact_label | escape }}</span>
+    {%- elsif contact_url != blank -%}
+      <a href="{{ contact_url }}">{{ contact_label | escape }}</a>
+    {%- endif -%}
+    {%- if customer -%}<a href="{{ routes.account_logout_url }}">登出</a>{%- endif -%}
+  </nav>
+</aside>

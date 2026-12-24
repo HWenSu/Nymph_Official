@@ -18,6 +18,10 @@
           continue
         endif
       -%}
+      {%- comment -%} 填 /account 時改連到自訂會員頁 {%- endcomment -%}
+      {%- if url == '/account' -%}
+        {%- capture url -%}{%- render 'custom-member-url' -%}{%- endcapture -%}
+      {%- endif -%}
       <li>
         {%- if url != blank -%}
           <a href="{{ url | escape }}">{{ label | escape }}</a>

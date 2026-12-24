@@ -57,7 +57,12 @@
     </div>
     {%- for block in section.blocks -%}
       {%- if block.type == 'link' and block.settings.mobile == 'top' -%}
-        <a href="{{ block.settings.url }}">{{ block.settings.mobile_label | default: block.settings.label | escape }}</a>
+        {%- comment -%} 填 /account 時改連到自訂會員頁 {%- endcomment -%}
+        {%- assign link_url = block.settings.url -%}
+        {%- if link_url == '/account' or link_url == routes.account_url -%}
+          {%- capture link_url -%}{%- render 'custom-member-url' -%}{%- endcapture -%}
+        {%- endif -%}
+        <a href="{{ link_url }}">{{ block.settings.mobile_label | default: block.settings.label | escape }}</a>
       {%- endif -%}
     {%- endfor -%}
   </nav>

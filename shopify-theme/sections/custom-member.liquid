@@ -1,0 +1,131 @@
+{%- comment -%}
+  自訂會員頁：顯示登入會員的資料與訂單。修改資料與付款由 Shopify 內建會員頁處理。
+  兩個面板用網址 # 切換（#orders、#profile），沒有 JavaScript 也能使用。
+{%- endcomment -%}
+<nymph-member class="nymph n-contact n-account">
+  <div class="n-contact__inner">
+    <div class="n-topbar">
+      <nav class="n-crumbs" aria-label="目前位置">
+        <a href="{{ routes.root_url }}">首頁</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">會員中心</span>
+      </nav>
+    </div>
+
+    {%- if customer -%}
+      <div class="n-contact__layout">
+        {%- render 'custom-member-card',
+          current: 'orders',
+          contact_url: section.settings.contact_url,
+          contact_label: section.settings.contact_label
+        -%}
+
+        <div class="n-account__pane">
+          <section class="n-account__panel n-account__panel--orders" id="orders" data-member-panel="orders" aria-label="{{ section.settings.orders_heading | escape }}">
+            <div class="n-account__title">
+              <h1>{{ section.settings.orders_heading | escape }}</h1>
+              <p>{{ section.settings.orders_text | escape }}</p>
+            </div>
+            {%- paginate customer.orders by section.settings.per_page -%}
+              {%- if customer.orders.size > 0 -%}
+                <div class="n-orders">
+                  <div class="n-orders__head" aria-hidden="true">
+                    <span>訂單編號</span><span>日期</span><span>購買商品</span><span>金額</span><span>狀態</span><span>操作</span>
+                  </div>
+                  {%- for order in customer.orders -%}
+                    {%- render 'custom-order', order: order -%}
+                  {%- endfor -%}
+                </div>
+                {%- if paginate.pages > 1 -%}
+                  <nav class="n-pager" aria-label="訂單分頁">
+                    {%- if paginate.previous -%}
+                      <a href="{{ paginate.previous.url }}" aria-label="上一頁"><span class="n-ico n-ico--chev n-ico--left" aria-hidden="true"></span></a>
+                    {%- endif -%}
+                    <span aria-current="page">{{ paginate.current_page }}</span>
+                    {%- if paginate.next -%}
+                      <a href="{{ paginate.next.url }}" aria-label="下一頁"><span class="n-ico n-ico--chev" aria-hidden="true"></span></a>
+                    {%- endif -%}
+                  </nav>
+                {%- endif -%}
+              {%- else -%}
+                <div class="n-account__empty">
+                  <p>{{ section.settings.empty_text | escape }}</p>
+                  {%- if section.settings.empty_label != blank -%}
+                    <a class="n-account__btn n-ripple" href="{{ section.settings.empty_url | default: routes.all_products_collection_url }}">{{ section.settings.empty_label | escape }}</a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endpaginate -%}
+          </section>
+
+          <section class="n-account__panel n-account__panel--profile" id="profile" data-member-panel="profile" aria-label="{{ section.settings.profile_heading | escape }}">
+            <div class="n-account__title">
+              <h1>{{ section.settings.profile_heading | escape }}</h1>
+              <p>{{ section.settings.profile_text | escape }}</p>
+            </div>
+            <div class="n-profile">
+              <dl>
+                <div><dt>姓名</dt><dd>{{ customer.name | default: '尚未填寫' | escape }}</dd></div>
+                <div><dt>電子信箱</dt><dd>{{ customer.email | default: '尚未填寫' | escape }}</dd></div>
+                {%- assign phone = customer.phone | default: customer.default_address.phone -%}
+                <div><dt>聯絡電話</dt><dd>{{ phone | default: '尚未填寫' | escape }}</dd></div>
+                <div class="is-wide">
+                  <dt>預設收件地址</dt>
+                  <dd>
+                    {%- if customer.default_address -%}
+                      {%- render 'custom-address', address: customer.default_address -%}
+                    {%- else -%}
+                      尚未填寫
+                    {%- endif -%}
+                  </dd>
+                </div>
+              </dl>
+              <p class="n-profile__foot">
+                <a class="n-account__btn n-ripple" href="{{ routes.account_profile_url | default: routes.account_url }}">{{ section.settings.edit_label | escape }}</a>
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    {%- else -%}
+      <div class="n-account__login">
+        <h1>{{ section.settings.login_heading | escape }}</h1>
+        <p>{{ section.settings.login_text | escape }}</p>
+        <a class="n-account__btn n-ripple" href="{{ routes.storefront_login_url }}">{{ section.settings.login_label | escape }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</nymph-member>
+
+<script src="{{ 'custom-member.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "南芙 會員中心",
+  "tag": "section",
+  "limit": 1,
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "paragraph", "content": "登入後才會顯示訂單與會員資料，內容由 Shopify 自動帶入。" },
+    { "type": "header", "content": "尚未登入" },
+    { "type": "text", "id": "login_heading", "label": "標題", "default": "會員中心" },
+    { "type": "text", "id": "login_text", "label": "說明", "default": "登入後即可查看訂單進度與會員資料" },
+    { "type": "text", "id": "login_label", "label": "按鈕文字", "default": "登入 / 註冊" },
+    { "type": "header", "content": "我的訂單" },
+    { "type": "text", "id": "orders_heading", "label": "標題", "default": "我的訂單" },
+    { "type": "text", "id": "orders_text", "label": "說明", "default": "查詢您的購買記錄與出貨狀態" },
+    { "type": "range", "id": "per_page", "label": "每頁訂單數", "min": 5, "max": 20, "step": 1, "default": 10 },
+    { "type": "text", "id": "empty_text", "label": "沒有訂單時的文字", "default": "目前還沒有訂單" },
+    { "type": "text", "id": "empty_label", "label": "沒有訂單時的按鈕", "default": "去逛逛" },
+    { "type": "url", "id": "empty_url", "label": "按鈕網址", "info": "沒填就連到所有商品" },
+    { "type": "header", "content": "個人資料" },
+    { "type": "text", "id": "profile_heading", "label": "標題", "default": "個人資料" },
+    { "type": "text", "id": "profile_text", "label": "說明", "default": "檢視您的聯絡方式與預設收件地址" },
+    { "type": "text", "id": "edit_label", "label": "修改按鈕文字", "default": "修改資料" },
+    { "type": "header", "content": "會員選單" },
+    { "type": "text", "id": "contact_label", "label": "客服連結文字", "default": "聯絡客服" },
+    { "type": "url", "id": "contact_url", "label": "客服連結網址" }
+  ],
+  "presets": [{ "name": "南芙 會員中心" }]
+}
+{% endschema %}

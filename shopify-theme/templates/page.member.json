@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "nymph_member": {
+      "type": "custom-member",
+      "settings": {
+        "contact_label": "聯絡客服",
+        "contact_url": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "nymph_member"
+  ]
+}

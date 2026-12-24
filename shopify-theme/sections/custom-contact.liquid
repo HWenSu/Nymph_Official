@@ -1,6 +1,5 @@
 {%- liquid
   assign heading = section.settings.heading
-  assign profile_url = routes.account_profile_url | default: routes.account_url
   assign field = 'NymphContact-' | append: section.id | append: '-'
 -%}
 <div class="nymph n-contact">
@@ -10,7 +9,7 @@
         <a href="{{ routes.root_url }}">首頁</a>
         <span aria-hidden="true">/</span>
         {%- if shop.customer_accounts_enabled -%}
-          <a href="{{ routes.account_url }}">會員中心</a>
+          <a href="{%- render 'custom-member-url' -%}">會員中心</a>
           <span aria-hidden="true">/</span>
         {%- endif -%}
         <span aria-current="page">{{ heading | escape }}</span>
@@ -24,27 +23,7 @@
 
     <div class="n-contact__layout{% unless shop.customer_accounts_enabled %} n-contact__layout--wide{% endunless %}">
       {%- if shop.customer_accounts_enabled -%}
-        <aside class="n-member" aria-label="會員中心">
-          <span class="n-member__avatar" aria-hidden="true">
-            {%- if customer.first_name != blank -%}
-              {{ customer.first_name | slice: 0 | escape }}
-            {%- else -%}
-              <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.1a7.5 7.5 0 0115 0A17.9 17.9 0 0112 21.75c-2.7 0-5.2-.6-7.5-1.65z"/></svg>
-            {%- endif -%}
-          </span>
-          {%- if customer -%}
-            <strong>{{ customer.name | default: '南芙會員' | escape }}</strong>
-            <p>{{ customer.email | escape }}</p>
-          {%- else -%}
-            <strong>會員中心</strong>
-            <p><a href="{{ routes.account_login_url }}">登入查看訂單</a></p>
-          {%- endif -%}
-          <nav aria-label="會員選單">
-            <a href="{{ profile_url }}">個人資料</a>
-            <a href="{{ routes.account_url }}">我的訂單</a>
-            <span aria-current="page">{{ heading | escape }}</span>
-          </nav>
-        </aside>
+        {%- render 'custom-member-card', current: 'contact', contact_label: heading -%}
       {%- endif -%}
 
       <div class="n-contact__pane">

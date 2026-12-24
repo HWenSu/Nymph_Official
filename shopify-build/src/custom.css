@@ -103,6 +103,32 @@ nymph-header { display: block; height: 80px; }
 .n-header__icon:hover { background: rgba(255, 255, 255, 0.1); }
 /* Shopify 會員元件：內建 44px 點擊範圍，並會多插入一個空的 shopify-store */
 .n-header .n-header__account { padding: 0; margin: -6px; }
+/* 登入彈窗：內容由 Shopify 產生，只能用官方提供的變數調整（Shop 按鈕的紫色是品牌規範，不能改） */
+.n-header .n-header__account {
+  --shopify-account-dialog-position-top: 88px;
+  --shopify-account-font-heading: "Geist", "Noto Sans TC", system-ui, sans-serif;
+  --shopify-account-font-heading-weight: 500;
+  --shopify-account-font-body: "Geist", "Noto Sans TC", system-ui, sans-serif;
+  --shopify-account-color-background: #f8f6f1;
+  --shopify-account-color-background-subdued: #ece9e3;
+  --shopify-account-color-text: #44422b;
+  --shopify-account-color-text-subdued: #78725c;
+  --shopify-account-color-accent: #435a44;
+  --shopify-account-color-accent-hover: #374a38;
+  --shopify-account-color-accent-text: #fff;
+  --shopify-account-color-border: #d0cbb6;
+  --shopify-account-color-card-background: #fffdf8;
+  --shopify-account-color-card-text: #435a44;
+  --shopify-account-color-control-background: #fff;
+  --shopify-account-color-control-text: #44422b;
+  --shopify-account-radius-base: 4px;
+  --shopify-account-radius-dialog: 8px;
+  --shopify-account-radius-button: 4px;
+  --shopify-account-radius-button-small: 4px;
+  --shopify-account-radius-input: 4px;
+  --shopify-account-signed-in-avatar-color-background: #ece9e3;
+  --shopify-account-signed-in-avatar-color-text: #435a44;
+}
 .n-header shopify-store { position: absolute; }
 .n-header__icon img { width: 20px; height: 20px; object-fit: contain; }
 /* 購物車圖示：Dawn 更新數量時會重畫按鈕內容，所以用背景圖取代它的圖示 */
@@ -797,7 +823,7 @@ body:has(.n-shop, .n-detail) { background: #ece9e3; }
   .n-gallery__main { display: flex; flex-direction: column; gap: 24px; }
   .n-gallery__item { display: block; height: auto; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid rgba(208, 203, 182, 0.5); border-radius: 4px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
   .n-gallery__thumbs { display: none; }
-  .n-buy { position: sticky; top: calc(97px + var(--n-offset)); transition: top 0.3s ease; gap: 24px; padding: 24px; border: 1px solid rgba(208, 203, 182, 0.6); border-radius: 4px; background: rgba(255, 255, 255, 0.4); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+  .n-buy { position: sticky; top: calc(89px + var(--n-offset)); transition: top 0.3s ease; gap: 24px; padding: 24px; border: 1px solid rgba(208, 203, 182, 0.6); border-radius: 4px; background: rgba(255, 255, 255, 0.4); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
   .n-buy__type { margin-bottom: 12px; padding: 4px 10px; border: 0; border-radius: 4px; background: #ece9e3; font-size: 12px; font-weight: 400; line-height: 16px; letter-spacing: 0.025em; }
   .nymph .n-buy h1 { font-size: 28px; font-weight: 400; line-height: 1.25; color: #1c1c1a; }
   .n-buy__sub { margin-top: 8px; font: italic 16px/24px "EB Garamond", "Noto Sans TC", serif; color: #787e5e; }
@@ -1243,7 +1269,7 @@ body:has(.n-contact) { background: #ece9e3; }
   .n-contact__inner { padding-inline: 48px; }
   .n-contact__layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; align-items: start; }
   .n-contact__layout--wide { grid-template-columns: minmax(0, 1fr); }
-  .n-member { position: sticky; top: calc(97px + var(--n-offset)); transition: top 0.3s ease; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 24px; text-align: center; }
+  .n-member { position: sticky; top: calc(89px + var(--n-offset)); transition: top 0.3s ease; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 24px; text-align: center; }
   .n-member__avatar { width: 80px; height: 80px; margin-bottom: 16px; font-size: 32px; }
   .n-member strong { align-self: auto; margin-bottom: 4px; font-size: 20px; }
   .n-member > p { max-width: 100%; }
@@ -1255,7 +1281,143 @@ body:has(.n-contact) { background: #ece9e3; }
   .n-contact__pane { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 }
 
-/* ---------- 13. 動態效果 ---------- */
+/* ---------- 13. 會員中心 ----------
+   外框、麵包屑與會員卡片沿用「12. 聯絡客服」 */
+.n-account { display: block; }
+.n-account__panel { scroll-margin-top: 320px; }
+/* 預設顯示訂單，網址是 #profile 時改顯示個人資料 */
+.n-account__panel--profile { display: none; }
+.n-account__panel--profile:target { display: block; }
+.n-account__pane:has(.n-account__panel--profile:target) .n-account__panel--orders { display: none; }
+.n-account__title { margin-bottom: 20px; }
+.nymph .n-account__title h1 { font: 700 26px/1.3 "EB Garamond", "Noto Sans TC", serif; color: #44422b; }
+.n-account__title p { margin-top: 6px; font-size: 13px; line-height: 17px; }
+.nymph .n-account__btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 28px; border-radius: 4px; background: #435a44; font-size: 14px; font-weight: 500; line-height: 20px; color: #ece9e3; transition: background-color 0.15s ease; }
+.nymph .n-account__btn:hover { background: #344635; }
+.n-account__login, .n-account__empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 64px 20px; border: 1px solid rgba(208, 203, 182, 0.6); border-radius: 4px; background: #fff; text-align: center; font-size: 14px; }
+.nymph .n-account__login h1 { font: 600 28px/1.3 "EB Garamond", "Noto Sans TC", serif; color: #44422b; }
+.nymph :is(.n-account__login, .n-account__empty) .n-account__btn { margin-top: 12px; }
+
+.n-status { display: inline-block; padding: 4px 12px; border-radius: 4px; background: #6f7a5b; font-size: 11px; font-weight: 500; line-height: 16px; white-space: nowrap; color: #fff; }
+.n-status--done { background: #3b513c; }
+.n-status--alert { background: #724c48; }
+.n-status--off { background: #78725c; }
+
+.n-order > summary { position: relative; list-style: none; cursor: pointer; }
+.n-order > summary::-webkit-details-marker { display: none; }
+.n-order > summary:focus-visible { outline: 2px solid #435a44; outline-offset: -2px; box-shadow: none; }
+.n-order__name { font-weight: 600; color: #1c1c1a; overflow-wrap: anywhere; }
+.n-order__items { color: #1c1c1a; }
+.n-order__more { border: 1px solid #d0cbb6; border-radius: 4px; font-size: 12px; line-height: 16px; text-align: center; color: #44422b; transition: color 0.15s ease, border-color 0.15s ease; }
+.n-order > summary:hover .n-order__more { border-color: #435a44; color: #435a44; }
+.n-order:not([open]) .n-order__close, .n-order[open] .n-order__open { display: none; }
+
+.nymph .n-order__body dl, .nymph .n-order__body dd, .nymph .n-profile dl, .nymph .n-profile dd { margin: 0; }
+.n-order__body { display: flex; flex-direction: column; gap: 16px; }
+.n-order__body dt { color: #787e5e; }
+.n-order__body dd { color: #1c1c1a; }
+.n-oline strong { font-weight: 600; color: #1c1c1a; }
+.n-oline p { margin-top: 2px; font-size: 12px; line-height: 16px; color: #787e5e; }
+.nymph .n-oline p a { text-decoration: underline; }
+.n-oline__img { display: block; overflow: hidden; width: 64px; height: 64px; border: 1px solid #d0cbb6; border-radius: 4px; background: #ece9e3; }
+.nymph .n-oline__img img { width: 100%; height: 100%; object-fit: cover; }
+.n-oline :is(.n-oline__qty, .n-oline__price, .n-oline__sum) { font-size: 14px; color: #1c1c1a; }
+.n-oline .n-oline__sum { font-weight: 500; }
+.nymph .n-bill h3 { padding-bottom: 8px; border-bottom: 1px solid rgba(208, 203, 182, 0.4); font: 600 18px/1.5 "EB Garamond", "Noto Sans TC", serif; color: #1c1c1a; }
+.n-bill dl { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; font-size: 14px; line-height: 20px; }
+.n-bill dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.n-bill dl > .is-block { display: block; }
+.n-bill dt { flex: none; }
+.n-bill dd { text-align: right; overflow-wrap: anywhere; }
+.n-bill .is-block dd { margin-top: 4px; text-align: left; }
+.n-bill .is-paid { color: #047857; }
+.n-bill .is-paid::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: currentColor; }
+.n-bill__total { display: flex; align-items: baseline; justify-content: space-between; margin-top: 16px; padding-top: 16px; border-top: 1px solid #d0cbb6; font: 400 18px/1.4 "EB Garamond", "Noto Sans TC", serif; color: #1c1c1a; }
+.n-bill__total strong { font-size: 26px; font-weight: 700; }
+.nymph .n-bill__link { display: block; margin-top: 16px; padding: 10px 16px; border: 1px solid #435a44; border-radius: 4px; font-size: 13px; line-height: 20px; text-align: center; color: #435a44; transition: color 0.15s ease, background-color 0.15s ease; }
+.nymph .n-bill__link:hover { background: #435a44; color: #ece9e3; }
+
+.n-profile { padding: 20px; border: 1px solid #c2c4ac; border-radius: 12px; background: #fff; }
+.n-profile dl { display: grid; gap: 20px; }
+.n-profile dt { margin-bottom: 8px; font-size: 14px; font-weight: 500; line-height: 20px; color: #1c1c1a; }
+.n-profile dd { min-height: 42px; padding: 10px 16px; border: 1px solid #d0cbb6; border-radius: 4px; background: #fdfbf7; font-size: 14px; line-height: 20px; color: #44422b; overflow-wrap: anywhere; }
+.n-profile__foot { display: flex; justify-content: flex-end; margin-top: 24px; }
+
+@media (max-width: 767.98px) {
+  .n-account .n-member { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; align-items: center; margin-bottom: 20px; padding: 16px 16px 0; border: 1px solid #c2c4ac; border-radius: 12px; background: #fff; }
+  .n-account .n-member__avatar { display: flex; grid-row: 1 / 3; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid #d0cbb6; border-radius: 50%; background: #e6e9de; font: 600 20px/1 "EB Garamond", "Noto Sans TC", serif; color: #435a44; }
+  .n-account .n-member strong { align-self: end; font: 700 18px/1.4 "EB Garamond", "Noto Sans TC", serif; color: #1c1c1a; }
+  .n-account .n-member > p { overflow: hidden; align-self: start; font-size: 12px; line-height: 16px; text-overflow: ellipsis; }
+  .n-account .n-member nav { display: flex; grid-column: 1 / -1; justify-content: space-between; margin-top: 14px; border-top: 1px solid rgba(208, 203, 182, 0.6); }
+  .nymph .n-member nav > * { padding: 12px 6px; border-bottom: 2px solid transparent; font-size: 13px; line-height: 18px; white-space: nowrap; }
+  .nymph .n-member nav [aria-current] { border-color: #435a44; font-weight: 600; color: #435a44; }
+
+  .n-orders { display: flex; flex-direction: column; gap: 16px; }
+  .n-orders__head, .n-olines__head { display: none; }
+  .n-order { padding: 16px; border: 1px solid #c2c4ac; border-radius: 12px; background: #fff; }
+  .n-order > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; align-items: center; font-size: 13px; line-height: 18px; }
+  .n-order__name { grid-area: 1 / 1; font-size: 15px; }
+  .n-order__status { grid-area: 1 / 2; }
+  .n-order :is(.n-order__date, .n-order__items, .n-order__total) { display: flex; grid-column: 1 / -1; justify-content: space-between; gap: 16px; color: #1c1c1a; }
+  .n-order .n-order__date { margin-top: 8px; padding-top: 12px; border-top: 1px solid rgba(208, 203, 182, 0.6); }
+  .n-order .n-order__items { display: block; }
+  .n-order__items::before { display: block; margin-bottom: 2px; }
+  .n-order > summary [data-label]::before { content: attr(data-label); font-size: 12px; font-weight: 400; color: #78725c; }
+  .n-order .n-order__total { align-items: baseline; margin-top: 4px; font-size: 16px; font-weight: 600; color: #435a44; }
+  .n-order__more { grid-column: 1 / -1; margin-top: 8px; padding: 9px 16px; border-color: #787e5e; }
+
+  .n-order__body { margin-top: 16px; padding-top: 4px; border-top: 1px solid rgba(208, 203, 182, 0.6); }
+  .n-sum { font-size: 13px; line-height: 20px; }
+  .n-sum > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(208, 203, 182, 0.4); }
+  /* 編號、日期、狀態在卡片上方已經有了 */
+  .n-sum > div:not(:nth-child(3)) { display: none; }
+  .n-oline { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px 12px; padding: 12px 0; border-bottom: 1px solid rgba(208, 203, 182, 0.4); font-size: 14px; }
+  .n-oline:nth-child(2) { padding-top: 0; }
+  .n-oline > [data-label] { display: flex; grid-column: 1 / -1; justify-content: space-between; font-size: 13px; line-height: 18px; }
+  .n-oline > [data-label]::before { content: attr(data-label); font-weight: 400; color: #78725c; }
+  .n-bill { display: flex; flex-direction: column; gap: 20px; }
+  .nymph .n-bill h3 { font-size: 17px; }
+  .n-bill dl { gap: 8px; padding-top: 10px; font-size: 13px; }
+  .n-bill__total strong { font-size: 22px; color: #435a44; }
+}
+@media (min-width: 640px) {
+  .n-profile dl { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  .n-profile .is-wide { grid-column: 1 / -1; }
+}
+@media (min-width: 768px) {
+  .n-account__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .n-account__login, .n-account__empty { padding: 96px 40px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+  .n-orders { overflow: hidden; border: 1px solid rgba(208, 203, 182, 0.6); border-radius: 4px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+  .n-orders__head, .n-order > summary { display: grid; grid-template-columns: minmax(64px, 1.1fr) 84px minmax(0, 2.6fr) minmax(84px, 1fr) 92px 80px; gap: 16px; align-items: center; padding: 16px 20px; font-size: 14px; line-height: 20px; }
+  .n-orders__head { background: #c5cbba; font-weight: 500; color: #44422b; }
+  .n-orders__head > :nth-child(5), .n-order__status { text-align: center; }
+  .n-orders__head > :last-child { text-align: right; }
+  .n-order { border-top: 1px solid rgba(208, 203, 182, 0.4); }
+  .n-order > summary { padding-block: 20px; transition: background-color 0.15s ease; }
+  .n-order > summary:hover, .n-order[open] > summary { background: #f9f8f5; }
+  .n-order__total { font-weight: 500; white-space: nowrap; color: #1c1c1a; }
+  .n-order__more { padding: 6px 10px; }
+
+  .n-order__body { gap: 20px; padding: 20px; border-top: 1px solid rgba(208, 203, 182, 0.4); background: #f4f2ec; }
+  .n-sum, .n-olines, .n-bill__card { border: 1px solid rgba(208, 203, 182, 0.6); border-radius: 4px; background: #fff; }
+  .n-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding: 20px 24px; font-size: 15px; }
+  .n-sum dt { margin-bottom: 4px; font-size: 12px; line-height: 16px; }
+  .n-sum strong { font-weight: 600; }
+  .n-olines { overflow: hidden; }
+  .n-olines__head, .n-oline { display: grid; grid-template-columns: 72px minmax(0, 1fr) 48px 96px 96px; gap: 16px; align-items: center; padding: 14px 24px; font-size: 14px; line-height: 20px; }
+  .n-olines__head { background: #c5cbba; font-weight: 500; color: #44422b; }
+  .n-olines__head > :nth-child(3), .n-oline__qty { text-align: center; }
+  .n-olines__head > :nth-child(n + 4), .n-oline__price, .n-oline__sum { text-align: right; }
+  .n-oline { padding-block: 18px; }
+  .n-oline + .n-oline { border-top: 1px solid rgba(208, 203, 182, 0.4); }
+  .n-bill { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .n-bill__card { padding: 20px 24px; }
+  .n-bill__card--total { grid-area: 1 / 2 / 3 / 3; }
+
+  .n-profile { padding: 40px; border-color: rgba(208, 203, 182, 0.6); border-radius: 4px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); }
+}
+
+/* ---------- 14. 動態效果 ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-group(root) { animation-duration: 0.28s; }

@@ -1,0 +1,11 @@
+{% doc %}
+  台灣習慣的單行地址：郵遞區號 縣市 行政區 街道。
+
+  @param {address} address - 地址
+{% enddoc %}
+{%- unless address.country_code == 'TW' or address.country_code == blank -%}{{ address.country | escape }} {% endunless -%}
+{{- address.zip | escape }} {{ address.province | escape }}
+{%- unless address.city == address.province -%}{{ address.city | escape }}{%- endunless -%}
+{{- address.address1 | escape }}
+{%- if address.address2 != blank %} {{ address.address2 | escape }}{% endif -%}
+{%- if address.company != blank %}（{{ address.company | escape }}）{% endif -%}

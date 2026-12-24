@@ -61,7 +61,11 @@
           {%- render 'custom-cart-bubble' -%}
         </a>
 
-        {%- if shop.customer_accounts_enabled -%}
+        {%- if customer and pages['member'].url != blank -%}
+          <a href="{{ pages['member'].url }}" class="n-header__icon n-header__member" aria-label="會員中心">
+            <img src="{{ 'nymph-account.svg' | asset_url }}" alt="" width="20" height="20">
+          </a>
+        {%- elsif shop.customer_accounts_enabled -%}
           <shopify-account
             class="n-header__icon n-header__account"
             menu="{{ settings.customer_account_menu | default: 'customer-account-main-menu' }}"

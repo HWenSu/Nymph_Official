@@ -1,0 +1,14 @@
+{% doc %}
+  輸出會員中心的網址。後台有代稱為 member 的頁面時用自訂會員頁，沒有時退回 Shopify 內建會員頁。
+
+  @example
+  {% capture member_url %}{% render 'custom-member-url' %}{% endcapture %}
+{% enddoc %}
+{%- liquid
+  assign member_page = pages['member']
+  if member_page.url != blank
+    echo member_page.url
+  else
+    echo routes.account_url
+  endif
+-%}
